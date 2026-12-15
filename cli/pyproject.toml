@@ -1,0 +1,28 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "animestudio-cli"
+dynamic = ["version"]
+description = "Unified AnimeStudio desktop launcher and HTTP command-line client"
+requires-python = ">=3.11"
+license = "AGPL-3.0-only"
+dependencies = []
+
+[project.scripts]
+animestudio = "animestudio_cli.__main__:main"
+
+[tool.hatch.metadata.hooks.custom]
+
+[tool.hatch.build.targets.wheel]
+packages = ["animestudio_cli"]
+
+[tool.hatch.build.hooks.custom]
+
+[tool.hatch.build.targets.sdist]
+include = ["animestudio_cli", "frozen_main.py", "hatch_build.py", "pyproject.toml", "package.json", "LICENSE"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"../package.json" = "package.json"
+"../LICENSE" = "LICENSE"

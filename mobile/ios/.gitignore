@@ -1,0 +1,10 @@
+.build/
+.cache/
+.generated/
+AnimeStudioKit/.build/
+AnimeStudioKit/.swiftpm/
+AnimeStudio/AnimeStudio.xcodeproj/
+**/xcuserdata/
+.DS_Store
+
+.build-*/

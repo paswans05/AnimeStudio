@@ -1,0 +1,1 @@
+AnimeStudio 0.5.7: signed Android release. Release notes: https://github.com/paswans05/AnimeStudio/releases/tag/v0.5.7

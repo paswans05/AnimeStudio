@@ -1,0 +1,44 @@
+{
+  "debpalash": {
+    "name": "homeUi.maintainerSanjay",
+    "role": "homeUi.creatorCoreTeam",
+    "links": [
+      {
+        "kind": "website",
+        "handle": "paswans.dev",
+        "href": "https://paswans.dev"
+      },
+      {
+        "kind": "github",
+        "handle": "@paswans05",
+        "href": "https://github.com/paswans05 "
+      },
+      {
+        "kind": "x",
+        "handle": "@unofficialsanju",
+        "href": "https://x.com/unofficialsanju"
+      }
+    ]
+  },
+  "velixio": {
+    "name": "homeUi.maintainerMukul",
+    "role": "homeUi.coreTeam",
+    "links": [
+      {
+        "kind": "website",
+        "handle": "mukulsharma.dev",
+        "href": "https://mukulsharma.dev"
+      },
+      {
+        "kind": "github",
+        "handle": "@mukul9897",
+        "href": "https://github.com/mukul9897"
+      },
+      {
+        "kind": "x",
+        "handle": "@MukulSh89889732",
+        "href": "https://x.com/MukulSh89889732"
+      }
+    ]
+  }
+}

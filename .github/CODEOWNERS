@@ -1,0 +1,32 @@
+# Code owners: GitHub requests review from these owners on matching pull requests.
+# Scope is limited to governance, licensing, release, and dependency surfaces.
+# There is deliberately no catch-all `*` rule. The last matching pattern wins.
+# Settings that cannot live in code: docs/maintainers/repository-settings.md
+
+# Governance and CI
+/.github/CODEOWNERS                    @paswans05
+/.github/workflows/                    @paswans05
+/.github/scripts/                      @paswans05
+
+# Licensing and contributor agreements
+/LICENSE                               @paswans05
+/LICENSE-NOTICE.md                     @paswans05
+/.github/CLA-*.md                      @paswans05
+/.github/CCLA-*.md                     @paswans05
+
+# Release, packaging, and container builds
+/electron/electron-builder.config.mjs  @paswans05
+/electron/build/                       @paswans05
+/electron/scripts/embed-appimage-update.mjs @paswans05
+/scripts/prepare_electron_release.py   @paswans05
+/scripts/check_electron_release_assets.py @paswans05
+/scripts/verify-macos-signing.sh       @paswans05
+/deploy/                               @paswans05
+/docs/RELEASING.md                     @paswans05
+
+# Version source, its mirrors, and lockfiles
+/package.json                          @paswans05
+/pyproject.toml                        @paswans05
+/backend/core/version.py               @paswans05
+/bun.lock                              @paswans05
+/uv.lock                               @paswans05

@@ -1,0 +1,235 @@
+"""Local, template-backed AI animation generation endpoints."""
+from __future__ import annotations
+
+import json
+import re
+import uuid
+from pathlib import Path
+from typing import Any
+
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel, Field
+
+from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
+from core import job_store
+from core.config import DATA_DIR
+from core.tasks import task_manager
+from services.animation_generation import generate_animation
+from services.animation_renderer import RendererUnavailable, renderer_environment, renderer_status
+from services.animation_styles import editable_defaults, list_styles, resolve_style
+
+router = APIRouter(dependencies=[Depends(require_consumer_reads_admin_writes)])
+_JOB_ID = re.compile(r"^animation_[0-9a-f]{32}$")
+
+
+class AnimationGenerateRequest(BaseModel):
+    style_id: str = Field(min_length=1, max_length=80)
+    prompt: str = Field(min_length=1, max_length=4000)
+    confirmed_provider_id: str = Field(min_length=1, max_length=80)
+
+
+def _configured_provider() -> tuple[Any | None, str | None]:
+    from services import llm_providers
+
+    provider = llm_providers.active_provider()
+    if provider is None:
+        return None, "Configure an AI provider in Settings → LLM Providers."
+    reason = llm_providers.configuration_error(provider)
+    return provider, reason
+
+
+def _job_output_path(job_id: str) -> Path:
+    if not _JOB_ID.fullmatch(job_id):
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    return Path(DATA_DIR) / "animations" / job_id / "output.mp4"
+
+
+def _public_job(job: dict[str, Any]) -> dict[str, Any]:
+    try:
+        meta = json.loads(job.get("meta_json") or "{}")
+    except (TypeError, ValueError):
+        meta = {}
+    if not isinstance(meta, dict):
+        meta = {}
+
+    storyboard = None
+    done = None
+    for row in job_store.events_since(job["id"]):
+        try:
+            event = json.loads(row["payload"])
+        except (TypeError, ValueError):
+            continue
+        if not isinstance(event, dict):
+            continue
+        if event.get("type") == "storyboard":
+            storyboard = event.get("storyboard")
+        elif event.get("type") == "done":
+            done = event
+
+    result = {
+        "id": job["id"],
+        "status": job["status"],
+        "created_at": job.get("created_at"),
+        "updated_at": job.get("updated_at"),
+        "style_id": meta.get("style_id"),
+        "prompt": meta.get("prompt"),
+        "preview": meta.get("preview") is True,
+        "storyboard": storyboard,
+        "error": job.get("error"),
+        "video_url": None,
+        "duration": None,
+    }
+    if done and job["status"] == "done":
+        video_path = _job_output_path(job["id"])
+        if video_path.is_file() and video_path.stat().st_size:
+            result["video_url"] = f"/animation/jobs/{job['id']}/video"
+            result["duration"] = done.get("duration")
+            result["storyboard"] = done.get("storyboard", storyboard)
+    return result
+
+
+@router.get("/animation/styles")
+def get_animation_styles() -> dict[str, Any]:
+    return {"styles": list_styles()}
+
+
+@router.get("/animation/status")
+def get_animation_status() -> dict[str, Any]:
+    provider, provider_error = _configured_provider()
+    return {
+        "renderer": renderer_status(),
+        "provider": (
+            {
+                "id": provider.id,
+                "name": provider.display_name,
+                "local": provider.local,
+                "ready": provider_error is None,
+                "reason": provider_error,
+            }
+            if provider is not None
+            else {"id": None, "name": None, "local": None, "ready": False, "reason": provider_error}
+        ),
+    }
+
+
+@router.post("/animation/styles/{style_id}/preview")
+@consumer_generation
+async def start_animation_style_preview(style_id: str) -> dict[str, str]:
+    try:
+        style = resolve_style(style_id)
+        if not style.supported:
+            raise ValueError("This animation style is not available for generation yet.")
+        renderer_environment()
+        fields = editable_defaults(style.id)
+        if style.id == "map-route":
+            fields.update(destination="Old Town to Coast", minutes=18, distance=4.2)
+        elif style.id == "graph":
+            fields.update(
+                label="Monthly growth",
+                values=[12, 26, 38, 61, 83],
+                labels=["Jan", "Feb", "Mar", "Apr", "May"],
+            )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except RendererUnavailable as exc:
+        raise HTTPException(status_code=501, detail=str(exc)) from exc
+
+    job_id = f"animation_{uuid.uuid4().hex}"
+    await task_manager.add_task(
+        job_id,
+        "animation_preview",
+        generate_animation,
+        job_id,
+        style.id,
+        None,
+        None,
+        task_manager,
+        sample_fields=fields,
+        meta={"style_id": style.id, "preview": True},
+    )
+    return {"task_id": job_id}
+
+
+@router.post("/animation/generate")
+@consumer_generation
+async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str, str]:
+    prompt = req.prompt.strip()
+    if not prompt:
+        raise HTTPException(status_code=422, detail="Enter a story prompt.")
+    try:
+        style = resolve_style(req.style_id)
+        if not style.supported:
+            raise ValueError("This animation style is not available for generation yet.")
+        renderer_environment()
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except RendererUnavailable as exc:
+        raise HTTPException(status_code=501, detail=str(exc)) from exc
+
+    provider, provider_error = _configured_provider()
+    if provider is None or provider_error:
+        raise HTTPException(
+            status_code=409,
+            detail=provider_error or "Configure an AI provider before generating an animation.",
+        )
+    if provider.id != req.confirmed_provider_id:
+        raise HTTPException(
+            status_code=409,
+            detail="The configured AI provider changed. Review it before sending the prompt.",
+        )
+
+    job_id = f"animation_{uuid.uuid4().hex}"
+    await task_manager.add_task(
+        job_id,
+        "animation_generate",
+        generate_animation,
+        job_id,
+        style.id,
+        prompt,
+        provider.id,
+        task_manager,
+        meta={"style_id": style.id, "prompt": prompt},
+    )
+    return {"task_id": job_id}
+
+
+@router.get("/animation/jobs")
+def list_animation_jobs(limit: int = 50) -> dict[str, list[dict[str, Any]]]:
+    jobs = job_store.list_jobs(types=("animation_generate",), limit=max(1, min(200, limit)))
+    return {"jobs": [_public_job(job) for job in jobs]}
+
+
+@router.get("/animation/jobs/{job_id}")
+def get_animation_job(job_id: str) -> dict[str, Any]:
+    if not _JOB_ID.fullmatch(job_id):
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    job = job_store.get(job_id)
+    if job is None or job.get("type") not in {"animation_generate", "animation_preview"}:
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    return _public_job(job)
+
+
+@router.post("/animation/jobs/{job_id}/cancel")
+def cancel_animation_job(job_id: str) -> dict[str, bool]:
+    if not _JOB_ID.fullmatch(job_id):
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    job = job_store.get(job_id)
+    if job is None or job.get("type") not in {"animation_generate", "animation_preview"}:
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    if not task_manager.cancel_task(job_id):
+        raise HTTPException(status_code=409, detail="This animation job is no longer running.")
+    return {"cancelled": True}
+
+
+@router.get("/animation/jobs/{job_id}/video")
+def get_animation_video(job_id: str) -> FileResponse:
+    if not _JOB_ID.fullmatch(job_id):
+        raise HTTPException(status_code=404, detail="Animation video not found.")
+    job = job_store.get(job_id)
+    if job is None or job.get("type") not in {"animation_generate", "animation_preview"} or job.get("status") != "done":
+        raise HTTPException(status_code=404, detail="Animation video not found.")
+    video_path = _job_output_path(job_id)
+    if not video_path.is_file() or not video_path.stat().st_size:
+        raise HTTPException(status_code=404, detail="Animation video not found.")
+    return FileResponse(video_path, media_type="video/mp4")

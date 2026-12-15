@@ -1,0 +1,91 @@
+# Snapcraft Builds (snapcraft.io → Builds) packages the published release.
+# It repackages the official Linux .deb of the latest GitHub release, so a
+# Snapcraft-built revision ships byte-identical app files to the other Linux
+# installers. The release workflow (.github/workflows/snap-store.yml) remains
+# the primary path; keep the interfaces below in step with the `snap-store`
+# target in electron/electron-builder.config.mjs and
+# docs/store-publishing/snap-store.md.
+name: animestudio
+title: AnimeStudio
+summary: Local voice cloning, voice design, dubbing and dictation on your computer.
+description: |
+  AnimeStudio is an open-source, fully local studio for voice cloning, voice
+  design, video dubbing, audiobooks and real-time dictation. Models run on
+  your own machine, with no account or API key; model downloads and other
+  network features run when you start them.
+license: AGPL-3.0-only
+website: https://animestudio.sh
+source-code: https://github.com/paswans05/AnimeStudio
+issues: https://github.com/paswans05/AnimeStudio/issues
+icon: snap/gui/animestudio.png
+base: core22
+grade: stable
+confinement: strict
+adopt-info: animestudio
+architectures:
+  - build-on: [amd64]
+    build-for: [amd64]
+
+plugs:
+  browser-sandbox:
+    interface: browser-support
+    allow-sandbox: false
+
+apps:
+  animestudio:
+    # XWayland by default: native Wayland segfaults (#3878). A later
+    # --ozone-platform=wayland on the command line wins.
+    command: opt/AnimeStudio/animestudio-electron --no-sandbox --ozone-platform=x11
+    desktop: usr/share/applications/animestudio.desktop
+    extensions: [gnome]
+    environment:
+      # snapd updates the snap; the in-app updater must not.
+      ANIMESTUDIO_DISABLE_UPDATER: "1"
+      TMPDIR: $XDG_RUNTIME_DIR
+    plugs:
+      - browser-sandbox
+      - desktop
+      - desktop-legacy
+      - home
+      - x11
+      - wayland
+      - unity7
+      - network
+      - network-bind
+      - gsettings
+      - audio-playback
+      - audio-record
+      - pulseaudio
+      - opengl
+
+parts:
+  animestudio:
+    plugin: nil
+    build-packages: [curl, jq, dpkg]
+    override-pull: |
+      tag=$(curl -fsSL https://api.github.com/repos/paswans05/AnimeStudio/releases/latest | jq -r .tag_name)
+      version="${tag#v}"
+      craftctl set version="$version"
+      curl -fsSL -o animestudio.deb \
+        "https://github.com/paswans05/AnimeStudio/releases/download/${tag}/AnimeStudio-${version}-linux-x64.deb"
+      curl -fsSL -o SHA256SUMS.txt \
+        "https://github.com/paswans05/AnimeStudio/releases/download/${tag}/SHA256SUMS.txt"
+      expected=$(grep " AnimeStudio-${version}-linux-x64.deb\$" SHA256SUMS.txt | cut -d' ' -f1)
+      echo "${expected}  animestudio.deb" | sha256sum -c -
+    override-build: |
+      dpkg -x animestudio.deb "$CRAFT_PART_INSTALL"
+      desktop="$CRAFT_PART_INSTALL/usr/share/applications"
+      mv "$desktop/AnimeStudio.desktop" "$desktop/animestudio.desktop"
+      sed -i -e 's|^Exec=.*|Exec=animestudio %U|' \
+             -e 's|^Icon=.*|Icon=${SNAP}/meta/gui/animestudio.png|' "$desktop/animestudio.desktop"
+      # Strict confinement cannot use the setuid sandbox helper.
+      rm -f "$CRAFT_PART_INSTALL/opt/AnimeStudio/chrome-sandbox"
+    stage-packages:
+      - libnss3
+      - libxss1
+      - libasound2
+      - libgbm1
+      - libsecret-1-0
+      - libnotify4
+      - libxtst6
+      - libuuid1
