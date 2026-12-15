@@ -2126,6 +2126,8 @@
     "emptyText": "Začnite svoj príbeh pridaním dialógu a riadkov rozprávania.Priraďte každej postave hlas v obsadení.",
     "addFirst": "Pridať prvý riadok",
     "linePlaceholder": "Enter dialóg alebo rozprávanie... použite [pause 0.5s] pre tichú prestávku",
+    "visual": "Vizuál",
+    "visualPlaceholder": "Opíšte vizuálnu alebo animačnú scénu pre tento riadok…",
     "text": "text",
     "defaultVoice": "Predvolené",
     "inlineVoice": "Nastaviť inline hlas",

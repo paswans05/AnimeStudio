@@ -1913,6 +1913,8 @@
     "emptyText": "Bắt đầu câu chuyện của bạn bằng cách thêm lời thoại và lời kể. Gán cho mỗi nhân vật một giọng nói trong Cast.",
     "addFirst": "Thêm dòng đầu tiên",
     "linePlaceholder": "Nhập đoạn hội thoại hoặc tường thuật… sử dụng [pause 0.5s] để nghỉ im lặng",
+    "visual": "Hình ảnh",
+    "visualPlaceholder": "Mô tả cảnh hình ảnh hoặc hoạt ảnh cho dòng này…",
     "text": "văn bản",
     "defaultVoice": "Mặc định",
     "inlineVoice": "Đặt giọng nói nội tuyến",

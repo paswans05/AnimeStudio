@@ -225,15 +225,22 @@ export function StoryEditor({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = draft.lines.find((line) => line.id === selectedId) ?? null;
   const timeline = useStoryTimeline(draft);
+  const clipDurations = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const clip of timeline.clips) {
+      map.set(clip.id, Math.max(0.5, clip.end - clip.start));
+    }
+    return map;
+  }, [timeline.clips]);
   const changedLines = useMemo(
     () =>
       draft.output
         ? linesChangedSinceRender(
-            draft.lines,
-            draft.globalSpeed,
-            draft.outputScript,
-            timingContext(draft),
-          )
+          draft.lines,
+          draft.globalSpeed,
+          draft.outputScript,
+          timingContext(draft),
+        )
         : new Set<string>(),
     [
       draft.output,
@@ -250,12 +257,12 @@ export function StoryEditor({
     () =>
       draft.output
         ? linesInFailedChapters(
-            draft.lines,
-            draft.globalSpeed,
-            draft.outputScript,
-            draft.outputChapters,
-            timingContext(draft),
-          )
+          draft.lines,
+          draft.globalSpeed,
+          draft.outputScript,
+          draft.outputChapters,
+          timingContext(draft),
+        )
         : new Set<string>(),
     [
       draft.output,
@@ -441,6 +448,7 @@ export function StoryEditor({
                   canMerge={canMergeStoryLines(line, draft.lines[index + 1]) && !previewing}
                   showSpeaker={speakerChanges[index]}
                   start={formatLineTime(timeline.starts[index])}
+                  duration={clipDurations.get(line.id)}
                   active={activeId === line.id}
                   changed={changedLines.has(line.id)}
                   failed={failedLines.has(line.id)}
@@ -466,15 +474,15 @@ export function StoryEditor({
                       lines:
                         direction < 0
                           ? reorder(
-                              latest.current.lines,
-                              line.id,
-                              latest.current.lines[index - 1].id,
-                            )
+                            latest.current.lines,
+                            line.id,
+                            latest.current.lines[index - 1].id,
+                          )
                           : reorder(
-                              latest.current.lines,
-                              latest.current.lines[index + 1].id,
-                              line.id,
-                            ),
+                            latest.current.lines,
+                            latest.current.lines[index + 1].id,
+                            line.id,
+                          ),
                     })
                   }
                   onRemove={() =>
@@ -505,9 +513,9 @@ export function StoryEditor({
                 onClick={() =>
                   add(
                     '# ' +
-                      t('stories.chapterN', {
-                        n: draft.lines.filter((line) => line.text.startsWith('# ')).length + 1,
-                      }),
+                    t('stories.chapterN', {
+                      n: draft.lines.filter((line) => line.text.startsWith('# ')).length + 1,
+                    }),
                   )
                 }
               />

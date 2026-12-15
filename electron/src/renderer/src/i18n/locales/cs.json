@@ -2126,6 +2126,8 @@
     "emptyText": "Začněte svůj příběh přidáním dialogu a vyprávění.Přiřaďte každé postavě hlas v obsazení.",
     "addFirst": "Přidat první řádek",
     "linePlaceholder": "Zadejte dialog nebo vyprávění… pauzu vložíte pomocí [pause 0.5s]",
+    "visual": "Vizuál",
+    "visualPlaceholder": "Popište vizuální nebo animační scénu pro tento řádek…",
     "text": "text",
     "defaultVoice": "Výchozí",
     "inlineVoice": "Nastavit inline hlas",

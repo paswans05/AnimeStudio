@@ -2104,6 +2104,8 @@
     "emptyText": "Begin jou verhaal deur dialoog en vertelling by te voeg. Ken elke karakter 'n stem toe in die rolverdeling.",
     "addFirst": "Voeg by Eerste Lyn",
     "linePlaceholder": "Tik dialoog of vertelling… gebruik [pause 0.5s] vir ’n stilte",
+    "visual": "Visueel",
+    "visualPlaceholder": "Beskryf die visuele of animasietoneel vir hierdie reël…",
     "text": "teks",
     "defaultVoice": "Verstek",
     "inlineVoice": "Stel inlyn stem",

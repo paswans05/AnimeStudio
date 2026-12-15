@@ -2104,6 +2104,8 @@
     "emptyText": "Start your story by adding dialogue and narration lines. Assign each character a voice in the Cast.",
     "addFirst": "Add First Line",
     "linePlaceholder": "Enter dialogue or narration… use [pause 0.5s] for a silent break",
+    "visual": "Visual",
+    "visualPlaceholder": "Describe the visual or animation scene for this line…",
     "text": "text",
     "defaultVoice": "Default",
     "inlineVoice": "Set inline voice",

@@ -2104,6 +2104,8 @@
     "emptyText": "Kuanza hadithi yako kwa kuongeza mazungumzo na mistari ya maelezo. Kupewa kila tabia sauti katika Cast.",
     "addFirst": "Kuongeza Line kwanza",
     "linePlaceholder": "Enter mazungumzo au hadithi… kutumia [pause 0.5s] kwa ajili ya mapumziko kimya",
+    "visual": "Taswira",
+    "visualPlaceholder": "Eleza tukio la taswira au uhuishaji kwa mstari huu…",
     "text": "maandishi",
     "defaultVoice": "Kiwango cha awali",
     "inlineVoice": "Kuanzisha sauti inline",

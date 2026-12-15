@@ -2104,6 +2104,8 @@
     "emptyText": "Alustage oma lugu dialoogi ja jutustuse ridade lisamisega.Määrake igale tegelasele Castis hääl.",
     "addFirst": "Lisa esimene rida",
     "linePlaceholder": "Enter dialoog või jutustamine... kasutage [pause 0.5s] vaikimise pausi jaoks",
+    "visual": "Visuaal",
+    "visualPlaceholder": "Kirjelda selle rea visuaalset või animatsioonistseeni…",
     "text": "tekst",
     "defaultVoice": "Vaikimisi",
     "inlineVoice": "Määra sisseehitatud hääl",

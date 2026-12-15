@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import uuid
 from pathlib import Path
 from typing import Any
@@ -27,6 +28,7 @@ class AnimationGenerateRequest(BaseModel):
     style_id: str = Field(min_length=1, max_length=80)
     prompt: str = Field(min_length=1, max_length=4000)
     confirmed_provider_id: str = Field(min_length=1, max_length=80)
+    target_duration: float | None = Field(default=None, gt=0, le=300)
 
 
 def _configured_provider() -> tuple[Any | None, str | None]:
@@ -189,6 +191,7 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
         prompt,
         provider.id,
         task_manager,
+        target_duration=req.target_duration,
         meta={"style_id": style.id, "prompt": prompt},
     )
     return {"task_id": job_id}
@@ -233,3 +236,14 @@ def get_animation_video(job_id: str) -> FileResponse:
     if not video_path.is_file() or not video_path.stat().st_size:
         raise HTTPException(status_code=404, detail="Animation video not found.")
     return FileResponse(video_path, media_type="video/mp4")
+
+
+@router.delete("/animation/jobs/{job_id}")
+def delete_animation_job(job_id: str) -> dict[str, bool]:
+    if not _JOB_ID.fullmatch(job_id):
+        raise HTTPException(status_code=404, detail="Animation job not found.")
+    task_manager.cancel_task(job_id)
+    job_dir = Path(DATA_DIR) / "animations" / job_id
+    shutil.rmtree(job_dir, ignore_errors=True)
+    job_store.delete(job_id)
+    return {"deleted": True}

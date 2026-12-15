@@ -1912,6 +1912,8 @@
     "emptyText": "Beginnen Sie Ihre Geschichte, indem Sie Dialog- und Erzählzeilen hinzufügen. Weisen Sie jedem Charakter eine Stimme in der Besetzung zu.",
     "addFirst": "Erste Zeile hinzufügen",
     "linePlaceholder": "Geben Sie einen Dialog oder eine Erzählung ein ... verwenden Sie [pause 0.5s] für eine stille Pause",
+    "visual": "Visuell",
+    "visualPlaceholder": "Beschreibe die visuelle oder Animationsszene für diese Zeile…",
     "text": "Text",
     "defaultVoice": "Standard",
     "inlineVoice": "Stellen Sie die Inline-Stimme ein",

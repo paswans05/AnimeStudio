@@ -2104,6 +2104,8 @@
     "emptyText": "Kezdje el a történetet párbeszéd és narráció hozzáadásával, majd rendeljen hozzá minden karakterhez egy hangot a Castban.",
     "addFirst": "Első sor hozzáadása",
     "linePlaceholder": "Enter párbeszéd vagy narráció… használd a [pause 0.5s]-t a csendes szünetre",
+    "visual": "Vizuális",
+    "visualPlaceholder": "Írja le a sorhoz tartozó vizuális vagy animációs jelenetet…",
     "text": "szöveg",
     "defaultVoice": "Alapértelmezett",
     "inlineVoice": "Inline hang beállítása",

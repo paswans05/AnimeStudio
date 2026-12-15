@@ -2115,6 +2115,8 @@
     "emptyText": "Započnite svoju priču dodavanjem dijaloga i naracije. Dodijelite svakom liku glas u glumačkoj postavi.",
     "addFirst": "Dodaj prvi redak",
     "linePlaceholder": "Enter dijalog ili pripovijedanje… koristite [pause 0.5s] za tihu stanku",
+    "visual": "Vizual",
+    "visualPlaceholder": "Opišite vizualnu ili animacijsku scenu za ovaj redak…",
     "text": "tekst",
     "defaultVoice": "Zadano",
     "inlineVoice": "Postavite ugrađeni glas",

@@ -1912,6 +1912,8 @@
     "emptyText": "Börja din berättelse genom att lägga till dialog- och berättarrader. Tilldela varje karaktär en röst i rollen.",
     "addFirst": "Lägg till första raden",
     "linePlaceholder": "Gå in i dialog eller berättarröst... använd [pause 0.5s] för en tyst paus",
+    "visual": "Visuellt",
+    "visualPlaceholder": "Beskriv den visuella eller animerade scenen för den här raden…",
     "text": "text",
     "defaultVoice": "Standard",
     "inlineVoice": "Ställ in inline röst",

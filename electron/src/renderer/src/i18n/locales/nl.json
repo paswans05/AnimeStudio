@@ -1913,6 +1913,8 @@
     "emptyText": "Begin je verhaal door dialoog- en verhaallijnen toe te voegen. Geef elk personage een stem in de cast.",
     "addFirst": "Eerste regel toevoegen",
     "linePlaceholder": "Voer een dialoog of verhaal in... gebruik [pause 0.5s] voor een stille pauze",
+    "visual": "Visueel",
+    "visualPlaceholder": "Beschrijf de visuele of animatiescène voor deze regel…",
     "text": "tekst",
     "defaultVoice": "Standaard",
     "inlineVoice": "Inline stem instellen",

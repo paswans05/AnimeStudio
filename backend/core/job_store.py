@@ -314,6 +314,13 @@ def sweep_orphans_on_startup() -> int:
     return n
 
 
+def delete(job_id: str) -> None:
+    """Remove a job and its persisted events from the store."""
+    with db_conn() as conn:
+        conn.execute("DELETE FROM job_events WHERE job_id = ?", (job_id,))
+        conn.execute("DELETE FROM jobs WHERE id = ?", (job_id,))
+
+
 def has_active() -> bool:
     """Whether any persisted job is still queued or running in this process."""
     with db_conn() as conn:

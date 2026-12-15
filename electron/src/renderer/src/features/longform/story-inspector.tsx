@@ -7,6 +7,7 @@ import type { Draft } from './longform-session';
 import { ChoiceList, IconAction } from './story-chips';
 import { VoicePickList } from './voice-pick-list';
 import { formatLineTime, formatSpeed, type TimelineClip } from './story-timeline-model';
+import { LineVisualControl } from './story-visual';
 
 /** A clip's length in seconds, as the app's language writes it (1.5 s, 1,5 s). */
 export function formatClipLength(seconds: number, language: string) {
@@ -230,6 +231,15 @@ export function StoryInspector({
             {t('stories.reset')}
           </button>
         )}
+      </Section>
+      <Section title={t('stories.visual')}>
+        <LineVisualControl
+          line={line}
+          disabled={disabled}
+          targetDuration={clip ? Math.max(0.5, clip.end - clip.start) : undefined}
+          speakerName={character?.name ?? narrator?.name}
+          onUpdate={onUpdate}
+        />
       </Section>
     </div>
   );

@@ -11,6 +11,7 @@ import {
   type Mode,
 } from './longform-session';
 import { projectLibrary, type LongformProject } from './project-library';
+import { cleanupVisualCache } from './story-visual';
 import { describeError } from '@/lib/api/client';
 export function ProjectSettings({
   mode,
@@ -85,7 +86,12 @@ export function ProjectSettings({
     run(async () => {
       if (!confirmation) return;
       if (confirmation.action === 'delete') {
+        const linesToClean =
+          draft.projectId === confirmation.project.id
+            ? [...confirmation.project.draft.lines, ...draft.lines]
+            : confirmation.project.draft.lines;
         await projectLibrary.remove(confirmation.project.id);
+        await cleanupVisualCache(linesToClean);
         if (draft.projectId === confirmation.project.id) onChange({ projectId: null });
       } else {
         // Re-read after confirmation so an outdated list never opens a deleted record.

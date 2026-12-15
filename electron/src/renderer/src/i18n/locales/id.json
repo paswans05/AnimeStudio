@@ -1913,6 +1913,8 @@
     "emptyText": "Mulailah cerita Anda dengan menambahkan dialog dan alur narasi. Tetapkan suara untuk setiap karakter dalam Pemeran.",
     "addFirst": "Tambahkan Baris Pertama",
     "linePlaceholder": "Masuk ke dialog atau narasi… gunakan [pause 0.5s] untuk jeda hening",
+    "visual": "Visual",
+    "visualPlaceholder": "Jelaskan adegan visual atau animasi untuk baris ini…",
     "text": "teks",
     "defaultVoice": "Bawaan",
     "inlineVoice": "Atur suara sebaris",
