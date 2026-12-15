@@ -544,3 +544,14 @@ models:
     engines: []
     size_gb: 10.5
     note: "Installed from Tools > Sound effects. NVIDIA GPU only. Apache-2.0."
+
+  # Optional, explicit download for private in-app animation prompt planning.
+  - repo_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    label: "Qwen2.5 1.5B Instruct (local animation planner)"
+    role: LLM
+    families: [llm]
+    engines: []
+    size_gb: 3.1
+    required_files: ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"]
+    allow_patterns: ["*.json", "*.safetensors", "*.txt"]
+    note: "Optional local planner for Animate. Generation runs in AnimeStudio and does not use Ollama or send prompts to a remote provider."

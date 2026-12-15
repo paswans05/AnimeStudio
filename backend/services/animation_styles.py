@@ -280,9 +280,9 @@ def decode_planner_reply(reply: str, style_id: str) -> tuple[dict[str, Any], lis
     try:
         payload = json.loads(candidate)
     except (TypeError, ValueError) as exc:
-        raise ValueError("The configured AI provider returned an invalid animation plan.") from exc
+        raise ValueError("The local animation model returned an invalid animation plan.") from exc
     if not isinstance(payload, dict) or set(payload) != {"render_fields", "storyboard"}:
-        raise ValueError("The configured AI provider returned an incomplete animation plan.")
+        raise ValueError("The local animation model returned an incomplete animation plan.")
 
     render_fields = validate_spec(style_id, payload["render_fields"])
     storyboard = payload["storyboard"]

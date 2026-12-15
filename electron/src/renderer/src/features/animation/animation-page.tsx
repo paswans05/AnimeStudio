@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DownloadIcon, FilmIcon, LoaderCircleIcon, PlayIcon, WandSparklesIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import {
@@ -209,7 +210,13 @@ export function AnimationPage() {
       {status && !status.provider.ready && (
         <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
           <p className="font-medium">{t('settings.llmskills_needs_setup')}</p>
-          <p className="mt-1 text-muted-foreground">{t('settings.llmp_setup_hint')}</p>
+          <Link
+            to="/settings/models/$family"
+            params={{ family: 'llm' }}
+            className="mt-1 inline-block text-primary underline-offset-4 hover:underline"
+          >
+            {t('engineSidebar.llm')} · {t('modelSettings.models')}
+          </Link>
         </div>
       )}
 
@@ -319,9 +326,6 @@ export function AnimationPage() {
                   provider: status.provider.name,
                 })}
               </p>
-            )}
-            {!status?.provider.ready && status && (
-              <p className="text-sm text-muted-foreground">{t('settings.llmp_setup_hint')}</p>
             )}
             <div className="flex flex-wrap items-center gap-2">
               <Button type="button" disabled={!canGenerate} onClick={() => void startGeneration()}>

@@ -73,27 +73,19 @@ async def generate_animation(
     try:
         if sample_fields is None:
             if not prompt or not provider_id:
-                raise RuntimeError("Animation generation needs a prompt and a confirmed provider.")
+                raise RuntimeError("Animation generation needs a prompt and the local planner.")
+            from services import animation_local_model
+
+            if provider_id != animation_local_model.PROVIDER_ID:
+                raise RuntimeError("The local animation planner changed. Start the job again.")
             yield _event({"type": "progress", "stage": "planning"})
-            from services import llm_providers
-            from services.llm_backend import OpenAICompatBackend
-
-            provider = llm_providers.active_provider()
-            if provider is None or provider.id != provider_id:
-                raise RuntimeError("The configured AI provider changed. Review it and start again.")
-            configuration_error = llm_providers.configuration_error(provider)
-            if configuration_error:
-                raise RuntimeError(configuration_error)
-
-            backend = OpenAICompatBackend(provider=provider)
             reply = await asyncio.to_thread(
-                backend.chat,
+                animation_local_model.generate_completion,
                 system=(
                     "You are a story planner for a local template-based animation tool. "
                     "Return valid JSON only, following the user's required schema exactly."
                 ),
                 user=_planner_prompt(style_id, prompt),
-                timeout=90,
                 temperature=0.2,
             )
             render_fields, storyboard = decode_planner_reply(reply, style_id)

@@ -3833,6 +3833,28 @@
       "artifacts": [],
       "required_components": [],
       "upstream_access": "unknown"
+    },
+    {
+      "id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Qwen Team",
+      "source_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
+      "evidence_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/blob/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/README.md",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "runtime_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+      "runtime_pin_scope": "central",
+      "runtime_pin_source": "backend/services/hf_revisions.py",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [],
+      "upstream_access": "not_required",
+      "configured_at": "backend/config/models.yaml",
+      "notes": "The pinned upstream model card declares Apache-2.0. Component closure and output terms have not been independently reviewed; this record does not assert commercial clearance."
     }
   ],
   "dynamic_assets": [
