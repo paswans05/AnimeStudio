@@ -65,6 +65,7 @@ async def generate_animation(
     provider_id: str | None,
     task_manager: Any,
     sample_fields: dict[str, Any] | None = None,
+    target_duration: float | None = None,
 ) -> AsyncIterator[str]:
     """Plan a story or render a template sample, then create a local MP4."""
     process: Any | None = None
@@ -168,11 +169,47 @@ async def generate_animation(
             logger.error("Animation render failed for %s: %s", job_id, "\n".join(output_tail))
             raise RuntimeError("The animation renderer failed. Check the backend log for details.")
 
+        rendered_duration = template_duration(style_id, render_fields)
+        if target_duration is not None and target_duration > 0 and rendered_duration > 0:
+            ffmpeg_bin = env.get("FFMPEG_PATH")
+            if ffmpeg_bin and abs(rendered_duration - target_duration) > 0.05:
+                pts_scale = target_duration / rendered_duration
+                retimed_path = job_dir / "output.retimed.mp4"
+                retime_proc = await asyncio.to_thread(
+                    subprocess.run,
+                    [
+                        ffmpeg_bin,
+                        "-y",
+                        "-i",
+                        str(video_path),
+                        "-vf",
+                        f"setpts={pts_scale:.6f}*PTS",
+                        "-t",
+                        f"{target_duration:.3f}",
+                        "-an",
+                        "-c:v",
+                        "libx264",
+                        "-pix_fmt",
+                        "yuv420p",
+                        "-movflags",
+                        "+faststart",
+                        str(retimed_path),
+                    ],
+                    capture_output=True,
+                    text=True,
+                )
+                if retime_proc.returncode == 0 and retimed_path.is_file() and retimed_path.stat().st_size > 0:
+                    retimed_path.replace(video_path)
+                    rendered_duration = target_duration
+                else:
+                    retimed_path.unlink(missing_ok=True)
+                    logger.warning("FFmpeg retime failed for %s: %s", job_id, retime_proc.stderr)
+
         yield _event(
             {
                 "type": "done",
                 "style_id": style_id,
-                "duration": round(template_duration(style_id, render_fields), 2),
+                "duration": round(rendered_duration, 2),
                 "storyboard": storyboard,
                 "video_url": f"/animation/jobs/{job_id}/video",
             }

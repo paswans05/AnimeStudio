@@ -11,6 +11,7 @@ import { saveLocalFile } from '@/lib/local-export';
 import { StoryEditor } from './story-editor';
 import { StoryCast } from './story-cast';
 import { clearedScriptPatch, scriptSize } from './story-clear';
+import { cleanupVisualCache } from './story-visual';
 import { ConfirmDialog } from '../clone/confirm-dialog';
 import { AudiobookMarkupToolbar } from './audiobook-markup-toolbar';
 import { ChapterOutline } from './chapter-outline';
@@ -383,7 +384,10 @@ export function LongformPage({ mode }: { mode: Mode }) {
                   title={t('stories.clearScript')}
                   description={resetMessage}
                   confirmLabel={t('stories.clearScript')}
-                  onConfirm={() => set(clearedScriptPatch(mode))}
+                  onConfirm={() => {
+                    if (mode === 'stories') void cleanupVisualCache(draft.lines);
+                    set(clearedScriptPatch(mode));
+                  }}
                 />
                 {mode === 'audiobook' && !draft.script.trim() && (
                   <Button

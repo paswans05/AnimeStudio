@@ -25,7 +25,14 @@ import { beginAppActivity } from '@/lib/app-activity';
 import { publishLongformActivity, publishLongformFailure } from '@/lib/longform-activity';
 import { publicFailureFromEvent, type PublicFailure } from '@/lib/api/failure';
 import { parseProgressEvent, type RenderProgressSnapshot } from './render-eta';
-import { storyTimingKey, timingContext } from './story-timeline-model';
+import { storyTimeline, storyTimingKey, timingContext } from './story-timeline-model';
+import {
+  generateAnimation,
+  getAnimationStatus,
+  renderAnimationStylePreview,
+  streamAnimationJob,
+} from '@/lib/api/animation';
+import { buildSynchronizedVisualPrompt } from './story-visual';
 export type Mode = 'stories' | 'audiobook';
 export interface Character {
   id: string;
@@ -41,6 +48,7 @@ export interface LineVisual {
   prompt: string;
   jobId: string | null;
   videoUrl: string | null;
+  duration?: number;
 }
 export interface Line {
   /** Flagged for review (M), as editing suites mark clips; not sent to the render. */
@@ -751,6 +759,84 @@ async function persistedFinish(
   return null;
 }
 
+async function renderPendingStoryVisuals(
+  outputChapters: AudiobookRenderChapter[],
+  signal: AbortSignal,
+): Promise<void> {
+  const initialDraft = longformSession.state.drafts.stories;
+  const pending = initialDraft.lines.filter(
+    (line) => line.visual?.prompt?.trim() && !line.visual.videoUrl,
+  );
+  if (pending.length === 0) return;
+
+  const animStatus = await getAnimationStatus(signal);
+  if (!animStatus.renderer.available) {
+    if (animStatus.renderer.reason) patch({ error: animStatus.renderer.reason });
+    return;
+  }
+
+  const timeline = storyTimeline(initialDraft.lines, initialDraft.globalSpeed, {
+    chapters: outputChapters,
+    voices: timingContext(initialDraft),
+  });
+  const clipDuration = new Map<string, number>();
+  for (const clip of timeline.clips) {
+    clipDuration.set(clip.id, Math.max(0.5, Math.round((clip.end - clip.start) * 100) / 100));
+  }
+
+  for (const line of pending) {
+    if (signal.aborted) return;
+    const styleId = line.visual!.styleId || 'kurzgesagt';
+    const rawVisual = line.visual!.prompt.trim();
+    const targetDuration = clipDuration.get(line.id);
+    const speakerName = initialDraft.cast.find((c) => c.id === line.character)?.name;
+
+    const taskId =
+      animStatus.provider.ready && animStatus.provider.id
+        ? await generateAnimation({
+            style_id: styleId,
+            prompt: buildSynchronizedVisualPrompt(
+              rawVisual,
+              line.text,
+              speakerName,
+              targetDuration,
+            ).slice(0, 4000),
+            confirmed_provider_id: animStatus.provider.id,
+            ...(targetDuration ? { target_duration: targetDuration } : {}),
+          })
+        : await renderAnimationStylePreview(styleId);
+
+    await streamAnimationJob(
+      taskId,
+      (event) => {
+        if (event.type === 'done' && typeof event.video_url === 'string') {
+          const currentLines = longformSession.state.drafts.stories.lines;
+          editLongform('stories', {
+            lines: currentLines.map((item) =>
+              item.id === line.id
+                ? {
+                    ...item,
+                    visual: {
+                      styleId,
+                      prompt: rawVisual,
+                      jobId: taskId,
+                      videoUrl: event.video_url as string,
+                      duration:
+                        typeof event.duration === 'number' ? event.duration : targetDuration,
+                    },
+                  }
+                : item,
+            ),
+          });
+        } else if (event.type === 'error' && typeof event.reason === 'string') {
+          patch({ error: event.reason });
+        }
+      },
+      signal,
+    );
+  }
+}
+
 export async function renderLongform(mode: Mode, resumeId?: string) {
   if (controller || persistenceClosed) return;
   cancelRecovery(mode);
@@ -923,6 +1009,9 @@ export async function renderLongform(mode: Mode, resumeId?: string) {
       await consumeLongformStream(response, onEvent, { signal: current.signal });
       if (!done && !current.signal.aborted)
         throw new Error('Render stream ended before completion');
+      if (mode === 'stories' && !current.signal.aborted) {
+        await renderPendingStoryVisuals(outputChapters, current.signal);
+      }
     } catch (streamError) {
       // The backend persists every event, `done` included, before it streams it, so a
       // connection that drops near the end of a long render (a loaded machine, a

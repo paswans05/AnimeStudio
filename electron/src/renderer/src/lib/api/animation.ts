@@ -43,6 +43,7 @@ export interface AnimationGenerateInput {
   style_id: string;
   prompt: string;
   confirmed_provider_id: string;
+  target_duration?: number;
 }
 
 const jsonPost = (body?: unknown): RequestInit => ({
@@ -81,6 +82,13 @@ export async function cancelAnimationJob(jobId: string): Promise<void> {
   await apiJson<{ cancelled: boolean }>(
     `/animation/jobs/${encodeURIComponent(jobId)}/cancel`,
     jsonPost(),
+  );
+}
+
+export async function deleteAnimationJob(jobId: string): Promise<void> {
+  await apiJson<{ deleted: boolean }>(
+    `/animation/jobs/${encodeURIComponent(jobId)}`,
+    { method: 'DELETE' },
   );
 }
 

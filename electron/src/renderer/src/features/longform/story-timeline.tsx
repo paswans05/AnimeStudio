@@ -27,11 +27,13 @@ import {
 import { WaveformPlayer } from '@/components/waveform-player';
 import type { MediaPlayerInstance } from '@/components/media-player';
 import { requestPlaybackSeek, usePlaybackValue } from '@/lib/audio/playback-clock';
+import { animationVideoUrl } from '@/lib/api/animation';
 import { castColor } from './cast-color';
 import { IconAction, InfoTip } from './story-chips';
 import { TimelineTracks } from './story-timeline-tracks';
 import { useSkimAudio, useSkimming } from './story-skim';
 import {
+  clipAt,
   formatLineTime,
   type DropSlot,
   STORY_PLAYBACK,
@@ -113,6 +115,30 @@ export function StoryTimeline({
   const zoom = ZOOM_LEVELS[zoomIndex];
   const total = Math.max(timeline.total, 1);
 
+  const VISUAL_TRACK_ID = '__visual__';
+  const VISUAL_CLIP_PREFIX = 'visual:';
+
+  const visualMap = useMemo(() => {
+    const map = new Map<string, NonNullable<Line['visual']>>();
+    for (const line of draft.lines) {
+      if (line.visual?.videoUrl) map.set(line.id, line.visual);
+    }
+    return map;
+  }, [draft.lines]);
+
+  const visualClips = useMemo(
+    () =>
+      timeline.clips
+        .filter((clip) => visualMap.has(clip.id))
+        .map((clip) => ({
+          id: `${VISUAL_CLIP_PREFIX}${clip.id}`,
+          character: VISUAL_TRACK_ID,
+          start: clip.start,
+          end: clip.end,
+        })),
+    [timeline.clips, visualMap],
+  );
+
   const rowOf = useCallback((character?: string) => trackOf(draft.cast, character), [draft.cast]);
   const tracks = useMemo(() => {
     const used = new Set(timeline.clips.map((clip) => trackOf(draft.cast, clip.character)));
@@ -131,6 +157,27 @@ export function StoryTimeline({
     [draft.lines],
   );
   const textOf = useCallback((id: string) => lineText.get(id) ?? '', [lineText]);
+
+  const activeVisualClip = useMemo(() => {
+    if (visualClips.length === 0) return null;
+    if (time !== null) {
+      const hit = clipAt(visualClips, time);
+      if (hit) return hit;
+    }
+    return visualClips[0];
+  }, [visualClips, time]);
+  const activeVisual = activeVisualClip
+    ? visualMap.get(activeVisualClip.id.slice(VISUAL_CLIP_PREFIX.length)) ?? null
+    : null;
+  const stageVideo = useRef<HTMLVideoElement | null>(null);
+  useEffect(() => {
+    const video = stageVideo.current;
+    if (!video || !activeVisualClip || time === null) return;
+    const targetTime = Math.max(0, time - activeVisualClip.start);
+    if (Math.abs(video.currentTime - targetTime) > 0.25) {
+      video.currentTime = targetTime;
+    }
+  }, [activeVisualClip, time]);
 
   // Editing-suite keys for the render: Space plays or pauses, J jumps back,
   // K pauses, L plays (again for faster), Home/End go to either end.
@@ -456,6 +503,62 @@ export function StoryTimeline({
               focusStoryLine(clip.id);
             }}
           />
+          {visualClips.length > 0 && activeVisual?.videoUrl && (
+            <div
+              data-slot="timeline-video-panel"
+              className="border-t border-border/50 bg-muted/15 px-3 py-2 space-y-2"
+            >
+              <div className="flex items-center gap-3">
+                <video
+                  ref={stageVideo}
+                  data-slot="timeline-video-stage"
+                  controls
+                  playsInline
+                  preload="metadata"
+                  className="h-24 w-42 shrink-0 rounded-md border border-border/60 bg-black object-cover"
+                  src={animationVideoUrl(activeVisual.videoUrl)}
+                />
+                <div className="min-w-0 flex-1 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-foreground">{t('stories.visual')}</span>
+                    <span className="truncate text-muted-foreground">{activeVisual.styleId}</span>
+                  </div>
+                  <p className="line-clamp-1 text-xs text-muted-foreground">{activeVisual.prompt}</p>
+                  <div
+                    data-slot="timeline-video-track"
+                    className="relative h-6 w-full overflow-hidden rounded border border-border/50 bg-background/70"
+                  >
+                    {visualClips.map((clip) => {
+                      const lineId = clip.id.slice(VISUAL_CLIP_PREFIX.length);
+                      const v = visualMap.get(lineId);
+                      const leftPct = (clip.start / total) * 100;
+                      const widthPct = Math.max(((clip.end - clip.start) / total) * 100, 2);
+                      const isActive = activeVisualClip?.id === clip.id;
+                      return (
+                        <button
+                          key={clip.id}
+                          type="button"
+                          title={v ? `${v.styleId}: ${v.prompt}` : t('stories.visual')}
+                          className={
+                            isActive
+                              ? 'absolute inset-y-0.5 truncate rounded bg-primary/25 px-1.5 text-start text-[10px] font-medium text-primary ring-1 ring-primary/50'
+                              : 'absolute inset-y-0.5 truncate rounded bg-secondary px-1.5 text-start text-[10px] text-secondary-foreground hover:bg-secondary/80'
+                          }
+                          style={{ left: `${leftPct}%`, width: `${widthPct}%` }}
+                          onClick={() => {
+                            if (timeline.measured) seek(clip.start);
+                            focusStoryLine(lineId);
+                          }}
+                        >
+                          {v?.styleId ?? t('stories.visual')}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
         </>
       )}
     </section>

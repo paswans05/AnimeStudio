@@ -32,6 +32,7 @@ import { VoicePickList } from './voice-pick-list';
 import { formatSpeed } from './story-timeline-model';
 import { splitGaps } from './story-edit-tools';
 import { LineVisualControl } from './story-visual';
+import { animationVideoUrl } from '@/lib/api/animation';
 
 type Line = Draft['lines'][number];
 type Profile = { id: string; name: string };
@@ -76,6 +77,7 @@ export function StoryBlock({
   canPreview,
   showSpeaker = true,
   start,
+  duration,
   active = false,
   changed = false,
   failed = false,
@@ -105,6 +107,8 @@ export function StoryBlock({
   showSpeaker?: boolean;
   /** Estimated start time, shown in the gutter like a timeline position. */
   start?: string;
+  /** Narrator audio duration for this line in seconds. */
+  duration?: number;
   /** The line the render player is speaking now. */
   active?: boolean;
   /** The line sounds different from the last render (edited, re-cast or added since). */
@@ -315,7 +319,13 @@ export function StoryBlock({
       content={() => (
         <>
           <PopoverHeading>{t('stories.visual')}</PopoverHeading>
-          <LineVisualControl line={line} disabled={disabled} onUpdate={onUpdate} />
+          <LineVisualControl
+            line={line}
+            disabled={disabled}
+            targetDuration={duration}
+            speakerName={character?.name}
+            onUpdate={onUpdate}
+          />
         </>
       )}
     >
@@ -425,7 +435,7 @@ export function StoryBlock({
             <span className="w-10 shrink-0" aria-hidden="true" />
             <span className="min-w-0">{visualChip}</span>
           </div>
-          <div className="min-w-0">
+          <div className="min-w-0 space-y-1.5">
             <AutoSizeTextarea
               data-slot="line-visual-input"
               aria-label={t('stories.visualPlaceholder')}
@@ -440,10 +450,21 @@ export function StoryBlock({
                     prompt: e.target.value,
                     jobId: line.visual?.jobId ?? null,
                     videoUrl: line.visual?.videoUrl ?? null,
+                    duration: line.visual?.duration,
                   },
                 })
               }
             />
+            {line.visual?.videoUrl && (
+              <video
+                data-slot="line-visual-video"
+                controls
+                playsInline
+                preload="metadata"
+                className="h-28 w-48 rounded-md border border-border/60 bg-black object-cover"
+                src={animationVideoUrl(line.visual.videoUrl)}
+              />
+            )}
           </div>
         </>
       )}

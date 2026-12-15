@@ -233,7 +233,13 @@ export function StoryInspector({
         )}
       </Section>
       <Section title={t('stories.visual')}>
-        <LineVisualControl line={line} disabled={disabled} onUpdate={onUpdate} />
+        <LineVisualControl
+          line={line}
+          disabled={disabled}
+          targetDuration={clip ? Math.max(0.5, clip.end - clip.start) : undefined}
+          speakerName={character?.name ?? narrator?.name}
+          onUpdate={onUpdate}
+        />
       </Section>
     </div>
   );

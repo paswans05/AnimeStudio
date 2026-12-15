@@ -11,6 +11,7 @@ const animationMocks = vi.hoisted(() => ({
   renderAnimationStylePreview: vi.fn(),
   streamAnimationJob: vi.fn(),
   cancelAnimationJob: vi.fn(),
+  deleteAnimationJob: vi.fn(),
 }));
 
 vi.mock('@/lib/api/animation', () => ({
@@ -20,6 +21,8 @@ vi.mock('@/lib/api/animation', () => ({
 
 import { StoryBlock } from './story-block';
 import { StoryInspector } from './story-inspector';
+import { StoryTimeline } from './story-timeline';
+import { cleanupVisualCache } from './story-visual';
 import { blankLongformDraft, type Draft } from './longform-session';
 
 const profiles = [{ id: 'p1', name: 'Ava' }];
@@ -171,9 +174,171 @@ it('generates and attaches a visual to the selected line in StoryInspector', asy
         prompt: 'The stars awakened.',
         jobId: 'animation_job_1',
         videoUrl: '/animation/jobs/animation_job_1/video',
+        duration: undefined,
       },
     }),
   );
+});
+
+it('synchronizes prompt and target_duration with the narrator clip duration', async () => {
+  const draft = makeDraft();
+  draft.lines[1] = {
+    ...draft.lines[1],
+    visual: {
+      styleId: 'kurzgesagt',
+      prompt: 'Cosmic dust swirling into a bright star.',
+      jobId: null,
+      videoUrl: null,
+    },
+  };
+  const onUpdate = vi.fn();
+  animationMocks.generateAnimation.mockResolvedValue('animation_job_sync');
+  animationMocks.streamAnimationJob.mockImplementation(async (_jobId, onEvent) => {
+    onEvent({
+      type: 'done',
+      duration: 4.5,
+      video_url: '/animation/jobs/animation_job_sync/video',
+    });
+  });
+
+  render(
+    <StoryInspector
+      draft={draft}
+      profiles={profiles}
+      line={draft.lines[1]}
+      clips={[{ id: 'l1', character: 'n1', start: 0, end: 4.5 }]}
+      disabled={false}
+      canPreview={true}
+      previewing={false}
+      trackOf={(character) => character ?? ''}
+      onUpdate={onUpdate}
+      onPreview={vi.fn()}
+      onStopPreview={vi.fn()}
+    />,
+  );
+
+  const generateBtn = await screen.findByRole('button', { name: i18n.t('nav.animate') });
+  await waitFor(() => expect(generateBtn).not.toBeDisabled());
+  fireEvent.click(generateBtn);
+
+  await waitFor(() =>
+    expect(animationMocks.generateAnimation).toHaveBeenCalledWith({
+      style_id: 'kurzgesagt',
+      prompt: expect.stringContaining('Synchronize with Narrator speech (~4.5s): "The stars awakened."'),
+      confirmed_provider_id: 'local',
+      target_duration: 4.5,
+    }),
+  );
+  await waitFor(() =>
+    expect(onUpdate).toHaveBeenCalledWith({
+      visual: {
+        styleId: 'kurzgesagt',
+        prompt: 'Cosmic dust swirling into a bright star.',
+        jobId: 'animation_job_sync',
+        videoUrl: '/animation/jobs/animation_job_sync/video',
+        duration: 4.5,
+      },
+    }),
+  );
+});
+
+it('displays the animated video alongside the narrator line in StoryBlock', () => {
+  const draft = makeDraft();
+  draft.lines[1] = {
+    ...draft.lines[1],
+    visual: {
+      styleId: 'kurzgesagt',
+      prompt: 'Cosmic dust swirling into a bright star.',
+      jobId: 'animation_job_sync',
+      videoUrl: '/animation/jobs/animation_job_sync/video',
+      duration: 4.5,
+    },
+  };
+
+  const { container } = render(
+    <StoryBlock
+      count={draft.lines.length}
+      draft={draft}
+      profiles={profiles}
+      disabled={false}
+      canMerge={false}
+      canPreview={true}
+      previewing={false}
+      previewUrl={null}
+      inputRef={() => {}}
+      onUpdate={vi.fn()}
+      onPreview={vi.fn()}
+      onStopPreview={vi.fn()}
+      onInsert={vi.fn()}
+      onInlineVoice={vi.fn()}
+      onMove={vi.fn()}
+      onRemove={vi.fn()}
+      onMerge={vi.fn()}
+      line={draft.lines[1]}
+      index={1}
+    />,
+  );
+
+  const inlineVideo = container.querySelector('[data-slot="line-visual-video"]') as HTMLVideoElement;
+  expect(inlineVideo).not.toBeNull();
+  expect(inlineVideo.getAttribute('src')).toBe(
+    'http://localhost:17493/animation/jobs/animation_job_sync/video',
+  );
+});
+
+it('displays the visual track and video stage separately on StoryTimeline', () => {
+  const draft = makeDraft();
+  draft.lines[1] = {
+    ...draft.lines[1],
+    visual: {
+      styleId: 'kurzgesagt',
+      prompt: 'Cosmic dust swirling into a bright star.',
+      jobId: 'animation_job_sync',
+      videoUrl: '/animation/jobs/animation_job_sync/video',
+      duration: 4.5,
+    },
+  };
+
+  const { container } = render(<StoryTimeline draft={draft} src={null} />);
+
+  const videoPanel = container.querySelector('[data-slot="timeline-video-panel"]');
+  const videoTrack = container.querySelector('[data-slot="timeline-video-track"]');
+  const stageVideo = container.querySelector('[data-slot="timeline-video-stage"]') as HTMLVideoElement;
+  expect(videoPanel).not.toBeNull();
+  expect(videoTrack).not.toBeNull();
+  expect(stageVideo).not.toBeNull();
+  expect(stageVideo.getAttribute('src')).toBe(
+    'http://localhost:17493/animation/jobs/animation_job_sync/video',
+  );
+  expect(screen.getByText(i18n.t('stories.visual'))).toBeInTheDocument();
+});
+
+it('cleans up unique animation job caches when a project or script is removed', async () => {
+  animationMocks.deleteAnimationJob.mockResolvedValue(undefined);
+  await cleanupVisualCache([
+    {
+      id: 'l1',
+      text: 'Line 1',
+      profileId: null,
+      visual: { styleId: 'kurzgesagt', prompt: 'p1', jobId: 'animation_job_1', videoUrl: '/v1' },
+    },
+    {
+      id: 'l2',
+      text: 'Line 2',
+      profileId: null,
+      visual: { styleId: 'kurzgesagt', prompt: 'p2', jobId: 'animation_job_1', videoUrl: '/v1' },
+    },
+    {
+      id: 'l3',
+      text: 'Line 3',
+      profileId: null,
+      visual: { styleId: 'vox', prompt: 'p3', jobId: 'animation_job_2', videoUrl: '/v2' },
+    },
+  ]);
+
+  expect(animationMocks.deleteAnimationJob).toHaveBeenCalledTimes(2);
+  expect(animationMocks.deleteAnimationJob).toHaveBeenCalledWith('animation_job_1');
+  expect(animationMocks.deleteAnimationJob).toHaveBeenCalledWith('animation_job_2');
 });
 
 it('renders the attached visual video player and allows removing it', async () => {

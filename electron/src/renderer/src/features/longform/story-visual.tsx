@@ -6,6 +6,7 @@ import { Textarea } from '@/components/ui/textarea';
 import {
   animationVideoUrl,
   cancelAnimationJob,
+  deleteAnimationJob,
   generateAnimation,
   getAnimationStatus,
   listAnimationStyles,
@@ -22,6 +23,35 @@ type Line = Draft['lines'][number];
 
 const DEFAULT_STYLE_ID = 'kurzgesagt';
 
+export function buildSynchronizedVisualPrompt(
+  visualPrompt: string,
+  lineText: string,
+  speakerName?: string,
+  targetDuration?: number,
+): string {
+  const cleanVisual = visualPrompt.trim();
+  const cleanSpeech = lineText.trim();
+  if (!cleanVisual && !cleanSpeech) return '';
+  if (!cleanSpeech || cleanVisual === cleanSpeech) return cleanVisual || cleanSpeech;
+  const speaker = speakerName?.trim() || 'Narrator';
+  const durationNote =
+    targetDuration && targetDuration > 0 ? ` (~${targetDuration.toFixed(1)}s)` : '';
+  return `${cleanVisual}\n\nSynchronize with ${speaker} speech${durationNote}: "${cleanSpeech}"`;
+}
+
+/** Delete cached animation outputs on the backend for any visual jobs in `lines`. */
+export async function cleanupVisualCache(lines: ReadonlyArray<Line>): Promise<void> {
+  const jobIds = Array.from(
+    new Set(
+      lines
+        .map((line) => line.visual?.jobId)
+        .filter((id): id is string => typeof id === 'string' && id.length > 0),
+    ),
+  );
+  if (jobIds.length === 0) return;
+  await Promise.allSettled(jobIds.map((jobId) => deleteAnimationJob(jobId)));
+}
+
 /**
  * Per-line visual generator & previewer: lets every narrator/speaker line
  * attach an animated MP4 scene rendered by the local HyperFrames pipeline.
@@ -29,10 +59,14 @@ const DEFAULT_STYLE_ID = 'kurzgesagt';
 export function LineVisualControl({
   line,
   disabled,
+  targetDuration,
+  speakerName,
   onUpdate,
 }: {
   line: Line;
   disabled: boolean;
+  targetDuration?: number;
+  speakerName?: string;
   onUpdate: (patch: Partial<Line>) => void;
 }) {
   const { t } = useTranslation();
@@ -77,7 +111,15 @@ export function LineVisualControl({
 
   const runJob = async (mode: 'generate' | 'preview') => {
     if (disabled || busy) return;
-    const effectivePrompt = (prompt.trim() || line.text.trim()).slice(0, 4000);
+    const rawVisual = (prompt.trim() || line.text.trim()).slice(0, 4000);
+    const effectivePrompt = buildSynchronizedVisualPrompt(
+      rawVisual,
+      line.text,
+      speakerName,
+      targetDuration,
+    ).slice(0, 4000);
+    const roundedDuration =
+      targetDuration && targetDuration > 0 ? Math.round(targetDuration * 100) / 100 : undefined;
     if (mode === 'generate' && (!effectivePrompt || !providerId)) return;
 
     streamController.current?.abort();
@@ -92,6 +134,7 @@ export function LineVisualControl({
               style_id: styleId,
               prompt: effectivePrompt,
               confirmed_provider_id: providerId!,
+              ...(roundedDuration ? { target_duration: roundedDuration } : {}),
             })
           : await renderAnimationStylePreview(styleId);
       setActiveJobId(taskId);
@@ -101,9 +144,11 @@ export function LineVisualControl({
           if (event.type === 'done' && typeof event.video_url === 'string') {
             const nextVisual: LineVisual = {
               styleId,
-              prompt: effectivePrompt,
+              prompt: rawVisual,
               jobId: taskId,
               videoUrl: event.video_url,
+              duration:
+                typeof event.duration === 'number' ? event.duration : roundedDuration,
             };
             onUpdate({ visual: nextVisual });
           } else if (event.type === 'error') {

@@ -225,6 +225,13 @@ export function StoryEditor({
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const selected = draft.lines.find((line) => line.id === selectedId) ?? null;
   const timeline = useStoryTimeline(draft);
+  const clipDurations = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const clip of timeline.clips) {
+      map.set(clip.id, Math.max(0.5, clip.end - clip.start));
+    }
+    return map;
+  }, [timeline.clips]);
   const changedLines = useMemo(
     () =>
       draft.output
@@ -441,6 +448,7 @@ export function StoryEditor({
                   canMerge={canMergeStoryLines(line, draft.lines[index + 1]) && !previewing}
                   showSpeaker={speakerChanges[index]}
                   start={formatLineTime(timeline.starts[index])}
+                  duration={clipDurations.get(line.id)}
                   active={activeId === line.id}
                   changed={changedLines.has(line.id)}
                   failed={failedLines.has(line.id)}
