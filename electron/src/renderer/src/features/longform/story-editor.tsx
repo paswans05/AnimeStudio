@@ -229,11 +229,11 @@ export function StoryEditor({
     () =>
       draft.output
         ? linesChangedSinceRender(
-            draft.lines,
-            draft.globalSpeed,
-            draft.outputScript,
-            timingContext(draft),
-          )
+          draft.lines,
+          draft.globalSpeed,
+          draft.outputScript,
+          timingContext(draft),
+        )
         : new Set<string>(),
     [
       draft.output,
@@ -250,12 +250,12 @@ export function StoryEditor({
     () =>
       draft.output
         ? linesInFailedChapters(
-            draft.lines,
-            draft.globalSpeed,
-            draft.outputScript,
-            draft.outputChapters,
-            timingContext(draft),
-          )
+          draft.lines,
+          draft.globalSpeed,
+          draft.outputScript,
+          draft.outputChapters,
+          timingContext(draft),
+        )
         : new Set<string>(),
     [
       draft.output,
@@ -466,15 +466,15 @@ export function StoryEditor({
                       lines:
                         direction < 0
                           ? reorder(
-                              latest.current.lines,
-                              line.id,
-                              latest.current.lines[index - 1].id,
-                            )
+                            latest.current.lines,
+                            line.id,
+                            latest.current.lines[index - 1].id,
+                          )
                           : reorder(
-                              latest.current.lines,
-                              latest.current.lines[index + 1].id,
-                              line.id,
-                            ),
+                            latest.current.lines,
+                            latest.current.lines[index + 1].id,
+                            line.id,
+                          ),
                     })
                   }
                   onRemove={() =>
@@ -505,9 +505,9 @@ export function StoryEditor({
                 onClick={() =>
                   add(
                     '# ' +
-                      t('stories.chapterN', {
-                        n: draft.lines.filter((line) => line.text.startsWith('# ')).length + 1,
-                      }),
+                    t('stories.chapterN', {
+                      n: draft.lines.filter((line) => line.text.startsWith('# ')).length + 1,
+                    }),
                   )
                 }
               />

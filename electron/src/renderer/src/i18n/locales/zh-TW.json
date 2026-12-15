@@ -1913,6 +1913,8 @@
     "emptyText": "透過加入對話和旁白來開始你的故事。為演員陣容中的每個角色分配一個聲音。",
     "addFirst": "新增第一行",
     "linePlaceholder": "輸入對話或旁白…使用 [pause 0.5s] 進行靜默休息",
+    "visual": "視覺",
+    "visualPlaceholder": "描述此行的視覺或動畫場景…",
     "text": "文字",
     "defaultVoice": "預設",
     "inlineVoice": "設定內嵌語音",

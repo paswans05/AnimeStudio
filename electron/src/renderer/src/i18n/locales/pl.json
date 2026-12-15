@@ -1934,6 +1934,8 @@
     "emptyText": "Rozpocznij swoją historię od dodania dialogów i linii narracji. Przypisz każdej postaci głos w obsadzie.",
     "addFirst": "Dodaj pierwszą linię",
     "linePlaceholder": "Wprowadź dialog lub narrację… użyj [pause 0.5s], aby zrobić cichą przerwę",
+    "visual": "Wizualizacja",
+    "visualPlaceholder": "Opisz scenę wizualną lub animację dla tej linii…",
     "text": "tekst",
     "defaultVoice": "Domyślne",
     "inlineVoice": "Ustaw głos wbudowany",

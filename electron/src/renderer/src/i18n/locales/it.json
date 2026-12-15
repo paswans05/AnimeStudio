@@ -1923,6 +1923,8 @@
     "emptyText": "Inizia la tua storia aggiungendo linee di dialogo e narrazione. Assegna a ogni personaggio una voce nel cast.",
     "addFirst": "Aggiungi la prima riga",
     "linePlaceholder": "Inserisci un dialogo o una narrazione... usa [pause 0.5s] per una pausa silenziosa",
+    "visual": "Visivo",
+    "visualPlaceholder": "Descrivi la scena visiva o di animazione per questa riga…",
     "text": "testo",
     "defaultVoice": "Predefinito",
     "inlineVoice": "Imposta la voce in linea",

@@ -2115,6 +2115,8 @@
     "emptyText": "Comença la teva història afegint diàlegs i línies de narració. Assigna a cada personatge una veu en el repartiment.",
     "addFirst": "Afegeix primera línia",
     "linePlaceholder": "Escriu el diàleg o la narració… fes servir [pause 0.5s] per fer una pausa",
+    "visual": "Visual",
+    "visualPlaceholder": "Descriu l’escena visual o d’animació per a aquesta línia…",
     "text": "text",
     "defaultVoice": "Per omissió",
     "inlineVoice": "Estableix la veu en línia",

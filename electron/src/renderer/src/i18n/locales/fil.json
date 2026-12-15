@@ -2104,6 +2104,8 @@
     "emptyText": "Magsimula ang iyong kuwento sa pamamagitan ng pagdaragdag ng mga linya ng dialogue at narration. Magtalaga ng bawat character ng isang boses sa Cast.",
     "addFirst": "Magdagdag ng Unang Linya",
     "linePlaceholder": "Enter dialogue o pagsasalaysay … gamitin ang [pause 0.5s] para sa isang tahimik na break",
+    "visual": "Biswal",
+    "visualPlaceholder": "Ilarawan ang biswal o eksenang animasyon para sa linyang ito…",
     "text": "teksto",
     "defaultVoice": "Paunang setting",
     "inlineVoice": "Itakda ang inline na boses",

@@ -19,6 +19,7 @@ import {
   WindIcon,
   ZapIcon,
   EllipsisIcon,
+  FilmIcon,
 } from 'lucide-react';
 import { isChapterLine } from '@shared/utils/storyExport';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,7 @@ import { AutoSizeTextarea, ChipPopover, ChoiceList, IconAction } from './story-c
 import { VoicePickList } from './voice-pick-list';
 import { formatSpeed } from './story-timeline-model';
 import { splitGaps } from './story-edit-tools';
+import { LineVisualControl } from './story-visual';
 
 type Line = Draft['lines'][number];
 type Profile = { id: string; name: string };
@@ -303,6 +305,23 @@ export function StoryBlock({
       {ownSpeed ? speedText : undefined}
     </ChipPopover>
   );
+  const visualChip = (
+    <ChipPopover
+      label={t('stories.visual')}
+      icon={FilmIcon}
+      tone={line.visual?.videoUrl ? 'accent' : 'muted'}
+      disabled={disabled}
+      contentClassName="w-80"
+      content={() => (
+        <>
+          <PopoverHeading>{t('stories.visual')}</PopoverHeading>
+          <LineVisualControl line={line} disabled={disabled} onUpdate={onUpdate} />
+        </>
+      )}
+    >
+      {line.visual?.videoUrl ? line.visual.styleId : t('stories.visual')}
+    </ChipPopover>
+  );
   return (
     <div
       data-slot="story-block"
@@ -400,6 +419,34 @@ export function StoryBlock({
           </div>
         )}
       </div>
+      {!heading && (
+        <>
+          <div className="flex min-w-0 items-start gap-2 pt-px">
+            <span className="w-10 shrink-0" aria-hidden="true" />
+            <span className="min-w-0">{visualChip}</span>
+          </div>
+          <div className="min-w-0">
+            <AutoSizeTextarea
+              data-slot="line-visual-input"
+              aria-label={t('stories.visualPlaceholder')}
+              placeholder={t('stories.visualPlaceholder')}
+              className="pe-2 py-0.5 text-xs leading-[1.45] text-muted-foreground"
+              value={line.visual?.prompt ?? ''}
+              disabled={disabled}
+              onChange={(e) =>
+                onUpdate({
+                  visual: {
+                    styleId: line.visual?.styleId ?? 'kurzgesagt',
+                    prompt: e.target.value,
+                    jobId: line.visual?.jobId ?? null,
+                    videoUrl: line.visual?.videoUrl ?? null,
+                  },
+                })
+              }
+            />
+          </div>
+        </>
+      )}
       {/* The row keeps an empty strip at its end for the ⋯ button, so the
           actions never sit over words being clicked or selected: they expand
           leftwards only while the pointer or keyboard focus is on ⋯ or on the

@@ -36,6 +36,12 @@ export interface Character {
   gender?: 'female' | 'male';
   age?: 'child' | 'teen' | 'young' | 'adult' | 'elderly';
 }
+export interface LineVisual {
+  styleId: string;
+  prompt: string;
+  jobId: string | null;
+  videoUrl: string | null;
+}
 export interface Line {
   /** Flagged for review (M), as editing suites mark clips; not sent to the render. */
   marked?: boolean;
@@ -44,6 +50,7 @@ export interface Line {
   id: string;
   text: string;
   profileId: string | null;
+  visual?: LineVisual;
 }
 export interface AudiobookRenderChapter {
   title: string;

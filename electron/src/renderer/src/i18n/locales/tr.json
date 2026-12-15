@@ -1912,6 +1912,8 @@
     "emptyText": "Hikayenize diyalog ve anlatım satırları ekleyerek başlayın. Cast'ta her karaktere bir ses atayın.",
     "addFirst": "İlk Satırı Ekle",
     "linePlaceholder": "Diyaloğa veya anlatıma girin… sessiz bir ara için [pause 0.5s] kullanın",
+    "visual": "Görsel",
+    "visualPlaceholder": "Bu satır için görsel veya animasyon sahnesini açıklayın…",
     "text": "metin",
     "defaultVoice": "Varsayılan",
     "inlineVoice": "Satır içi sesi ayarla",

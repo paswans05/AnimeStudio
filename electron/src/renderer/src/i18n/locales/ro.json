@@ -2115,6 +2115,8 @@
     "emptyText": "Începe povestea prin adăugarea de dialog și linii de narațiune. Atribuie fiecare personaj o voce în distribuție.",
     "addFirst": "Adaugă prima linie",
     "linePlaceholder": "Enter dialog sau narațiune… folosește [pause 0.5s] pentru o pauză de tăcere",
+    "visual": "Vizual",
+    "visualPlaceholder": "Descrieți scena vizuală sau de animație pentru această linie…",
     "text": "text",
     "defaultVoice": "Implicit",
     "inlineVoice": "Setează vocea inline",

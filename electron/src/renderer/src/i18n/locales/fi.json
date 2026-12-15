@@ -2104,6 +2104,8 @@
     "emptyText": "Aloita tarina lisäämällä dialogia ja kertomuksia, ja määritä jokaiselle hahmolle ääni Cast-valikossa.",
     "addFirst": "Lisää ensimmäinen rivi",
     "linePlaceholder": "Kirjoita vuoropuhelua tai kerrontaa… lisää hiljainen tauko merkinnällä [pause 0.5s]",
+    "visual": "Visuaali",
+    "visualPlaceholder": "Kuvaile tämän rivin visuaalinen tai animaatiokohtaus…",
     "text": "teksti",
     "defaultVoice": "Oletus",
     "inlineVoice": "Aseta inline-ääni",

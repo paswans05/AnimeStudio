@@ -2104,6 +2104,8 @@
     "emptyText": "Start din historie ved at tilføje dialog og fortællingslinjer, og tildel hver karakter en stemme i Cast.",
     "addFirst": "Tilføj første linje",
     "linePlaceholder": "Skriv dialog eller fortælling… brug [pause 0.5s] til en stille pause",
+    "visual": "Visuel",
+    "visualPlaceholder": "Beskriv den visuelle eller animerede scene for denne linje…",
     "text": "tekst",
     "defaultVoice": "Standard",
     "inlineVoice": "Indstil inline stemme",

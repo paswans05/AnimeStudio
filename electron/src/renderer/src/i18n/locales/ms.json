@@ -2104,6 +2104,8 @@
     "emptyText": "Mulakan cerita anda dengan menambah dialog dan baris naratif. Tetapkan setiap watak suara dalam Cast.",
     "addFirst": "Tambah Baris Pertama",
     "linePlaceholder": "Enter dialog atau naratif... guna [pause 0.5s] untuk rehat senyap",
+    "visual": "Visual",
+    "visualPlaceholder": "Huraikan adegan visual atau animasi untuk baris ini…",
     "text": "teks",
     "defaultVoice": "Lalai",
     "inlineVoice": "Tetapkan suara dalaman",
