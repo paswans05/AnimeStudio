@@ -17,6 +17,7 @@ from core import job_store
 from core.config import DATA_DIR
 from core.tasks import task_manager
 from services.animation_generation import generate_animation
+from services import animation_local_model
 from services.animation_renderer import RendererUnavailable, renderer_environment, renderer_status
 from services.animation_styles import editable_defaults, list_styles, resolve_style
 
@@ -29,16 +30,6 @@ class AnimationGenerateRequest(BaseModel):
     prompt: str = Field(min_length=1, max_length=4000)
     confirmed_provider_id: str = Field(min_length=1, max_length=80)
     target_duration: float | None = Field(default=None, gt=0, le=300)
-
-
-def _configured_provider() -> tuple[Any | None, str | None]:
-    from services import llm_providers
-
-    provider = llm_providers.active_provider()
-    if provider is None:
-        return None, "Configure an AI provider in Settings → LLM Providers."
-    reason = llm_providers.configuration_error(provider)
-    return provider, reason
 
 
 def _job_output_path(job_id: str) -> Path:
@@ -98,20 +89,16 @@ def get_animation_styles() -> dict[str, Any]:
 
 @router.get("/animation/status")
 def get_animation_status() -> dict[str, Any]:
-    provider, provider_error = _configured_provider()
+    ready = animation_local_model.is_model_installed()
     return {
         "renderer": renderer_status(),
-        "provider": (
-            {
-                "id": provider.id,
-                "name": provider.display_name,
-                "local": provider.local,
-                "ready": provider_error is None,
-                "reason": provider_error,
-            }
-            if provider is not None
-            else {"id": None, "name": None, "local": None, "ready": False, "reason": provider_error}
-        ),
+        "provider": {
+            "id": animation_local_model.PROVIDER_ID,
+            "name": animation_local_model.DISPLAY_NAME,
+            "local": True,
+            "ready": ready,
+            "reason": None if ready else "Download the local animation planner model from Settings > Models > LLM.",
+        },
     }
 
 
@@ -169,16 +156,15 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
     except RendererUnavailable as exc:
         raise HTTPException(status_code=501, detail=str(exc)) from exc
 
-    provider, provider_error = _configured_provider()
-    if provider is None or provider_error:
+    if not animation_local_model.is_model_installed():
         raise HTTPException(
             status_code=409,
-            detail=provider_error or "Configure an AI provider before generating an animation.",
+            detail="Download the local animation planner model from Settings > Models > LLM.",
         )
-    if provider.id != req.confirmed_provider_id:
+    if animation_local_model.PROVIDER_ID != req.confirmed_provider_id:
         raise HTTPException(
             status_code=409,
-            detail="The configured AI provider changed. Review it before sending the prompt.",
+            detail="The local animation planner changed. Review it before generating.",
         )
 
     job_id = f"animation_{uuid.uuid4().hex}"
@@ -189,7 +175,7 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
         job_id,
         style.id,
         prompt,
-        provider.id,
+        animation_local_model.PROVIDER_ID,
         task_manager,
         target_duration=req.target_duration,
         meta={"style_id": style.id, "prompt": prompt},

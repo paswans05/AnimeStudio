@@ -28,12 +28,13 @@ disabled. Their upstream folders contain example-specific shot engines rather
 than builders compatible with the shared template interface. They need separate
 adaptation and render tests before they can generate videos.
 
-Each enabled style uses a fixed template. On Generate, the app sends the prompt
-to the currently configured AI provider after displaying which provider will
-receive it. The provider returns a short storyboard and template fields; the
-backend validates those fields and does not execute model-generated code.
-Templates animate only the content their fields support. They do not create
-arbitrary characters, actions, or cinematography.
+Each enabled style uses a fixed template. Download the optional Qwen2.5 1.5B
+Instruct planner from Settings → Models → LLM before generating. Animate runs
+that model inside AnimeStudio to turn the prompt into a short storyboard and
+template fields; it does not use Ollama, another model server, or a remote
+provider. The backend validates the result and does not execute model-generated
+code. Templates animate only the content their fields support. They do not
+create arbitrary characters, actions, or cinematography.
 
 The Preview button renders a real MP4 from the selected template's sample
 content and does not call an AI provider. Generated videos and storyboards are
@@ -51,10 +52,11 @@ fast-capture path for compatibility with current Chrome canvas behavior.
 Animation jobs run on the local backend and completed files are stored in the
 app data directory.
 
-The LLM request is the only generation step that sends the prompt outside the
-local machine, and it goes only to the provider the user configured and
-confirmed. Sample previews use no provider. Optional voiceover and audio are
-not required for video generation.
+Prompts and model inference stay on the local machine. The planner is an
+optional, explicit download in the model catalogue; without it, Animate asks
+the user to download it rather than falling back to a network provider. Sample
+previews use no language model. Optional voiceover and audio are not required
+for video generation.
 
 ## Upstream attribution
 

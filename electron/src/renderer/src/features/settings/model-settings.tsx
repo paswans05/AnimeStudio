@@ -1,4 +1,4 @@
-import { ChevronRightIcon, CpuIcon } from 'lucide-react';
+import { ChevronRightIcon, CpuIcon, FilmIcon } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { useTranslation } from 'react-i18next';
 import { useState } from 'react';
@@ -26,6 +26,7 @@ import { CompactOverlaySettings } from './compact-overlay-settings';
 import { DiarisationSettings } from './model-list/diarisation-list';
 import { DictationList } from './model-list/dictation-list';
 import { EngineFamilyList } from './model-list/engine-family-list';
+import { LlmModelList } from './model-list/llm-model-list';
 
 export { DiarisationSettings };
 
@@ -110,6 +111,7 @@ function FamilyIndex() {
         )}
       </SettingsSection>
       <div hidden={Boolean(needle)} className="space-y-1">
+        <LlmModelList title={t('nav.animate')} icon={FilmIcon} />
         <PerformanceModelPacks />
         <VoicePreviewsSettings />
         <MirrorSettings />
@@ -130,6 +132,7 @@ export function ModelSettings({ family }: { family?: ModelFamily }) {
     case 'llm':
       return (
         <>
+          <LlmModelList />
           <LlmProviders />
           <LlmSkills />
         </>

@@ -1,5 +1,30 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+vi.mock('@tanstack/react-router', () => ({
+  Link: ({
+    to,
+    params,
+    children,
+    className,
+  }: {
+    to: string;
+    params?: Record<string, string>;
+    children: ReactNode;
+    className?: string;
+  }) => {
+    const href = Object.entries(params ?? {}).reduce(
+      (acc, [key, value]) => acc.replace(`$${key}`, value),
+      to,
+    );
+    return (
+      <a href={href} className={className}>
+        {children}
+      </a>
+    );
+  },
+}));
 
 const api = vi.hoisted(() => ({
   cancelAnimationJob: vi.fn(),
@@ -37,7 +62,13 @@ beforeEach(() => {
   api.generateAnimation.mockResolvedValue('animation_123');
   api.getAnimationStatus.mockResolvedValue({
     renderer: { available: true, reason: null, browser: 'chrome' },
-    provider: { id: 'openai', name: 'OpenAI', local: false, ready: true, reason: null },
+    provider: {
+      id: 'animestudio-local',
+      name: 'AnimeStudio Local (Qwen2.5 1.5B)',
+      local: true,
+      ready: true,
+      reason: null,
+    },
   });
   api.listAnimationJobs.mockResolvedValue([]);
   api.listAnimationStyles.mockResolvedValue([
@@ -59,11 +90,13 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-it('discloses the configured provider and sends the prompt only after Generate is selected', async () => {
+it('discloses the local planner and sends the prompt only after Generate is selected', async () => {
   const { container } = render(<AnimationPage />);
   expect(container.querySelector('main')).toHaveClass('h-full', 'min-h-0', 'overflow-y-auto');
 
-  expect(await screen.findByText('animationGeneration.providerNotice:OpenAI')).toBeInTheDocument();
+  expect(
+    await screen.findByText('animationGeneration.providerNotice:AnimeStudio Local (Qwen2.5 1.5B)'),
+  ).toBeInTheDocument();
   expect(screen.getByText('animationGeneration.templateNote')).toBeInTheDocument();
   expect(screen.getByText('animationGeneration.unavailableStyle')).toBeInTheDocument();
 
@@ -76,9 +109,28 @@ it('discloses the configured provider and sends the prompt only after Generate i
     expect(api.generateAnimation).toHaveBeenCalledWith({
       style_id: 'graph',
       prompt: 'A traveler crosses a quiet plain.',
-      confirmed_provider_id: 'openai',
+      confirmed_provider_id: 'animestudio-local',
     }),
   );
+});
+
+it('links to the local planner model when it has not been downloaded', async () => {
+  api.getAnimationStatus.mockResolvedValue({
+    renderer: { available: true, reason: null, browser: 'chrome' },
+    provider: {
+      id: 'animestudio-local',
+      name: 'AnimeStudio Local (Qwen2.5 1.5B)',
+      local: true,
+      ready: false,
+      reason: 'Download the local animation planner model.',
+    },
+  });
+
+  render(<AnimationPage />);
+
+  expect(
+    await screen.findByRole('link', { name: 'engineSidebar.llm · modelSettings.models' }),
+  ).toHaveAttribute('href', '/settings/models/llm');
 });
 
 it('starts a template sample preview without submitting a prompt to the provider', async () => {
