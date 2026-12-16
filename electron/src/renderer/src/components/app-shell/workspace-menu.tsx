@@ -15,6 +15,7 @@ import {
   MicIcon,
   UsersRoundIcon,
   ChevronRightIcon,
+  ClapperboardIcon,
   BlocksIcon,
   WorkflowIcon,
   ActivityIcon,
@@ -29,6 +30,7 @@ type Destination = readonly [
   to:
   | '/'
   | '/clone'
+  | '/motion-brief'
   | '/animate'
   | '/audiobook'
   | '/projects'
@@ -56,6 +58,7 @@ const voiceDestinations: Destination[] = [
   ['/gallery', 'nav.gallery', LibraryIcon],
 ];
 const storyDestinations: Destination[] = [
+  ['/motion-brief', 'nav.motion_brief', ClapperboardIcon],
   ['/animate', 'nav.animate', AudioLinesIcon],
   ['/audiobook', 'audiobook.title', BookOpenIcon],
 ];

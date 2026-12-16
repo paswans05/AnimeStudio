@@ -161,3 +161,20 @@ it('marks Automate as current on any of its pages', () => {
     'true',
   );
 });
+
+it('orders MotionBrief, Animate, and Audiobook inside the Animate group', () => {
+  render(<WorkspaceNavigation />);
+  fireEvent.click(screen.getByRole('button', { name: 'nav.animate' }));
+  const links = [
+    screen.getByRole('link', { name: 'nav.motion_brief' }),
+    screen.getByRole('link', { name: 'nav.animate' }),
+    screen.getByRole('link', { name: 'audiobook.title' }),
+  ];
+  expect(links.map((el) => el.getAttribute('href'))).toEqual([
+    '/motion-brief',
+    '/animate',
+    '/audiobook',
+  ]);
+  expect(links[0].compareDocumentPosition(links[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  expect(links[1].compareDocumentPosition(links[2]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+});

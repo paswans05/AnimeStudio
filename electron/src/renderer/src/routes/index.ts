@@ -21,6 +21,10 @@ const AnimatePage = lazyRouteComponent(
   () => import('@/features/longform/longform-page'),
   'AnimatePage',
 );
+const MotionBriefPage = lazyRouteComponent(
+  () => import('@/features/animation/animation-page'),
+  'AnimationPage',
+);
 const AudiobookPage = lazyRouteComponent(
   () => import('@/features/longform/longform-page'),
   'AudiobookPage',
@@ -257,6 +261,11 @@ export const storiesRoute = createRoute({
   path: '/animate',
   component: AnimatePage,
 });
+export const motionBriefRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/motion-brief',
+  component: MotionBriefPage,
+});
 export const audiobookRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: '/audiobook',
@@ -360,6 +369,7 @@ export const routeTree = rootRoute.addChildren([
   sharingRoute,
   credentialsRoute,
   storiesRoute,
+  motionBriefRoute,
   audiobookRoute,
   projectsRoute,
   indexRoute,
