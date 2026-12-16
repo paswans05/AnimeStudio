@@ -22,27 +22,50 @@ VIDEO_PACK_PREF_KEY = "video_pack_active"
 
 _VIDEO_PACK_SPECS: tuple[dict[str, Any], ...] = (
     {
-        "id": "Qwen/Qwen2.5-1.5B-Instruct",
-        "name": "Qwen2.5 1.5B Instruct (Script & Scene Planner)",
-        "description": "Lightweight local planner for template-backed animation and scene scripts.",
-        "category": "script_scene",
-        "profiles": ("fast", "max"),
-        "download_url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct",
-        "file_size_gb": 3.1,
-        "installed_size_gb": 3.1,
-        "required_vram_gb": 2.0,
+        "id": "programmatic-animation-engine",
+        "name": "Programmatic Animation Engine (HTML/SVG/GSAP)",
+        "description": "Lightweight 2D prompt-to-animation, stick figures, text, shapes & MP4 export. No diffusion models required.",
+        "category": "video",
+        "engine": "ProgrammaticAnimationEngine",
+        "profiles": ("fast",),
+        "download_url": "",
+        "file_size_gb": 0.0,
+        "installed_size_gb": 0.0,
+        "required_vram_gb": 0.0,
         "required_ram_gb": 4.0,
         "cuda_compatible": True,
         "supports_text_to_video": True,
-        "format": "safetensors",
-        "license": "Apache-2.0",
+        "requires_download": False,
+        "is_cloud": False,
+        "format": "html/gsap",
+        "license": "MIT",
+    },
+    {
+        "id": "motion-graphics-engine",
+        "name": "Motion Graphics Engine (GSAP + Three.js + HyperFrames)",
+        "description": "Timeline-based 2D/3D motion graphics, kinetic typography, charts, and camera movements.",
+        "category": "video",
+        "engine": "MotionGraphicsEngine",
+        "profiles": ("balanced",),
+        "download_url": "",
+        "file_size_gb": 0.0,
+        "installed_size_gb": 0.0,
+        "required_vram_gb": 0.0,
+        "required_ram_gb": 4.0,
+        "cuda_compatible": True,
+        "supports_text_to_video": True,
+        "requires_download": False,
+        "is_cloud": False,
+        "format": "three.js/hyperframes",
+        "license": "MIT",
     },
     {
         "id": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q4_K_M",
-        "name": "Wan 2.1 1.3B GGUF (Q4_K_M, 480p)",
+        "name": "Wan 2.1 1.3B GGUF (Q4_K_M, 480p AI Video)",
         "description": "4-bit quantized 480p text-to-video diffusion with CPU offload for 4 GB+ GPUs.",
         "category": "video",
-        "profiles": ("balanced",),
+        "engine": "AIVideoEngine",
+        "profiles": ("quality",),
         "download_url": "https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
         "file_size_gb": 7.42,
         "installed_size_gb": 7.42,
@@ -50,16 +73,19 @@ _VIDEO_PACK_SPECS: tuple[dict[str, Any], ...] = (
         "required_ram_gb": 8.0,
         "cuda_compatible": True,
         "supports_text_to_video": True,
+        "requires_download": True,
+        "is_cloud": False,
         "format": "gguf",
         "license": "Apache-2.0",
         "quant": "Q4_K_M",
     },
     {
         "id": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M",
-        "name": "Wan 2.1 1.3B GGUF (Q5_K_M, 480p)",
+        "name": "Wan 2.1 1.3B GGUF (Q5_K_M, 480p AI Video)",
         "description": "5-bit quantized 480p text-to-video diffusion for higher motion and detail.",
         "category": "video",
-        "profiles": ("quality", "max"),
+        "engine": "AIVideoEngine",
+        "profiles": ("quality",),
         "download_url": "https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
         "file_size_gb": 7.62,
         "installed_size_gb": 7.62,
@@ -67,9 +93,30 @@ _VIDEO_PACK_SPECS: tuple[dict[str, Any], ...] = (
         "required_ram_gb": 12.0,
         "cuda_compatible": True,
         "supports_text_to_video": True,
+        "requires_download": True,
+        "is_cloud": False,
         "format": "gguf",
         "license": "Apache-2.0",
         "quant": "Q5_K_M",
+    },
+    {
+        "id": "hybrid-cloud-ai-studio",
+        "name": "Hybrid Cloud AI Studio (Wan 2.2 / LTX-Video / HunyuanVideo)",
+        "description": "Cloud GPU-powered multi-model orchestration, lip-sync, and high-res export.",
+        "category": "video",
+        "engine": "HybridCloudEngine",
+        "profiles": ("max",),
+        "download_url": "",
+        "file_size_gb": 0.0,
+        "installed_size_gb": 0.0,
+        "required_vram_gb": 0.0,
+        "required_ram_gb": 4.0,
+        "cuda_compatible": True,
+        "supports_text_to_video": True,
+        "requires_download": False,
+        "is_cloud": True,
+        "format": "cloud-gpu",
+        "license": "Remote API",
     },
 )
 
@@ -135,6 +182,11 @@ def detect_video_hardware() -> dict[str, Any]:
 
 def _model_installed(spec: dict[str, Any]) -> tuple[bool, float]:
     """Return (installed, installed_size_gb) from real local cache/files."""
+    # Cloud models must never be reported as locally downloaded.
+    if spec.get("is_cloud"):
+        return False, 0.0
+    if not spec.get("requires_download", True):
+        return True, 0.0
     entry_id = spec["id"]
     if entry_id == animation_local_model.MODEL_ID:
         installed = animation_local_model.is_model_installed()
@@ -156,11 +208,18 @@ def _model_installed(spec: dict[str, Any]) -> tuple[bool, float]:
 
 def _check_compatibility(spec: dict[str, Any], hw: dict[str, Any]) -> tuple[bool, str | None]:
     """Evaluate hardware compatibility honestly against VRAM, RAM, and CUDA."""
+    from services.video_engines import cloud_video_configured
+
+    if spec.get("is_cloud"):
+        if not cloud_video_configured():
+            return False, "Configure ANIMESTUDIO_CLOUD_VIDEO_URL for remote GPU rendering."
+        return True, None
+
     req_vram = float(spec["required_vram_gb"])
     req_ram = float(spec["required_ram_gb"])
 
-    if spec.get("category") == "video" and not hw.get("cuda_available"):
-        # Wan 2.1 GGUF requires CUDA for practical 480p diffusion; CPU-only is unsupported.
+    if spec.get("requires_download", True) and not hw.get("cuda_available"):
+        # Local AI video diffusion requires CUDA for practical 480p generation.
         return False, "Requires a CUDA-capable NVIDIA GPU."
 
     vram_total = hw.get("vram_total_gb")
@@ -205,7 +264,9 @@ def get_video_pack_state(tier: str | None = None) -> dict[str, Any]:
     pack_models = [m for m in models_out if selected_tier in m["profiles"]]
     compatible_models = [m for m in pack_models if m["compatible"]]
     installed_models = [m for m in pack_models if m["installed"]]
-    missing_compatible = [m for m in compatible_models if not m["installed"]]
+    missing_compatible = [
+        m for m in compatible_models if not m["installed"] and m.get("requires_download", True)
+    ]
 
     total_download_gb = round(sum(float(m["file_size_gb"]) for m in missing_compatible), 2)
     total_installed_gb = round(sum(float(m["installed_size_gb"]) for m in installed_models), 2)

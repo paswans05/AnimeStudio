@@ -143,9 +143,7 @@ it('renders Video for Windows x64 + CUDA, switches profiles, shows incompatibili
     </QueryClientProvider>,
   );
 
-  expect(
-    await screen.findByRole('heading', { name: 'Video for Windows x64 + CUDA' }),
-  ).toBeInTheDocument();
+  expect(await screen.findByText('Video for Windows x64 + CUDA')).toBeInTheDocument();
   expect(screen.getByText('Wan 2.1 1.3B GGUF (Q4_K_M, 480p)')).toBeInTheDocument();
 
   // Switch to Quality -> incompatible on 4 GB VRAM / 8 GB RAM

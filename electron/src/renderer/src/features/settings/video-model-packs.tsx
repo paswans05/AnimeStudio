@@ -39,6 +39,8 @@ export interface VideoPackModel {
   required_ram_gb: number;
   cuda_compatible: boolean;
   supports_text_to_video: boolean;
+  requires_download?: boolean;
+  is_cloud?: boolean;
   format: string;
   license: string;
   quant?: string;
@@ -101,7 +103,9 @@ export function VideoModelPacks() {
       (job) => packIds.has(job.repo_id) && !TERMINAL_MODEL_INSTALL_STATES.has(job.state),
     ) ?? [];
   const packView = describeInstallGroup(activeJobs);
-  const missingCompatible = packModels.filter((model) => model.compatible && !model.installed);
+  const missingCompatible = packModels.filter(
+    (model) => model.compatible && !model.installed && model.requires_download !== false,
+  );
   const compatibleCount = packModels.filter((model) => model.compatible).length;
   const diskShortfall =
     missingCompatible.length > 0 && data

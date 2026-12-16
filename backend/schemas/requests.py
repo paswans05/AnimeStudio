@@ -375,3 +375,4 @@ class AnimationGenerateRequest(BaseModel):
     target_duration: Optional[float] = Field(default=None, gt=0, le=300)
     model_id: Optional[str] = Field(default=None, max_length=80)
     quant: Optional[str] = Field(default=None, max_length=32)
+    tier: Optional[str] = Field(default=None, max_length=32)

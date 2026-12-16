@@ -22,57 +22,67 @@ def _fake_hw(*, vram_total_gb=4.0, ram_total_gb=8.0, cuda=True):
     }
 
 
-def test_video_pack_4gb_vram_8gb_ram_compatibility(monkeypatch):
+def test_video_pack_four_tiers_and_4gb_vram_8gb_ram_compatibility(monkeypatch):
+    monkeypatch.delenv("ANIMESTUDIO_CLOUD_VIDEO_URL", raising=False)
     monkeypatch.setattr(video_model_packs, "detect_video_hardware", lambda: _fake_hw(vram_total_gb=4.0, ram_total_gb=8.0, cuda=True))
-    monkeypatch.setattr(video_model_packs, "_model_installed", lambda _spec: (False, 0.0))
     monkeypatch.setattr(video_model_packs, "get_active_video_pack", lambda: None)
+    monkeypatch.setattr(video_model_packs.animation_local_model, "is_wan_installed", lambda _q=None: False)
 
     fast = video_model_packs.get_video_pack_state("fast")
     assert fast["hardware"]["device_label"] == "Windows x64 + CUDA"
-    assert len(fast["models"]) == 1
+    assert fast["models"][0]["id"] == "programmatic-animation-engine"
     assert fast["models"][0]["compatible"] is True
+    assert fast["models"][0]["requires_download"] is False
 
     balanced = video_model_packs.get_video_pack_state("balanced")
-    assert balanced["models"][0]["id"] == "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q4_K_M"
+    assert balanced["models"][0]["id"] == "motion-graphics-engine"
     assert balanced["models"][0]["compatible"] is True
-    assert balanced["models"][0]["supports_text_to_video"] is True
+    assert balanced["models"][0]["requires_download"] is False
 
     quality = video_model_packs.get_video_pack_state("quality")
-    assert quality["models"][0]["id"] == "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M"
-    assert quality["models"][0]["compatible"] is False
-    assert "6.0 GB VRAM" in quality["models"][0]["compatibility_reason"]
+    by_id = {m["id"]: m for m in quality["models"]}
+    assert by_id["samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q4_K_M"]["compatible"] is True
+    assert by_id["samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M"]["compatible"] is False
+    assert "6.0 GB VRAM" in by_id["samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M"]["compatibility_reason"]
+
+    max_pack = video_model_packs.get_video_pack_state("max")
+    assert max_pack["models"][0]["id"] == "hybrid-cloud-ai-studio"
+    assert max_pack["models"][0]["installed"] is False
+    assert max_pack["models"][0]["is_cloud"] is True
+    assert max_pack["models"][0]["compatible"] is False
 
 
 def test_video_pack_cpu_only_marks_wan_incompatible(monkeypatch):
     monkeypatch.setattr(video_model_packs, "detect_video_hardware", lambda: _fake_hw(vram_total_gb=None, ram_total_gb=16.0, cuda=False))
-    monkeypatch.setattr(video_model_packs, "_model_installed", lambda _spec: (False, 0.0))
+    monkeypatch.setattr(video_model_packs.animation_local_model, "is_wan_installed", lambda _q=None: False)
     monkeypatch.setattr(video_model_packs, "get_active_video_pack", lambda: None)
 
-    balanced = video_model_packs.get_video_pack_state("balanced")
-    assert balanced["models"][0]["compatible"] is False
-    assert "CUDA" in balanced["models"][0]["compatibility_reason"]
+    quality = video_model_packs.get_video_pack_state("quality")
+    assert all(m["compatible"] is False for m in quality["models"])
+    assert "CUDA" in quality["models"][0]["compatibility_reason"]
 
 
 def test_video_pack_activation_persists_without_touching_tts_prefs(monkeypatch):
     stored = {}
+    monkeypatch.delenv("ANIMESTUDIO_CLOUD_VIDEO_URL", raising=False)
     monkeypatch.setattr(video_model_packs, "detect_video_hardware", lambda: _fake_hw(vram_total_gb=4.0, ram_total_gb=8.0, cuda=True))
-    monkeypatch.setattr(video_model_packs, "_model_installed", lambda spec: (spec["id"].endswith("Q4_K_M"), 7.42 if spec["id"].endswith("Q4_K_M") else 0.0))
+    monkeypatch.setattr(video_model_packs.animation_local_model, "is_wan_installed", lambda q=None: q == "Q4_K_M")
     monkeypatch.setattr(video_model_packs.prefs, "get", lambda k, d=None: stored.get(k, d))
     monkeypatch.setattr(video_model_packs.prefs, "set_", lambda k, v: stored.__setitem__(k, v))
 
-    active = video_model_packs.activate_video_pack("balanced")
-    assert active["tier"] == "balanced"
+    active = video_model_packs.activate_video_pack("quality")
+    assert active["tier"] == "quality"
     assert active["quant"] == "Q4_K_M"
     assert stored[video_model_packs.VIDEO_PACK_PREF_KEY] == active
     assert "performance_profile" not in stored
 
     with pytest.raises(ValueError):
-        video_model_packs.activate_video_pack("quality")
+        video_model_packs.activate_video_pack("max")
 
 
 def test_video_pack_router_endpoints(monkeypatch):
     monkeypatch.setattr(video_model_packs, "detect_video_hardware", lambda: _fake_hw(vram_total_gb=4.0, ram_total_gb=8.0, cuda=True))
-    monkeypatch.setattr(video_model_packs, "_model_installed", lambda _spec: (False, 0.0))
+    monkeypatch.setattr(video_model_packs.animation_local_model, "is_wan_installed", lambda _q=None: False)
     monkeypatch.setattr(video_model_packs.prefs, "get", lambda _k, d=None: d)
     monkeypatch.setattr(video_model_packs.prefs, "set_", lambda _k, _v: None)
 

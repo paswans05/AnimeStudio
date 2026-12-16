@@ -158,6 +158,38 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
     prompt = req.prompt.strip()
     if not prompt:
         raise HTTPException(status_code=422, detail="Enter a story prompt.")
+    if req.tier:
+        from services.video_engines import VideoGenerationContext, get_video_engine
+
+        try:
+            style = resolve_style(req.style_id)
+            if not style.supported:
+                raise ValueError("This animation style is not available for generation yet.")
+            engine = get_video_engine(req.tier)
+        except ValueError as exc:
+            raise HTTPException(status_code=422, detail=str(exc)) from exc
+        job_id = f"animation_{uuid.uuid4().hex}"
+        ctx = VideoGenerationContext(
+            job_id=job_id,
+            style_id=style.id,
+            prompt=prompt,
+            task_manager=task_manager,
+            target_duration=req.target_duration,
+            quant=req.quant,
+            model_id=req.model_id,
+        )
+        ok, reason = engine.validate(ctx)
+        if not ok:
+            raise HTTPException(status_code=409, detail=reason or "Video engine validation failed.")
+        await task_manager.add_task(
+            job_id,
+            "animation_generate",
+            engine.generate,
+            ctx,
+            meta={"style_id": style.id, "prompt": prompt, "tier": req.tier},
+        )
+        return {"task_id": job_id}
+
     use_wan = (
         req.model_id == animation_local_model.WAN_PROVIDER_ID
         or req.confirmed_provider_id == animation_local_model.WAN_PROVIDER_ID
