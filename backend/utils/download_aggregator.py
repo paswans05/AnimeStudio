@@ -63,6 +63,7 @@ class DownloadAggregator:
         # that produced them so a repeated close is not counted twice.
         self._completed_bytes = 0
         self._completed_keys: set[object] = set()
+        self._in_flight_disk_bytes = 0
         # file-count progress from the "Fetching N files" bar
         self._files_done = 0
         self._files_total = files_total
@@ -123,7 +124,11 @@ class DownloadAggregator:
 
     # ── derive ────────────────────────────────────────────────────────────
     def _bytes_done_locked(self) -> int:
-        total = self._completed_bytes + sum(d for d, _ in self._byte_bars.values())
+        in_flight = max(
+            sum(d for d, _ in self._byte_bars.values()),
+            self._in_flight_disk_bytes,
+        )
+        total = self._completed_bytes + in_flight
         # Never report past the preflight total: a retried file can briefly
         # double-count the same bytes, and a >100% bar is worse than a
         # slightly slow one.
@@ -220,6 +225,7 @@ def complete(repo_id: str, *, target: str = "local") -> None:
             agg._byte_bars = {"__complete__": (int(agg.total_bytes), int(agg.total_bytes))}
             agg._completed_bytes = 0
             agg._completed_keys.clear()
+            agg._in_flight_disk_bytes = 0
         if agg._files_total:
             agg._files_done = agg._files_total
             agg._files_done_seen = max(agg._files_done_seen, agg._files_total)
@@ -274,6 +280,24 @@ def add_bytes(
     if agg is None:
         return
     agg.add(key, delta)
+    _maybe_emit(agg)
+
+
+def update_disk_bytes(
+    repo_id: str, in_flight_bytes: int, *, target: Optional[str] = None
+) -> None:
+    """Update in-flight byte progress from ``*.incomplete`` cache files.
+
+    Used when Xet (``hf_xet``) does not increment tqdm byte bars mid-transfer.
+    """
+    agg = _get(repo_id, target or hf_progress.current_target.get())
+    if agg is None:
+        return
+    value = max(0, int(in_flight_bytes or 0))
+    with agg._lock:
+        if value == agg._in_flight_disk_bytes:
+            return
+        agg._in_flight_disk_bytes = value
     _maybe_emit(agg)
 
 

@@ -574,6 +574,9 @@ models:
         required_files:
           - "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
           - "split_files/vae/wan_2.1_vae.safetensors"
+        allow_patterns:
+          - "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          - "split_files/vae/wan_2.1_vae.safetensors"
     note: "Optional local 480p video-diffusion backend (Q4_K_M ~4.8 GB + umT5-XXL text encoder & Wan 2.1 VAE). Apache-2.0 upstream Wan 2.1 weights."
 
   - id: "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M"
@@ -591,6 +594,9 @@ models:
     dependencies:
       - repo_id: "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
         required_files:
+          - "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+          - "split_files/vae/wan_2.1_vae.safetensors"
+        allow_patterns:
           - "split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
           - "split_files/vae/wan_2.1_vae.safetensors"
     note: "Optional local 480p video-diffusion backend (Q5_K_M ~5.0 GB + umT5-XXL text encoder & Wan 2.1 VAE). Apache-2.0 upstream Wan 2.1 weights."

@@ -213,3 +213,20 @@ def test_closing_a_bar_with_a_float_total_still_credits_it_complete():
         hf_progress.set_byte_sink(previous_sink)
 
     assert (12, 12, True) in seen
+
+
+def test_disk_incomplete_bytes_updates_progress_without_double_counting():
+    from utils import download_aggregator as da
+
+    da.start("org/xet-model", total_bytes=1000, files_total=1)
+    try:
+        da.update_disk_bytes("org/xet-model", 400)
+        assert da._get("org/xet-model").snapshot()["bytes_done"] == 400
+
+        # Once the bar closes and the .incomplete file is renamed, no double-count.
+        agg = da._get("org/xet-model")
+        agg.credit_complete("xet-bar", 1000)
+        da.update_disk_bytes("org/xet-model", 0)
+        assert agg.snapshot()["bytes_done"] == 1000
+    finally:
+        da.finish("org/xet-model")

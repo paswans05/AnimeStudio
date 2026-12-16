@@ -889,7 +889,30 @@ async def install_model(req: InstallModelRequest):
             _max_attempts = 5
             _attempt = 0
             _segmented_disabled = False
-            while True:
+            _watched_repos = [hub_repo, *(d["repo_id"] for d in model_spec.get("dependencies") or ())]
+            _disk_poll_stop = threading.Event()
+
+            def _poll_incomplete_disk_bytes() -> None:
+                while not _disk_poll_stop.wait(1.5):
+                    total_inc = 0
+                    for rid in _watched_repos:
+                        blobs_dir = os.path.join(_pending_cache, "models--" + rid.replace("/", "--"), "blobs")
+                        try:
+                            with os.scandir(blobs_dir) as entries:
+                                for entry in entries:
+                                    if entry.name.endswith(".incomplete"):
+                                        total_inc += entry.stat().st_size
+                        except OSError:
+                            continue
+                    download_aggregator.update_disk_bytes(req.repo_id, total_inc, target=target or "local")
+
+            threading.Thread(
+                target=_poll_incomplete_disk_bytes,
+                daemon=True,
+                name=f"hf-disk-progress-{req.repo_id}",
+            ).start()
+            try:
+              while True:
                 if req.repo_id in _cancelled:
                     raise _InstallCancelled()
                 _attempt += 1
@@ -1039,6 +1062,8 @@ async def install_model(req: InstallModelRequest):
                         "error": str(net_err),
                     })
                     _sleep_unless_cancelled(req.repo_id, _backoff)
+            finally:
+                _disk_poll_stop.set()
             # Stop heartbeat once download completes
             _resolving.set()
             # Flush the overall bar to 100% with the true byte total (FDL-06):
