@@ -76,6 +76,7 @@ def recording(master):
 
 
 def main():
+    ICONS.mkdir(parents=True, exist_ok=True)
     source_data = SOURCE_PNG.read_bytes()
     SOURCE.write_text(
         embedded_image(
