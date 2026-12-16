@@ -38,8 +38,11 @@ create arbitrary characters, actions, or cinematography.
 
 The Preview button renders a real MP4 from the selected template's sample
 content and does not call an AI provider. Generated videos and storyboards are
-available in project history; active jobs report planning/rendering stages and
-can be cancelled.
+available in project history; active jobs report live completion percentage and
+planning/rendering/finalizing stage progress, support matching a target audio
+duration (`target_duration`), and can be cancelled. Story Editor lines can also
+attach or generate synchronized visuals alongside each narrator and display them
+on a separate timeline video track.
 
 ## Local rendering requirements
 

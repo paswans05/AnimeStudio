@@ -148,3 +148,15 @@ def test_delete_animation_job_removes_cached_files_and_store_entry(monkeypatch, 
     assert not job_dir.exists()
     assert cancelled_ids == [job_id]
     assert deleted_ids == [job_id]
+
+
+def test_parse_render_progress_extracts_percent_fraction_and_detail():
+    from services.animation_generation import _parse_render_progress
+
+    pct, detail = _parse_render_progress("Rendering frame 60/120", 25)
+    assert pct == 60
+    assert detail == "Rendering frame 60/120"
+
+    pct2, detail2 = _parse_render_progress("Encoding 80% complete", pct)
+    assert pct2 == 81
+    assert detail2 == "Encoding 80% complete"

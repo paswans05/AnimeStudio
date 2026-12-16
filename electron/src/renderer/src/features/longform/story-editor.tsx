@@ -37,6 +37,8 @@ import { reorder } from '@shared/utils/storyReorder';
 import { isChapterLine } from '@shared/utils/storyExport';
 import { canMergeStoryLines, mergeStoryLineWithNext } from './story-merge';
 import type { Draft } from './longform-session';
+import { longformSession } from './longform-session';
+import { useStore } from '@tanstack/react-store';
 import { revokeObjectUrl } from '@/lib/audio/object-url';
 interface Props {
   draft: Draft;
@@ -223,6 +225,7 @@ export function StoryEditor({
   const speakerChanges = speakerChangeFlags(draft.lines);
   const pronouns = pronounCast(draft.cast);
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const visualProgress = useStore(longformSession, (state) => state.visualProgress);
   const selected = draft.lines.find((line) => line.id === selectedId) ?? null;
   const timeline = useStoryTimeline(draft);
   const clipDurations = useMemo(() => {
@@ -449,6 +452,7 @@ export function StoryEditor({
                   showSpeaker={speakerChanges[index]}
                   start={formatLineTime(timeline.starts[index])}
                   duration={clipDurations.get(line.id)}
+                  visualProgress={visualProgress?.[line.id]}
                   active={activeId === line.id}
                   changed={changedLines.has(line.id)}
                   failed={failedLines.has(line.id)}

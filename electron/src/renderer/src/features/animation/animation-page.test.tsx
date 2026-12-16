@@ -151,3 +151,27 @@ it('fills the prompt and selects a matching supported style from a starter prese
     'Show renewable energy adoption rising from 18% to 74% over five years.',
   );
 });
+
+it('shows completion percentage and current stage detail while generating', async () => {
+  api.streamAnimationJob.mockImplementation((_jobId, onEvent) => {
+    onEvent({
+      type: 'progress',
+      stage: 'rendering',
+      percent: 62,
+      detail: 'Rendering frame 60/120',
+    });
+    return new Promise(() => {});
+  });
+
+  render(<AnimationPage />);
+  await screen.findByRole('button', { name: 'Graph Animation' });
+
+  fireEvent.change(screen.getByLabelText('clone.prompt'), {
+    target: { value: 'A comet passing over a quiet valley.' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'sfx.generate' }));
+
+  expect(await screen.findByText('Rendering frame 60/120')).toBeInTheDocument();
+  expect(screen.getByText('62%')).toBeInTheDocument();
+  expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '62');
+});

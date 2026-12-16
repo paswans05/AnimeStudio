@@ -75,6 +75,8 @@ export function LineVisualControl({
   const [styleId, setStyleId] = useState(line.visual?.styleId || DEFAULT_STYLE_ID);
   const [prompt, setPrompt] = useState(line.visual?.prompt || line.text);
   const [busy, setBusy] = useState(false);
+  const [progressPercent, setProgressPercent] = useState(0);
+  const [progressDetail, setProgressDetail] = useState<string | null>(null);
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const streamController = useRef<AbortController | null>(null);
@@ -126,6 +128,8 @@ export function LineVisualControl({
     const controller = new AbortController();
     streamController.current = controller;
     setBusy(true);
+    setProgressPercent(5);
+    setProgressDetail(null);
     setError(null);
     try {
       const taskId =
@@ -141,7 +145,13 @@ export function LineVisualControl({
       await streamAnimationJob(
         taskId,
         (event) => {
-          if (event.type === 'done' && typeof event.video_url === 'string') {
+          if (event.type === 'progress') {
+            if (typeof event.percent === 'number') setProgressPercent(event.percent);
+            if (typeof event.detail === 'string' && event.detail.trim()) {
+              setProgressDetail(event.detail.trim());
+            }
+          } else if (event.type === 'done' && typeof event.video_url === 'string') {
+            setProgressPercent(100);
             const nextVisual: LineVisual = {
               styleId,
               prompt: rawVisual,
@@ -261,9 +271,26 @@ export function LineVisualControl({
       </div>
 
       {busy && (
-        <div role="status" className="flex items-center gap-1.5 text-[11px] text-muted-foreground">
-          <LoaderCircleIcon className="size-3 animate-spin" aria-hidden="true" />
-          <span>{t('common.loading')}</span>
+        <div role="status" className="space-y-1 text-[11px] text-muted-foreground">
+          <div className="flex items-center justify-between gap-1.5">
+            <span className="flex min-w-0 items-center gap-1.5 truncate">
+              <LoaderCircleIcon className="size-3 shrink-0 animate-spin" aria-hidden="true" />
+              <span className="truncate">{progressDetail || t('common.loading')}</span>
+            </span>
+            <span className="shrink-0 font-mono tabular-nums">{progressPercent}%</span>
+          </div>
+          <div
+            role="progressbar"
+            aria-valuenow={progressPercent}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            className="h-1 w-full overflow-hidden rounded-full bg-muted"
+          >
+            <div
+              className="h-full bg-primary transition-[width] duration-300"
+              style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+            />
+          </div>
         </div>
       )}
 
