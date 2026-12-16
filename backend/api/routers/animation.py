@@ -100,7 +100,11 @@ def get_animation_status() -> dict[str, Any]:
     }
     active_pack = get_active_video_pack()
     preferred_quant = active_pack.get("quant") if isinstance(active_pack, dict) else None
-    wan_info = animation_local_model.wan_status(quant=preferred_quant)
+    wan_info = (
+        animation_local_model.wan_status(quant=preferred_quant)
+        if preferred_quant
+        else animation_local_model.wan_status()
+    )
     return {
         "renderer": renderer_status(),
         "wan_renderer": wan_renderer_status(),
@@ -181,9 +185,10 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
         if active_quant not in animation_local_model.WAN_QUANT_SPECS:
             raise HTTPException(status_code=422, detail=f"Unsupported Wan 2.1 quantization: {active_quant}")
         if not animation_local_model.is_wan_installed(active_quant):
+            _ok, reason, _bundle = animation_local_model.validate_wan_model(active_quant)
             raise HTTPException(
                 status_code=409,
-                detail=f"Wan 2.1 ({active_quant}) local weights are not installed.",
+                detail=reason or f"Wan 2.1 ({active_quant}) local weights are not installed.",
             )
         job_id = f"animation_{uuid.uuid4().hex}"
         await task_manager.add_task(

@@ -109,6 +109,9 @@ async def _generate_wan_animation(
 
     style = resolve_style(style_id)
     active_quant = quant or animation_local_model.DEFAULT_WAN_QUANT
+    if not animation_local_model.is_wan_installed(active_quant):
+        _ok, reason, _bundle = animation_local_model.validate_wan_model(active_quant)
+        raise RuntimeError(reason or f"Wan 2.1 ({active_quant}) local weights are not installed.")
     ffmpeg_bin = wan_renderer_environment()
 
     effective_prompt = prompt

@@ -74,8 +74,10 @@ def _write_fake_wan_bundle(root: Path, quant: str = "Q4_K_M") -> Path:
     root.mkdir(parents=True, exist_ok=True)
     gguf = root / animation_local_model.WAN_QUANT_SPECS[quant]["file"]
     gguf.write_bytes(b"GGUF\x03\x00\x00\x00")
-    (root / animation_local_model.WAN_TEXT_ENCODER_FILE).write_bytes(b"te")
-    (root / animation_local_model.WAN_VAE_FILE).write_bytes(b"vae")
+    valid_st = (2).to_bytes(8, "little") + b"{}"
+    (root / animation_local_model.WAN_TEXT_ENCODER_FILE).write_bytes(valid_st)
+    (root / animation_local_model.WAN_VAE_FILE).write_bytes(valid_st)
+    (root / "tokenizer_config.json").write_text("{}", encoding="utf-8")
     return gguf
 
 
@@ -222,3 +224,35 @@ def test_create_wan_pipeline_avoids_vae_to_dtype_cast_warning(monkeypatch, tmp_p
     animation_local_model._create_wan_pipeline(bundle)
     assert len(vae_calls) == 1
     assert "torch_dtype" not in vae_calls[0]
+
+
+def test_validate_wan_model_rejects_missing_corrupt_and_incomplete_and_allows_valid(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANIMESTUDIO_WAN_MODEL", str(tmp_path))
+    monkeypatch.setattr(animation_local_model, "_snapshot_dirs", lambda _repo: [])
+
+    # 1. Missing model
+    ok, reason, bundle = animation_local_model.validate_wan_model("Q4_K_M")
+    assert ok is False
+    assert bundle is None
+    assert "not downloaded" in (reason or "")
+
+    # 2. Valid downloaded bundle
+    _write_fake_wan_bundle(tmp_path, "Q4_K_M")
+    ok, reason, bundle = animation_local_model.validate_wan_model("Q4_K_M")
+    assert ok is True
+    assert reason is None
+    assert bundle is not None
+
+    # 3. Corrupted/truncated safetensors VAE header
+    vae_path = tmp_path / animation_local_model.WAN_VAE_FILE
+    vae_path.write_bytes(b"\xff\x00\x00\x00\x00\x00\x00\x00{}")
+    ok, reason, _ = animation_local_model.validate_wan_model("Q4_K_M")
+    assert ok is False
+    assert "Corrupted or incomplete VAE" in (reason or "")
+
+    # 4. Missing tokenizer
+    _write_fake_wan_bundle(tmp_path, "Q4_K_M")
+    (tmp_path / "tokenizer_config.json").unlink()
+    ok, reason, _ = animation_local_model.validate_wan_model("Q4_K_M")
+    assert ok is False
+    assert "tokenizer" in (reason or "").lower()

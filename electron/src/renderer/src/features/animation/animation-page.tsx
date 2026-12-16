@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DownloadIcon, FilmIcon, LoaderCircleIcon, PlayIcon, WandSparklesIcon } from 'lucide-react';
+import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import { describeError } from '@/lib/api/client';
 import {
   Select,
   SelectContent,
@@ -157,7 +159,8 @@ export function AnimationPage() {
     setProgressDetail(null);
     try {
       setActiveJobId(await renderAnimationStylePreview(style.id));
-    } catch {
+    } catch (err) {
+      toast.error(describeError(err));
       setError(true);
       setBusy(false);
       setPlanning(false);
@@ -197,7 +200,8 @@ export function AnimationPage() {
           ...(isWanSelected ? { model_id: provider.id, quant: selectedQuant } : {}),
         }),
       );
-    } catch {
+    } catch (err) {
+      toast.error(describeError(err));
       setError(true);
       setBusy(false);
       setPlanning(false);

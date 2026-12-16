@@ -82,6 +82,11 @@ async def test_animation_generation_accepts_wan_gguf_model(monkeypatch):
 async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
     monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
     monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: False)
+    monkeypatch.setattr(
+        animation.animation_local_model,
+        "validate_wan_model",
+        lambda quant=None: (False, "Wan 2.1 (Q4_K_M) is not downloaded.", None),
+    )
 
     with pytest.raises(HTTPException) as exc_info:
         await animation.start_animation_generation(
@@ -95,6 +100,7 @@ async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
         )
 
     assert exc_info.value.status_code == 409
+    assert "not downloaded" in exc_info.value.detail
     assert not added
 
 
@@ -257,6 +263,11 @@ async def test_animation_generation_accepts_wan_gguf_model(monkeypatch):
 async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
     monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
     monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: False)
+    monkeypatch.setattr(
+        animation.animation_local_model,
+        "validate_wan_model",
+        lambda quant=None: (False, "Wan 2.1 (Q4_K_M) is not downloaded.", None),
+    )
 
     with pytest.raises(HTTPException) as exc_info:
         await animation.start_animation_generation(
@@ -270,6 +281,7 @@ async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
         )
 
     assert exc_info.value.status_code == 409
+    assert "not downloaded" in exc_info.value.detail
 
 
 def test_delete_animation_job_removes_cached_files_and_store_entry(monkeypatch, tmp_path):

@@ -274,10 +274,43 @@ def discover_wan_model(quant: str | None = None) -> WanModelBundle | None:
     return None
 
 
+def _verify_safetensors_header(path: Path, label: str) -> tuple[bool, str | None]:
+    """Verify a .safetensors file has a valid, non-truncated header."""
+    try:
+        size = path.stat().st_size
+        if size < 8:
+            return False, f"Corrupted or truncated {label} ({path.name})"
+        with path.open("rb") as fh:
+            header_len = int.from_bytes(fh.read(8), "little")
+        if header_len <= 0 or header_len > size - 8:
+            return False, f"Corrupted or incomplete {label} ({path.name})"
+    except OSError as exc:
+        return False, f"Could not read {label} ({path.name}): {exc}"
+    return True, None
+
+
+def _has_wan_tokenizer(bundle: WanModelBundle) -> bool:
+    for candidate in (bundle.root_dir, bundle.root_dir / "tokenizer"):
+        if (candidate / "tokenizer_config.json").is_file() or (candidate / "spiece.model").is_file():
+            return True
+    for snap in _snapshot_dirs("Wan-AI/Wan2.1-T2V-1.3B-Diffusers"):
+        tok = Path(snap) / "tokenizer"
+        if (tok / "tokenizer_config.json").is_file() or (tok / "spiece.model").is_file():
+            return True
+    return False
+
+
 def verify_wan_bundle(bundle: WanModelBundle) -> tuple[bool, str | None]:
-    """Verify GGUF magic header and required companion artifacts."""
+    """Verify GGUF magic header, safetensors headers, tokenizer, and cache completeness."""
     if not bundle.model_path.is_file() or bundle.model_path.stat().st_size <= 0:
         return False, f"Missing or empty GGUF weights: {bundle.model_path.name}"
+    if bundle.model_path.name.endswith(".incomplete"):
+        return False, f"Wan 2.1 download is incomplete: {bundle.model_path.name}"
+    if bundle.source == "hf_cache":
+        from services.model_catalogue import _install_pending
+
+        if _install_pending(str(bundle.root_dir)):
+            return False, "Wan 2.1 download is still in progress or incomplete."
     try:
         with bundle.model_path.open("rb") as fh:
             magic = fh.read(4)
@@ -289,11 +322,41 @@ def verify_wan_bundle(bundle: WanModelBundle) -> tuple[bool, str | None]:
         return False, f"Missing text encoder artifact ({WAN_TEXT_ENCODER_FILE})"
     if bundle.text_encoder_path.stat().st_size <= 0:
         return False, f"Empty text encoder artifact ({WAN_TEXT_ENCODER_FILE})"
+    if bundle.text_encoder_path.suffix == ".safetensors":
+        ok, reason = _verify_safetensors_header(bundle.text_encoder_path, "text encoder")
+        if not ok:
+            return False, reason
     if bundle.vae_path is None or not bundle.vae_path.is_file():
         return False, f"Missing VAE artifact ({WAN_VAE_FILE})"
     if bundle.vae_path.stat().st_size <= 0:
         return False, f"Empty VAE artifact ({WAN_VAE_FILE})"
+    if bundle.vae_path.suffix == ".safetensors":
+        ok, reason = _verify_safetensors_header(bundle.vae_path, "VAE")
+        if not ok:
+            return False, reason
+    if not _has_wan_tokenizer(bundle):
+        return False, "Missing Wan 2.1 tokenizer files (tokenizer_config.json / spiece.model)."
     return True, None
+
+
+def validate_wan_model(quant: str | None = None) -> tuple[bool, str | None, WanModelBundle | None]:
+    """Discover and validate a local Wan 2.1 GGUF bundle before video generation."""
+    active_quant = quant or DEFAULT_WAN_QUANT
+    if active_quant not in WAN_QUANT_SPECS:
+        return False, f"Unsupported Wan 2.1 quantization: {active_quant}", None
+    bundle = discover_wan_model(active_quant)
+    if bundle is None:
+        spec = WAN_QUANT_SPECS[active_quant]
+        return (
+            False,
+            f"Wan 2.1 ({active_quant}) is not downloaded. Place {spec['file']}, "
+            f"{WAN_TEXT_ENCODER_FILE}, and {WAN_VAE_FILE} in {wan_models_dir()} or install it from Settings > Models.",
+            None,
+        )
+    ok, reason = verify_wan_bundle(bundle)
+    if not ok:
+        return False, reason, None
+    return True, None, bundle
 
 
 def is_wan_installed(quant: str | None = None) -> bool:
