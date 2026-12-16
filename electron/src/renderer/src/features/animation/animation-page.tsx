@@ -1,21 +1,32 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AudioLinesIcon,
   BookmarkPlusIcon,
+  ChevronRightIcon,
+  ClockIcon,
   DownloadIcon,
   FilmIcon,
   ImagePlusIcon,
+  LanguagesIcon,
+  LayersIcon,
   LoaderCircleIcon,
   PauseIcon,
   PlayIcon,
   RefreshCwIcon,
   SlidersHorizontalIcon,
+  SparklesIcon,
+  TimerIcon,
+  Trash2Icon,
+  TypeIcon,
   WandSparklesIcon,
   XIcon,
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
-import { Button } from '@/components/ui/button';
+import { WorkspaceHeader } from '@/components/app-shell/workspace-header';
+import { SecondarySidebar } from '@/components/workspace-sidebar';
+import { Button, buttonVariants } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
   Select,
@@ -24,8 +35,12 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+import { Switch } from '@/components/ui/switch';
 import { Textarea } from '@/components/ui/textarea';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
+import { SETTING_FIELD, SettingRow } from '@/features/longform/setting-row';
+import { SettingsSection } from '@/features/longform/settings-section';
+import { InfoTip } from '@/features/longform/story-chips';
 import { apiJson, describeError } from '@/lib/api/client';
 import {
   animationVideoUrl,
@@ -42,6 +57,7 @@ import {
 } from '@/lib/api/animation';
 import type { TaskEvent } from '@/lib/api/event-stream';
 import { performanceTiers, type PerformanceTier } from '@/hooks/use-performance-profile';
+import { cn } from '@/lib/utils';
 
 type StoryBeat = { title: string; visual: string; caption: string };
 
@@ -107,6 +123,7 @@ export function AnimationPage() {
   const [progressPercent, setProgressPercent] = useState(0);
   const [progressDetail, setProgressDetail] = useState<string | null>(null);
   const [error, setError] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -154,150 +171,52 @@ export function AnimationPage() {
         if (event.type === 'progress') {
           setPlanning(event.stage === 'planning');
           if (typeof event.percent === 'number') setProgressPercent(event.percent);
-          if (typeof event.detail === 'string' && event.detail.trim())
-            setProgressDetail(event.detail.trim());
-        }
-        if (event.type === 'storyboard' && Array.isArray(event.storyboard)) {
-          setStoryboard(event.storyboard.filter(isStoryBeat));
-          setProgressPercent((prev) => Math.max(prev, 25));
-        }
-        if (event.type === 'done') {
+          if (typeof event.detail === 'string' && event.detail.trim()) setProgressDetail(event.detail);
+        } else if (event.type === 'complete') {
+          setVideoUrl(typeof event.output === 'string' ? animationVideoUrl(event.output) : null);
+          const meta =
+            event.metadata && typeof event.metadata === 'object'
+              ? (event.metadata as Record<string, unknown>)
+              : {};
+          const rawDuration = meta.duration;
+          setVideoDuration(typeof rawDuration === 'number' ? rawDuration : null);
+          const rawBeats = meta.storyboard;
+          setStoryboard(Array.isArray(rawBeats) ? rawBeats.filter(isStoryBeat) : []);
+          setBusy(false);
+          setPlanning(false);
           setProgressPercent(100);
-          if (typeof event.video_url === 'string')
-            setVideoUrl(animationVideoUrl(event.video_url));
-          if (typeof event.duration === 'number') setVideoDuration(event.duration);
-          if (Array.isArray(event.storyboard))
-            setStoryboard(event.storyboard.filter(isStoryBeat));
-        } else if (event.type === 'error') {
-          setError(true);
+          setActiveJobId(null);
+          void refreshJobs();
+        } else if (event.type === 'error' || event.type === 'cancelled') {
+          if (event.type === 'error') {
+            toast.error(event.error || t('common.error'));
+          }
+          setBusy(false);
+          setPlanning(false);
+          setActiveJobId(null);
+          void refreshJobs();
         }
       },
       controller.signal,
-    )
-      .then(() => refreshJobs(controller.signal))
-      .catch(() => {
-        if (!controller.signal.aborted) setError(true);
-      })
-      .finally(() => {
-        if (!controller.signal.aborted) {
-          setActiveJobId(null);
-          setBusy(false);
-          setPlanning(false);
-        }
-      });
+    ).catch(() => {
+      if (!controller.signal.aborted) {
+        setBusy(false);
+        setPlanning(false);
+        setActiveJobId(null);
+      }
+    });
     return () => controller.abort();
-  }, [activeJobId, refreshJobs]);
+  }, [activeJobId, refreshJobs, t]);
 
-  const startPreview = async (style: AnimationStyle) => {
-    setSelectedStyleId(style.id);
-    setVideoUrl(null);
-    setVideoDuration(null);
-    setStoryboard([]);
-    setError(false);
-    setBusy(true);
-    setPlanning(false);
-    setProgressPercent(10);
-    setProgressDetail(null);
-    try {
-      setActiveJobId(await renderAnimationStylePreview(style.id));
-    } catch {
-      setError(true);
-      setBusy(false);
-      setPlanning(false);
-    }
-  };
+  const providers = useMemo(() => status?.providers ?? [], [status]);
+  const selectedProvider = useMemo(
+    () => providers.find((item) => item.id === selectedProviderId) ?? null,
+    [providers, selectedProviderId],
+  );
+  const isWanSelected = selectedProviderId === 'wan-2.1-1.3b-gguf';
+  const availableQuants = selectedProvider?.quants ?? ['Q4_K_M', 'Q5_K_M'];
 
-  const activeProvider = useMemo(() => {
-    const providers = status?.providers;
-    if (providers && providers.length > 0) {
-      return (
-        providers.find((item) => item.id === selectedProviderId) ??
-        status?.provider ??
-        null
-      );
-    }
-    return status?.provider ?? null;
-  }, [selectedProviderId, status]);
-
-  const isWanSelected = activeProvider?.id === 'wan-2.1-1.3b-gguf';
-  const hasTierEngine = selectedTier !== null;
-
-  const startGeneration = async () => {
-    const provider = activeProvider;
-    const providerReady = hasTierEngine
-      ? selectedTier === 'fast' || selectedTier === 'balanced'
-        ? Boolean(status?.renderer.available)
-        : Boolean(provider?.ready || selectedTier === 'max')
-      : Boolean(provider?.ready);
-    if (!selectedStyle?.supported || !providerReady || !provider?.id || !prompt.trim()) return;
-    setVideoUrl(null);
-    setVideoDuration(null);
-    setStoryboard([]);
-    setError(false);
-    setBusy(true);
-    setPlanning(true);
-    setProgressPercent(5);
-    setProgressDetail(null);
-    try {
-      const hasCustomSettings =
-        Boolean(selectedTier) ||
-        Boolean(videoTitle.trim()) ||
-        Boolean(negativePrompt.trim()) ||
-        Boolean(referenceImage) ||
-        voiceoverLang !== 'none';
-
-      setActiveJobId(
-        await generateAnimation({
-          style_id: selectedStyle.id,
-          prompt: prompt.trim(),
-          confirmed_provider_id: provider.id,
-          ...(isWanSelected ? { model_id: provider.id, quant: selectedQuant } : {}),
-          ...(hasCustomSettings
-            ? {
-                ...(selectedTier ? { tier: selectedTier } : {}),
-                ...(videoTitle.trim() ? { title: videoTitle.trim() } : {}),
-                ...(negativePrompt.trim() ? { negative_prompt: negativePrompt.trim() } : {}),
-                aspect_ratio: aspectRatio,
-                resolution,
-                target_duration: durationSec,
-                fps,
-                ...(voiceoverLang !== 'none'
-                  ? { voiceover_language: voiceoverLang, captions: captionsEnabled }
-                  : {}),
-                ...(referenceImage ? { reference_image: referenceImage } : {}),
-              }
-            : {}),
-        }),
-      );
-    } catch (err) {
-      toast.error(describeError(err));
-      setError(true);
-      setBusy(false);
-      setPlanning(false);
-    }
-  };
-
-  const cancelCurrentJob = async () => {
-    if (!activeJobId) return;
-    try {
-      await cancelAnimationJob(activeJobId);
-    } catch {
-      setError(true);
-    }
-  };
-
-  const openHistoryJob = (job: AnimationJob) => {
-    setSelectedStyleId(job.style_id ?? '');
-    if (job.title) setVideoTitle(job.title);
-    if (job.resolution) setResolution(job.resolution);
-    if (job.aspect_ratio) setAspectRatio(job.aspect_ratio);
-    setStoryboard(job.storyboard?.filter(isStoryBeat) ?? []);
-    setVideoUrl(job.video_url ? animationVideoUrl(job.video_url) : null);
-    setVideoDuration(job.duration ?? null);
-    setError(false);
-  };
-
-  const handleReferenceUpload = (file: File | undefined) => {
+  const handleReferenceImage = (file: File | undefined) => {
     if (!file) return;
     const reader = new FileReader();
     reader.onload = () => {
@@ -306,224 +225,427 @@ export function AnimationPage() {
     reader.readAsDataURL(file);
   };
 
-  const togglePlayPause = () => {
-    const el = videoRef.current;
-    if (!el) return;
-    if (el.paused) void el.play();
-    else el.pause();
+  const handleGenerate = async () => {
+    const trimmedPrompt = prompt.trim();
+    if (!trimmedPrompt || !selectedStyleId) return;
+    setBusy(true);
+    setPlanning(true);
+    setProgressPercent(0);
+    setProgressDetail(null);
+    setIsPlaying(false);
+    try {
+      const hasCustomSettings = Boolean(
+        videoTitle.trim() ||
+          selectedTier ||
+          negativePrompt.trim() ||
+          voiceoverLang !== 'none' ||
+          referenceImage ||
+          aspectRatio !== '16:9' ||
+          resolution !== '480p' ||
+          durationSec !== 5 ||
+          fps !== 16 ||
+          (selectedProviderId && selectedProviderId !== status?.provider.id),
+      );
+      const jobId = await generateAnimation({
+        style_id: selectedStyleId,
+        prompt: trimmedPrompt,
+        confirmed_provider_id: selectedProviderId || status?.provider.id || undefined,
+        ...(hasCustomSettings
+          ? {
+              provider_id: selectedProviderId || undefined,
+              quant: isWanSelected ? selectedQuant : undefined,
+              title: videoTitle.trim() || undefined,
+              tier: selectedTier ?? undefined,
+              aspect_ratio: aspectRatio,
+              resolution,
+              target_duration: durationSec,
+              fps,
+              negative_prompt: negativePrompt.trim() || undefined,
+              voiceover_language: voiceoverLang !== 'none' ? voiceoverLang : undefined,
+              captions: captionsEnabled,
+              reference_image: referenceImage ?? undefined,
+            }
+          : {}),
+      });
+      setActiveJobId(jobId);
+      setJobs((current) => [
+        {
+          id: jobId,
+          prompt: trimmedPrompt,
+          style_id: selectedStyleId,
+          title: videoTitle.trim() || null,
+          tier: selectedTier ?? null,
+          resolution,
+          aspect_ratio: aspectRatio,
+          fps,
+          status: 'queued',
+        },
+        ...current,
+      ]);
+    } catch (caught) {
+      setBusy(false);
+      setPlanning(false);
+      toast.error(describeError(caught));
+    }
   };
 
-  const saveToProjects = async () => {
+  const handlePreviewStyle = async (styleId: string) => {
+    setBusy(true);
+    setPlanning(false);
+    setProgressPercent(0);
+    setProgressDetail(null);
+    try {
+      const jobId = await renderAnimationStylePreview(styleId);
+      setActiveJobId(jobId);
+    } catch (caught) {
+      setBusy(false);
+      toast.error(describeError(caught));
+    }
+  };
+
+  const handleStop = async () => {
+    if (!activeJobId) return;
+    try {
+      await cancelAnimationJob(activeJobId);
+      setBusy(false);
+      setPlanning(false);
+      setActiveJobId(null);
+      await refreshJobs();
+    } catch (caught) {
+      toast.error(describeError(caught));
+    }
+  };
+
+  const handleSaveToProjects = async () => {
     if (!videoUrl) return;
     setSavingProject(true);
     try {
       await apiJson('/projects', {
         method: 'POST',
         body: JSON.stringify({
-          name: videoTitle.trim() || prompt.trim().slice(0, 48) || 'MotionBrief Video',
-          video_path: videoUrl,
-          duration: videoDuration ?? durationSec,
-          state: {
-            source: 'motion-brief',
+          title: videoTitle.trim() || prompt.trim().slice(0, 60) || t('motionBrief.videoTitlePlaceholder'),
+          kind: 'motion-brief',
+          output: videoUrl,
+          metadata: {
             style_id: selectedStyleId,
-            prompt,
+            provider_id: selectedProviderId,
             tier: selectedTier,
-            aspect_ratio: aspectRatio,
             resolution,
+            aspect_ratio: aspectRatio,
             fps,
+            duration: videoDuration ?? durationSec,
           },
         }),
       });
-      toast.success(t('projects.saved'));
-    } catch (err) {
-      toast.error(describeError(err));
+      toast.success(t('motionBrief.savedToProjects'));
+    } catch (caught) {
+      toast.error(describeError(caught));
     } finally {
       setSavingProject(false);
     }
   };
 
-  const isReady = isWanSelected
-    ? Boolean(status?.wan_renderer?.available ?? status?.renderer.available)
-    : Boolean(status?.renderer.available);
+  const togglePlayPause = () => {
+    const el = videoRef.current;
+    if (!el) return;
+    if (el.paused) {
+      void el.play();
+      setIsPlaying(true);
+    } else {
+      el.pause();
+      setIsPlaying(false);
+    }
+  };
+
+  const rendererUnavailable = status !== null && !status.renderer.available;
+  const localProviderMissing =
+    status !== null &&
+    (selectedProvider ? !selectedProvider.ready : !status.provider.ready) &&
+    selectedTier !== 'fast' &&
+    selectedTier !== 'balanced';
+
   const canGenerate =
-    isReady &&
-    (hasTierEngine && (selectedTier === 'fast' || selectedTier === 'balanced' || selectedTier === 'max')
-      ? true
-      : Boolean(activeProvider?.ready)) &&
-    Boolean(selectedStyle?.supported) &&
+    !busy &&
+    !rendererUnavailable &&
     Boolean(prompt.trim()) &&
-    !busy;
+    Boolean(selectedStyle?.supported);
+
+  const selectedModelLabel = selectedProvider
+    ? `${selectedProvider.name}${isWanSelected ? ` (${selectedQuant})` : ''}`
+    : status?.provider.name ?? 'AnimeStudio Local';
+
+  const generateFooter = (
+    <div className="flex min-w-0 flex-col gap-2">
+      {busy ? (
+        <>
+          <div className="space-y-1.5">
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span className="flex items-center gap-1.5 truncate">
+                <LoaderCircleIcon className="size-3.5 shrink-0 animate-spin" />
+                <span className="truncate">
+                  {progressDetail ??
+                    (planning
+                      ? t('animationGeneration.planning')
+                      : t('animationGeneration.rendering'))}
+                </span>
+              </span>
+              <span className="shrink-0 tabular-nums">{Math.round(progressPercent)}%</span>
+            </div>
+            <div
+              role="progressbar"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(progressPercent)}
+              className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+            >
+              <div
+                className="h-full bg-primary transition-[width] duration-200"
+                style={{ width: `${Math.max(4, Math.min(100, progressPercent))}%` }}
+              />
+            </div>
+          </div>
+          {activeJobId && (
+            <Button type="button" variant="outline" className="w-full" onClick={() => void handleStop()}>
+              {t('common.stop')}
+            </Button>
+          )}
+        </>
+      ) : (
+        <>
+          {!prompt.trim() && (
+            <p className="text-xs text-muted-foreground">
+              {t('motionBrief.promptEmptyHint')}
+            </p>
+          )}
+          <Button
+            type="button"
+            className="w-full"
+            disabled={!canGenerate}
+            onClick={() => void handleGenerate()}
+          >
+            {t('sfx.generate')}
+          </Button>
+        </>
+      )}
+    </div>
+  );
+
+  const historyPane = (
+    <div className="studio-scrollbar min-h-0 flex-1 space-y-2 overflow-y-auto p-3.5 text-[13px]">
+      {jobs.length === 0 ? (
+        <p className="py-6 text-center text-xs text-muted-foreground">
+          {t('motionBrief.noHistory')}
+        </p>
+      ) : (
+        jobs.map((job) => (
+          <div
+            key={job.id}
+            className="studio-panel space-y-1 p-2.5 text-xs transition-colors hover:border-border"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="truncate font-medium text-foreground">
+                {job.title || job.prompt}
+              </span>
+              <span className="shrink-0 text-[11px] uppercase text-muted-foreground">
+                {job.status}
+              </span>
+            </div>
+            <div className="flex items-center justify-between gap-2 text-[11px] text-muted-foreground">
+              <span className="truncate">
+                {job.style_id}
+                {job.tier ? ` · ${job.tier.toUpperCase()}` : ''}
+                {job.resolution ? ` · ${job.resolution}` : ''}
+              </span>
+              {job.output && (
+                <button
+                  type="button"
+                  className="font-medium text-primary hover:underline"
+                  onClick={() => setVideoUrl(animationVideoUrl(job.output!))}
+                >
+                  {t('common.open')}
+                </button>
+              )}
+            </div>
+          </div>
+        ))
+      )}
+    </div>
+  );
 
   return (
-    <main className="mx-auto flex h-full min-h-0 w-full max-w-7xl flex-col gap-5 overflow-y-auto p-4 md:p-6">
-      <header className="flex items-start gap-3">
-        <div className="rounded-xl bg-primary/10 p-2.5 text-primary">
-          <WandSparklesIcon aria-hidden="true" className="size-5" />
-        </div>
-        <div>
-          <h1 className="text-xl font-semibold">{t('nav.motion_brief')}</h1>
-          <p className="text-xs text-muted-foreground">{t('animationGeneration.title')}</p>
-        </div>
-      </header>
+    <div className="flex h-full min-h-0 flex-col">
+      <WorkspaceHeader>
+        <h1 className="text-sm font-medium">{t('nav.motion_brief')}</h1>
+        <Link
+          to="/animate"
+          className={cn(buttonVariants({ variant: 'ghost', size: 'sm' }), 'ms-auto')}
+        >
+          <AudioLinesIcon />
+          {t('nav.animate')}
+        </Link>
+      </WorkspaceHeader>
 
-      {error && (
-        <div role="alert" className="rounded-lg border border-destructive/40 bg-destructive/5 p-3 text-sm">
-          {t('common.error')}
-        </div>
-      )}
-      {status && !isReady && (
-        <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
-          <p className="font-medium">{t('settings.llmskills_needs_setup')}</p>
-          <p className="mt-1 text-muted-foreground">{t('animationGeneration.rendererSetup')}</p>
-        </div>
-      )}
-      {status && !activeProvider?.ready && !hasTierEngine && (
-        <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
-          <p className="font-medium">{t('settings.llmskills_needs_setup')}</p>
-          {activeProvider?.reason && (
-            <p className="mt-1 text-muted-foreground">{activeProvider.reason}</p>
-          )}
-          <Link
-            to="/settings/models/$family"
-            params={{ family: 'script_scene' }}
-            className="mt-1 inline-block text-primary underline-offset-4 hover:underline"
-          >
-            {t('engineSidebar.script_scene')} · {t('modelSettings.models')}
-          </Link>
-        </div>
-      )}
-
-      <div className="grid gap-5 lg:grid-cols-[20rem_minmax(0,1fr)]">
-        {/* Left Settings Sidebar */}
-        <aside className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
-          <div className="space-y-1.5">
-            <label htmlFor="mb-title" className="text-xs font-medium text-muted-foreground">
-              {t('motionBrief.videoTitle')}
-            </label>
-            <Input
-              id="mb-title"
-              value={videoTitle}
-              onChange={(e) => setVideoTitle(e.currentTarget.value)}
-              placeholder={t('motionBrief.videoTitlePlaceholder')}
-              disabled={busy}
-            />
-          </div>
-
-          <div className="space-y-1.5">
-            <span className="text-xs font-medium text-muted-foreground">
-              {t('models.pack_title')}
-            </span>
-            <ToggleGroup
-              aria-label={t('models.pack_title')}
-              value={selectedTier ? [selectedTier] : []}
-              onValueChange={(values) => {
-                const next = performanceTiers.find((c) => c === values[0]);
-                setSelectedTier(next ?? null);
-              }}
-              disabled={busy}
-              className="grid w-full grid-cols-2 rounded-lg border border-border/60 bg-muted/45 p-1"
-            >
-              {performanceTiers.map((tier) => (
-                <ToggleGroupItem key={tier} value={tier} className="text-xs">
-                  {t('performanceProfile.' + tier)}
-                </ToggleGroupItem>
-              ))}
-            </ToggleGroup>
-          </div>
-
-          {status?.providers && status.providers.length > 0 && (
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t('modelSettings.models')}
-              </span>
-              <Select
-                value={activeProvider?.id ?? ''}
+      <div className="flex min-h-0 flex-1 @max-[40rem]:flex-col">
+        <SecondarySidebar
+          title={t('nav.motion_brief')}
+          icon={FilmIcon}
+          size="wide"
+          variant="controls"
+          footer={generateFooter}
+          library={historyPane}
+          libraryLabel={t('motionBrief.history')}
+          onCollapsedChange={setSidebarCollapsed}
+          className="space-y-1"
+        >
+          {/* Top settings panel matching BookBasics */}
+          <div data-slot="motion-brief-basics" className="studio-panel space-y-1 p-2.5">
+            <SettingRow icon={TypeIcon} label={t('motionBrief.videoTitle')}>
+              <Input
+                aria-label={t('motionBrief.videoTitle')}
+                className={SETTING_FIELD}
+                value={videoTitle}
+                onChange={(event) => setVideoTitle(event.target.value)}
+                placeholder={t('motionBrief.videoTitlePlaceholder')}
                 disabled={busy}
-                onValueChange={(value) => {
-                  if (typeof value === 'string') setSelectedProviderId(value);
+              />
+            </SettingRow>
+
+            <SettingRow icon={WandSparklesIcon} label={t('motionBrief.videoPack')}>
+              <ToggleGroup
+                aria-label={t('motionBrief.videoPack')}
+                value={selectedTier ? [selectedTier] : []}
+                disabled={busy}
+                onValueChange={(values) => {
+                  const next = performanceTiers.find((tier) => tier === values[0]);
+                  if (next) setSelectedTier(next);
                 }}
+                spacing={0}
+                className="grid h-7 w-full grid-cols-4 gap-0.5 rounded-md bg-muted/40 p-0.5"
               >
-                <SelectTrigger aria-label={t('modelSettings.models')}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {status.providers.map((item) =>
-                    item.id ? (
-                      <SelectItem key={item.id} value={item.id}>
-                        {item.name ?? item.id}
-                      </SelectItem>
-                    ) : null,
-                  )}
-                </SelectContent>
-              </Select>
-              {isWanSelected && activeProvider?.quants && (
+                {performanceTiers.map((tier) => (
+                  <ToggleGroupItem
+                    key={tier}
+                    value={tier}
+                    size="sm"
+                    className="h-6 w-full rounded px-1 text-[10px] font-medium uppercase text-muted-foreground hover:bg-background/60 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm"
+                  >
+                    {t(`performanceProfile.${tier}`)}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </SettingRow>
+
+            {providers.length > 0 && (
+              <SettingRow icon={FilmIcon} label={t('motionBrief.videoModel')}>
                 <Select
-                  value={selectedQuant}
-                  disabled={busy}
+                  value={selectedProviderId}
                   onValueChange={(value) => {
-                    if (typeof value === 'string') setSelectedQuant(value);
+                    if (value) setSelectedProviderId(value);
                   }}
+                  disabled={busy}
                 >
-                  <SelectTrigger aria-label={t('ggufQuant.label')}>
+                  <SelectTrigger
+                    aria-label={t('motionBrief.videoModel')}
+                    className={SETTING_FIELD}
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
-                    {activeProvider.quants.map((q) => (
-                      <SelectItem key={q.quant} value={q.quant}>
-                        {q.quant} ({q.size_gb} GB)
+                    {providers.map((provider) => (
+                      <SelectItem key={provider.id} value={provider.id}>
+                        {provider.name}
                       </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
-              )}
-            </div>
-          )}
+              </SettingRow>
+            )}
 
-          <div className="grid grid-cols-2 gap-2.5">
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t('motionBrief.aspectRatio')}
-              </span>
-              <Select value={aspectRatio} disabled={busy} onValueChange={(v) => v && setAspectRatio(v)}>
-                <SelectTrigger aria-label={t('motionBrief.aspectRatio')}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {ASPECT_RATIOS.map((ar) => (
-                    <SelectItem key={ar} value={ar}>
-                      {ar}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t('motionBrief.resolution')}
-              </span>
-              <Select value={resolution} disabled={busy} onValueChange={(v) => v && setResolution(v)}>
-                <SelectTrigger aria-label={t('motionBrief.resolution')}>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {RESOLUTIONS.map((res) => (
-                    <SelectItem key={res} value={res}>
-                      {res}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">
-                {t('motionBrief.duration')}
-              </span>
+            {isWanSelected && (
+              <SettingRow icon={SlidersHorizontalIcon} label={t('animationGeneration.quantLabel')}>
+                <Select
+                  value={selectedQuant}
+                  onValueChange={(value) => {
+                    if (value) setSelectedQuant(value);
+                  }}
+                  disabled={busy}
+                >
+                  <SelectTrigger
+                    aria-label={t('animationGeneration.quantLabel')}
+                    className={SETTING_FIELD}
+                  >
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {availableQuants.map((quant) => (
+                      <SelectItem key={quant} value={quant}>
+                        {quant}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </SettingRow>
+            )}
+
+            <SettingRow icon={LayersIcon} label={t('motionBrief.aspectRatio')}>
+              <ToggleGroup
+                aria-label={t('motionBrief.aspectRatio')}
+                value={[aspectRatio]}
+                disabled={busy}
+                onValueChange={(values) => {
+                  const next = ASPECT_RATIOS.find((ratio) => ratio === values[0]);
+                  if (next) setAspectRatio(next);
+                }}
+                spacing={0}
+                className="grid h-7 w-full grid-cols-3 gap-0.5 rounded-md bg-muted/40 p-0.5"
+              >
+                {ASPECT_RATIOS.map((ratio) => (
+                  <ToggleGroupItem
+                    key={ratio}
+                    value={ratio}
+                    size="sm"
+                    className="h-6 w-full rounded text-[11px] text-muted-foreground hover:bg-background/60 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm"
+                  >
+                    {ratio}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </SettingRow>
+
+            <SettingRow icon={SparklesIcon} label={t('motionBrief.resolution')}>
+              <ToggleGroup
+                aria-label={t('motionBrief.resolution')}
+                value={[resolution]}
+                disabled={busy}
+                onValueChange={(values) => {
+                  const next = RESOLUTIONS.find((res) => res === values[0]);
+                  if (next) setResolution(next);
+                }}
+                spacing={0}
+                className="grid h-7 w-full grid-cols-3 gap-0.5 rounded-md bg-muted/40 p-0.5"
+              >
+                {RESOLUTIONS.map((res) => (
+                  <ToggleGroupItem
+                    key={res}
+                    value={res}
+                    size="sm"
+                    className="h-6 w-full rounded text-[11px] text-muted-foreground hover:bg-background/60 aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm"
+                  >
+                    {res}
+                  </ToggleGroupItem>
+                ))}
+              </ToggleGroup>
+            </SettingRow>
+
+            <SettingRow icon={ClockIcon} label={t('motionBrief.duration')}>
               <Select
                 value={String(durationSec)}
+                onValueChange={(value) => {
+                  if (value) setDurationSec(Number(value));
+                }}
                 disabled={busy}
-                onValueChange={(v) => v && setDurationSec(Number(v))}
               >
-                <SelectTrigger aria-label={t('motionBrief.duration')}>
+                <SelectTrigger aria-label={t('motionBrief.duration')} className={SETTING_FIELD}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -534,371 +656,441 @@ export function AnimationPage() {
                   ))}
                 </SelectContent>
               </Select>
-            </div>
-            <div className="space-y-1.5">
-              <span className="text-xs font-medium text-muted-foreground">FPS</span>
+            </SettingRow>
+
+            <SettingRow icon={TimerIcon} label={t('motionBrief.fps')}>
               <Select
                 value={String(fps)}
+                onValueChange={(value) => {
+                  if (value) setFps(Number(value));
+                }}
                 disabled={busy}
-                onValueChange={(v) => v && setFps(Number(v))}
               >
-                <SelectTrigger aria-label="FPS">
+                <SelectTrigger aria-label={t('motionBrief.fps')} className={SETTING_FIELD}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  {FPS_OPTIONS.map((f) => (
-                    <SelectItem key={f} value={String(f)}>
-                      {f} FPS
+                  {FPS_OPTIONS.map((rate) => (
+                    <SelectItem key={rate} value={String(rate)}>
+                      {rate} FPS
                     </SelectItem>
                   ))}
                 </SelectContent>
               </Select>
-            </div>
+            </SettingRow>
           </div>
 
-          <details className="rounded-lg border border-border/60 bg-muted/20 p-2.5">
-            <summary className="flex cursor-pointer items-center gap-2 text-xs font-medium">
-              <SlidersHorizontalIcon className="size-3.5 text-muted-foreground" aria-hidden="true" />
-              {t('dub.advanced')}
-            </summary>
-            <div className="mt-3 space-y-2.5">
-              <div className="space-y-1">
-                <span className="text-xs text-muted-foreground">{t('motionBrief.voiceover')}</span>
-                <Select
-                  value={voiceoverLang}
-                  disabled={busy}
-                  onValueChange={(v) => v && setVoiceoverLang(v)}
-                >
-                  <SelectTrigger aria-label={t('motionBrief.voiceover')}>
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent>
-                    {VOICEOVER_LANGS.map((lang) => (
-                      <SelectItem key={lang} value={lang}>
-                        {lang}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-              <label className="flex items-center gap-2 text-xs">
-                <input
-                  type="checkbox"
-                  checked={captionsEnabled}
-                  disabled={busy}
-                  onChange={(e) => setCaptionsEnabled(e.currentTarget.checked)}
-                />
-                {t('motionBrief.captions')}
-              </label>
-            </div>
-          </details>
-        </aside>
-
-        {/* Right Main Workspace */}
-        <section className="flex min-w-0 flex-col gap-5">
-          {/* Prompt-to-Video Editor */}
-          <div className="flex flex-col gap-3 rounded-xl border border-border bg-card p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <label htmlFor="animation-prompt" className="text-sm font-medium">
-                {t('clone.prompt')}
-              </label>
-              <div className="flex flex-wrap gap-1.5">
-                {STARTER_PROMPTS.map((starter) => {
-                  const matchingStyle = styles.find((style) => style.id === starter.styleId);
-                  return (
-                    <Button
-                      key={starter.styleId}
+          {/* Collapsible Animation Style section */}
+          <SettingsSection
+            title={t('motionBrief.animationStyle')}
+            icon={SparklesIcon}
+            meta={selectedStyle?.name}
+          >
+            <div className="space-y-1">
+              {styles.map((style) => {
+                const selected = style.id === selectedStyleId;
+                return (
+                  <div
+                    key={style.id}
+                    className={cn(
+                      'flex items-center justify-between gap-2 rounded-md px-2 py-1.5 text-xs',
+                      selected ? 'bg-primary/15 text-foreground' : 'text-muted-foreground hover:bg-muted/40',
+                    )}
+                  >
+                    <button
                       type="button"
-                      variant="outline"
-                      size="sm"
-                      disabled={busy}
+                      disabled={!style.supported || busy}
+                      className="min-w-0 flex-1 truncate text-left font-medium disabled:opacity-50"
                       onClick={() => {
-                        if (matchingStyle?.supported) setSelectedStyleId(matchingStyle.id);
-                        setPrompt(starter.prompt);
+                        setSelectedStyleId(style.id);
+                        if (!prompt.trim()) {
+                          const starter = STARTER_PROMPTS.find((item) => item.styleId === style.id);
+                          if (starter) setPrompt(starter.prompt);
+                        }
                       }}
                     >
-                      {matchingStyle?.name ?? starter.label}
-                    </Button>
-                  );
-                })}
-              </div>
+                      {style.name}
+                    </button>
+                    {style.supported ? (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        className="h-6 px-2 text-[11px]"
+                        disabled={busy || rendererUnavailable}
+                        onClick={() => void handlePreviewStyle(style.id)}
+                      >
+                        {t('dub.preview')}
+                      </Button>
+                    ) : (
+                      <span className="shrink-0 text-[10px]">
+                        {t('animationGeneration.unavailableStyle')}
+                      </span>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-            <Textarea
-              id="animation-prompt"
-              value={prompt}
-              onChange={(event) => setPrompt(event.currentTarget.value)}
-              placeholder="Describe your video idea. MotionBrief will turn your prompt into an animated video."
-              maxLength={4000}
-              rows={5}
-              disabled={busy}
-            />
-            <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto]">
-              <Input
-                value={negativePrompt}
-                onChange={(e) => setNegativePrompt(e.currentTarget.value)}
-                placeholder={t('motionBrief.negativePromptPlaceholder')}
-                aria-label={t('motionBrief.negativePromptPlaceholder')}
+          </SettingsSection>
+
+          {/* Collapsible Advanced Settings section */}
+          <SettingsSection
+            title={t('motionBrief.advancedSettings')}
+            icon={SlidersHorizontalIcon}
+            meta={voiceoverLang !== 'none' ? voiceoverLang : undefined}
+          >
+            <SettingRow icon={LanguagesIcon} label={t('motionBrief.voiceoverLanguage')}>
+              <Select
+                value={voiceoverLang}
+                onValueChange={(value) => {
+                  if (value) setVoiceoverLang(value);
+                }}
+                disabled={busy}
+              >
+                <SelectTrigger
+                  aria-label={t('motionBrief.voiceoverLanguage')}
+                  className={SETTING_FIELD}
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {VOICEOVER_LANGS.map((lang) => (
+                    <SelectItem key={lang} value={lang}>
+                      {t(`motionBrief.voiceover_${lang}`)}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </SettingRow>
+
+            <SettingRow wide icon={TypeIcon} label={t('motionBrief.captions')}>
+              <Switch
+                aria-label={t('motionBrief.captions')}
+                checked={captionsEnabled}
+                onCheckedChange={setCaptionsEnabled}
                 disabled={busy}
               />
-              <div className="flex items-center gap-2">
-                <input
-                  ref={fileInputRef}
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => handleReferenceUpload(e.currentTarget.files?.[0])}
-                />
+            </SettingRow>
+
+            <div className="space-y-1 pt-1">
+              <span className="text-[11px] font-medium text-muted-foreground">
+                {t('motionBrief.negativePrompt')}
+              </span>
+              <Input
+                aria-label={t('motionBrief.negativePromptPlaceholder')}
+                className={SETTING_FIELD}
+                value={negativePrompt}
+                onChange={(event) => setNegativePrompt(event.target.value)}
+                placeholder={t('motionBrief.negativePromptPlaceholder')}
+                disabled={busy}
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="text-[11px] font-medium text-muted-foreground">
+                {t('motionBrief.referenceImage')}
+              </span>
+              <div className="flex items-center gap-1">
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="ghost"
                   size="sm"
+                  className="h-6 gap-1 px-2 text-[11px]"
                   disabled={busy}
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <ImagePlusIcon aria-hidden="true" />
-                  {t('motionBrief.referenceImage')}
+                  <ImagePlusIcon className="size-3" />
+                  {referenceImage
+                    ? t('motionBrief.changeImage')
+                    : t('motionBrief.uploadImage')}
                 </Button>
                 {referenceImage && (
                   <Button
                     type="button"
                     variant="ghost"
-                    size="icon-xs"
-                    aria-label={t('common.delete')}
+                    size="icon-sm"
+                    className="size-6"
+                    aria-label={t('common.remove')}
                     onClick={() => setReferenceImage(null)}
                   >
-                    <XIcon className="size-3.5" />
+                    <XIcon className="size-3" />
                   </Button>
                 )}
               </div>
             </div>
-            <p className="text-xs text-muted-foreground">{t('animationGeneration.templateNote')}</p>
-            {activeProvider?.ready && activeProvider.name && (
-              <p className="text-xs text-muted-foreground" role="note">
-                {t('animationGeneration.providerNotice', {
-                  provider: activeProvider.name,
-                })}
-              </p>
-            )}
-            {isWanSelected && activeProvider?.memory_preflight?.warning && (
-              <p className="text-xs text-amber-600 dark:text-amber-400" role="note">
-                {activeProvider.memory_preflight.warning}
-              </p>
-            )}
-            <div className="flex flex-wrap items-center gap-2">
-              <Button type="button" disabled={!canGenerate} onClick={() => void startGeneration()}>
-                {busy ? (
-                  <LoaderCircleIcon aria-hidden="true" className="animate-spin" />
-                ) : (
-                  <WandSparklesIcon aria-hidden="true" />
-                )}
-                {t('sfx.generate')}
-              </Button>
-              {activeJobId && (
-                <Button type="button" variant="outline" onClick={() => void cancelCurrentJob()}>
-                  {t('common.cancel')}
-                </Button>
-              )}
-              {busy && (
-                <div className="mt-2 w-full space-y-1.5" aria-live="polite">
-                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
-                    <span className="truncate">
-                      {progressDetail ||
-                        (planning ? t('animationGeneration.planning') : t('sfx.generating'))}
-                    </span>
-                    <span className="shrink-0 font-mono tabular-nums">{progressPercent}%</span>
-                  </div>
-                  <div
-                    role="progressbar"
-                    aria-valuenow={progressPercent}
-                    aria-valuemin={0}
-                    aria-valuemax={100}
-                    className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
-                  >
-                    <div
-                      className="h-full bg-primary transition-[width] duration-300"
-                      style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+          </SettingsSection>
+        </SecondarySidebar>
+
+        <main className="flex h-full min-h-0 min-w-0 flex-1 flex-col overflow-y-auto">
+          <div className="mx-auto flex w-full max-w-[112rem] flex-[1_0_auto] flex-col gap-4 px-6 py-5">
+            {/* Workspace top row matching Animate's Script (i) + action icons */}
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="min-w-0 grow basis-64">
+                <h2 className="flex items-center gap-2 text-sm font-medium">
+                  <FilmIcon className="size-4 text-muted-foreground" />
+                  {t('motionBrief.promptWorkspace')}
+                  {status && (
+                    <InfoTip
+                      text={t('animationGeneration.providerNotice', {
+                        provider: status.provider.name,
+                      })}
                     />
+                  )}
+                </h2>
+              </div>
+              <div className="flex min-w-0 flex-wrap items-center gap-1">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  title={t('motionBrief.uploadImage')}
+                  aria-label={t('motionBrief.uploadImage')}
+                  disabled={busy}
+                  onClick={() => fileInputRef.current?.click()}
+                >
+                  <ImagePlusIcon className="size-4" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon-sm"
+                  title={t('stories.clearScript')}
+                  aria-label={t('stories.clearScript')}
+                  disabled={busy || !prompt.trim()}
+                  onClick={() => setPrompt('')}
+                >
+                  <Trash2Icon className="size-4" />
+                </Button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(event) => {
+                    handleReferenceImage(event.target.files?.[0]);
+                    event.target.value = '';
+                  }}
+                />
+                <Link
+                  to="/settings/models/$category"
+                  params={{ category: 'script_scene' }}
+                  className={cn(
+                    buttonVariants({ variant: 'ghost', size: 'sm' }),
+                    'text-xs text-muted-foreground hover:text-foreground',
+                  )}
+                >
+                  {t('engineSidebar.script_scene')} · {t('modelSettings.models')}
+                </Link>
+              </div>
+            </div>
+
+            {/* Collapsible top bar matching "Add lines from text" */}
+            <details className="group/bar rounded-xl border border-border/50 bg-card/30">
+              <summary className="flex cursor-pointer list-none items-center gap-3 px-4 py-3 outline-none transition-colors hover:bg-card/50 [&::-webkit-details-marker]:hidden">
+                <ChevronRightIcon className="size-4 shrink-0 text-muted-foreground transition-transform group-open/bar:rotate-90" />
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
+                  <SparklesIcon className="size-4" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-sm font-medium text-foreground">
+                    {t('motionBrief.starterPresets')}
+                  </div>
+                  <div className="truncate text-xs text-muted-foreground">
+                    {t('animationGeneration.templateNote')}
                   </div>
                 </div>
-              )}
-            </div>
-          </div>
-
-          {/* Video Preview & Export */}
-          <div className="rounded-xl border border-border bg-card p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <h2 className="text-base font-semibold">{t('videoExport.title')}</h2>
-              <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                <span>{resolution}</span>
+              </summary>
+              <div className="flex flex-wrap items-center gap-2 border-t border-border/40 px-4 py-3 text-xs text-muted-foreground">
+                <span>{t('motionBrief.selectedModelInfo')}:</span>
+                <span className="font-medium text-foreground">{selectedModelLabel}</span>
                 <span>·</span>
-                <span>{aspectRatio}</span>
-                <span>·</span>
-                <span>{videoDuration ? `${videoDuration}s` : `${durationSec}s`}</span>
-                {activeProvider?.name && (
-                  <>
-                    <span>·</span>
-                    <span>{activeProvider.name}</span>
-                  </>
-                )}
+                <span>{selectedStyle?.name || t('motionBrief.animationStyle')}</span>
               </div>
-            </div>
-            {videoUrl ? (
-              <>
-                <video
-                  ref={videoRef}
-                  key={videoUrl}
-                  src={videoUrl}
-                  controls
-                  playsInline
-                  onPlay={() => setIsPlaying(true)}
-                  onPause={() => setIsPlaying(false)}
-                  className="aspect-video w-full rounded-lg bg-black"
-                  aria-label={selectedStyle?.name ?? t('videoExport.title')}
-                />
-                <div className="mt-3 flex flex-wrap items-center gap-2">
-                  <Button type="button" size="sm" variant="outline" onClick={togglePlayPause}>
-                    {isPlaying ? <PauseIcon aria-hidden="true" /> : <PlayIcon aria-hidden="true" />}
-                    {isPlaying ? 'Pause' : 'Play'}
-                  </Button>
-                  <a
-                    href={videoUrl}
-                    download
-                    className="inline-flex h-8 items-center gap-1.5 rounded-md border border-border px-3 text-xs font-medium hover:bg-muted"
-                  >
-                    <DownloadIcon aria-hidden="true" className="size-3.5" />
-                    {t('clone.download')}
-                  </a>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    disabled={!canGenerate}
-                    onClick={() => void startGeneration()}
-                  >
-                    <RefreshCwIcon aria-hidden="true" />
-                    {t('motionBrief.regenerate')}
-                  </Button>
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="outline"
-                    disabled={savingProject}
-                    onClick={() => void saveToProjects()}
-                  >
-                    <BookmarkPlusIcon aria-hidden="true" />
-                    {t('motionBrief.saveToProjects')}
-                  </Button>
-                </div>
-              </>
-            ) : (
-              <div className="flex aspect-video items-center justify-center rounded-lg bg-muted/50 text-muted-foreground">
-                <FilmIcon aria-hidden="true" className="size-8 opacity-60" />
+            </details>
+
+            {/* Alerts when engine/renderer is unavailable */}
+            {error && (
+              <div role="alert" className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-2.5 text-sm text-destructive">
+                {t('common.error')}
               </div>
             )}
-          </div>
+            {rendererUnavailable && (
+              <div role="alert" className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-200">
+                {status.renderer.reason || t('animationGeneration.rendererUnavailable')}
+              </div>
+            )}
+            {localProviderMissing && (
+              <div role="status" className="rounded-xl border border-border/50 bg-card/30 px-4 py-2.5 text-xs text-muted-foreground">
+                {selectedProvider?.reason || status?.provider.reason || t('animationGeneration.plannerFallback')}
+              </div>
+            )}
 
-          {/* Animation Style Library */}
-          <div>
-            <div className="mb-3 flex items-center justify-between gap-3">
-              <h2 className="text-base font-semibold">{t('clone.style')}</h2>
-              <span className="text-xs text-muted-foreground">
-                {styles.filter((style) => style.supported).length} / {styles.length}
-              </span>
-            </div>
-            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-              {styles.map((style) => {
-                const isSelected = selectedStyleId === style.id;
-                return (
-                  <article
-                    key={style.id}
-                    className={`rounded-xl border p-3 transition-colors ${
-                      isSelected ? 'border-primary bg-primary/5' : 'border-border bg-card'
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      aria-pressed={isSelected}
-                      disabled={!style.supported}
-                      onClick={() => {
-                        setSelectedStyleId(style.id);
-                        setVideoUrl(null);
-                        setStoryboard([]);
-                      }}
-                      className="flex min-h-10 w-full items-center gap-2 text-left text-sm font-medium disabled:cursor-not-allowed disabled:opacity-60"
+            {/* Main workspace card matching Animate's rounded-xl bordered center box */}
+            <div className="flex min-h-[22rem] flex-1 flex-col justify-between gap-4 rounded-xl border border-border/50 bg-card/30 p-5">
+              {videoUrl && (
+                <div className="space-y-3 border-b border-border/40 pb-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span className="font-medium text-foreground">
+                      {videoTitle.trim() || t('motionBrief.previewHeading')}
+                    </span>
+                    <span>
+                      {selectedModelLabel} · {resolution} · {aspectRatio} ·{' '}
+                      {videoDuration ? `${videoDuration.toFixed(1)}s` : `${durationSec}s`}
+                    </span>
+                  </div>
+                  <video
+                    ref={videoRef}
+                    src={videoUrl}
+                    controls
+                    onPlay={() => setIsPlaying(true)}
+                    onPause={() => setIsPlaying(false)}
+                    onEnded={() => setIsPlaying(false)}
+                    className="max-h-[42vh] w-full rounded-lg bg-black"
+                  />
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Button type="button" variant="outline" size="sm" onClick={togglePlayPause}>
+                      {isPlaying ? <PauseIcon className="size-3.5" /> : <PlayIcon className="size-3.5" />}
+                      {isPlaying ? t('common.pause') : t('common.play')}
+                    </Button>
+                    <a
+                      href={videoUrl}
+                      download
+                      className={cn(buttonVariants({ variant: 'outline', size: 'sm' }), 'gap-1.5')}
                     >
-                      <FilmIcon aria-hidden="true" className="size-4 shrink-0 text-primary" />
-                      <span className="min-w-0 flex-1">{style.name}</span>
-                      {style.supported && (
-                        <span className="text-xs font-normal text-muted-foreground">
-                          {t('settings.llmskills_ready')}
-                        </span>
-                      )}
-                    </button>
+                      <DownloadIcon className="size-3.5" />
+                      {t('motionBrief.downloadMp4')}
+                    </a>
                     <Button
                       type="button"
                       variant="outline"
                       size="sm"
-                      className="mt-2"
-                      disabled={!style.supported || !isReady || busy}
-                      onClick={() => void startPreview(style)}
+                      disabled={busy || !canGenerate}
+                      onClick={() => void handleGenerate()}
                     >
-                      <PlayIcon aria-hidden="true" />
-                      {t('dub.preview')}
+                      <RefreshCwIcon className="size-3.5" />
+                      {t('motionBrief.regenerate')}
                     </Button>
-                    {!style.supported && (
-                      <p className="mt-2 text-xs text-muted-foreground">
-                        {t('animationGeneration.unavailableStyle')}
-                      </p>
-                    )}
-                  </article>
-                );
-              })}
-            </div>
-          </div>
+                    <Button
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      disabled={savingProject}
+                      onClick={() => void handleSaveToProjects()}
+                    >
+                      <BookmarkPlusIcon className="size-3.5" />
+                      {t('motionBrief.saveToProjects')}
+                    </Button>
+                  </div>
+                </div>
+              )}
 
-          {storyboard.length > 0 && (
-            <div className="rounded-xl border border-border bg-card p-4">
-              <h2 className="mb-3 text-base font-semibold">{t('projects.story')}</h2>
-              <ol className="space-y-3">
-                {storyboard.map((beat, index) => (
-                  <li key={`${index}-${beat.title}`} className="border-l-2 border-primary/40 pl-3">
-                    <h3 className="text-sm font-medium">{beat.title}</h3>
-                    <p className="mt-1 text-sm text-muted-foreground">{beat.visual}</p>
-                    <p className="mt-1 text-sm">{beat.caption}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          )}
+              <div className="flex flex-1 flex-col gap-3">
+                <Textarea
+                  aria-label={t('clone.prompt')}
+                  value={prompt}
+                  onChange={(event) => setPrompt(event.target.value)}
+                  placeholder={t('motionBrief.promptPlaceholder')}
+                  rows={8}
+                  disabled={busy}
+                  className="min-h-48 flex-1 resize-none border-0 bg-transparent p-0 text-base leading-7 shadow-none focus-visible:ring-0"
+                />
 
-          <div className="rounded-xl border border-border bg-card p-4">
-            <h2 className="mb-3 text-base font-semibold">{t('clone.history_title')}</h2>
-            {jobs.length === 0 ? (
-              <p className="text-sm text-muted-foreground">{t('clone.history_empty')}</p>
-            ) : (
-              <ul className="max-h-64 space-y-1 overflow-y-auto">
-                {jobs.map((job) => (
-                  <li key={job.id}>
+                {referenceImage && (
+                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                    <img
+                      src={referenceImage}
+                      alt={t('motionBrief.referenceImage')}
+                      className="size-10 rounded-md border object-cover"
+                    />
+                    <span>{t('motionBrief.referenceImage')}</span>
                     <button
                       type="button"
-                      onClick={() => openHistoryJob(job)}
-                      className="w-full rounded-md px-2 py-2 text-left text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="text-muted-foreground hover:text-foreground"
+                      onClick={() => setReferenceImage(null)}
                     >
-                      <span className="block font-medium">
-                        {job.title ||
-                          (styles.find((style) => style.id === job.style_id)?.name ?? job.style_id)}
-                      </span>
-                      <span className="block truncate text-muted-foreground">
-                        {job.prompt ?? t('common.loading')}
-                      </span>
+                      <XIcon className="size-3.5" />
                     </button>
-                  </li>
-                ))}
-              </ul>
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border/40 pt-3">
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {STARTER_PROMPTS.map((starter) => (
+                    <Button
+                      key={starter.styleId}
+                      type="button"
+                      variant="secondary"
+                      size="sm"
+                      className="h-7 text-xs"
+                      disabled={busy}
+                      onClick={() => {
+                        setPrompt(starter.prompt);
+                        const matchingStyle = styles.find(
+                          (s) => s.id === starter.styleId && s.supported,
+                        );
+                        if (matchingStyle) setSelectedStyleId(matchingStyle.id);
+                      }}
+                    >
+                      <SparklesIcon className="size-3" />
+                      {starter.label}
+                    </Button>
+                  ))}
+                </div>
+                <span className="text-xs text-muted-foreground">{selectedModelLabel}</span>
+              </div>
+            </div>
+
+            {/* Collapsible bottom section matching "> Stems" */}
+            <details className="group/stems border-t border-border/40 pt-3">
+              <summary className="flex cursor-pointer list-none items-center gap-1.5 text-xs font-medium text-muted-foreground outline-none hover:text-foreground [&::-webkit-details-marker]:hidden">
+                <ChevronRightIcon className="size-3.5 transition-transform group-open/stems:rotate-90" />
+                {t('animationGeneration.storyboardTitle')}
+                {storyboard.length > 0 && (
+                  <span className="ml-1 tabular-nums">({storyboard.length})</span>
+                )}
+              </summary>
+              <div className="mt-3 space-y-2">
+                {storyboard.length === 0 ? (
+                  <p className="text-xs text-muted-foreground">
+                    {t('motionBrief.storyboardEmpty')}
+                  </p>
+                ) : (
+                  <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                    {storyboard.map((beat, index) => (
+                      <div key={index} className="studio-panel space-y-1 p-3 text-xs">
+                        <div className="font-medium text-foreground">{beat.title}</div>
+                        <div className="text-muted-foreground">{beat.visual}</div>
+                        <div className="text-[11px] italic text-muted-foreground">
+                          {beat.caption}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </details>
+
+            {/* Bottom status bar matching Animate's stats footer */}
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+              <span>
+                {selectedModelLabel} · {resolution} · {aspectRatio} · {durationSec}s · {fps} FPS
+              </span>
+              <span>
+                {status
+                  ? t('animationGeneration.providerNotice', { provider: status.provider.name })
+                  : ''}
+              </span>
+            </div>
+
+            {sidebarCollapsed && (
+              <div className="sticky bottom-0 z-10 mt-auto rounded-2xl border border-border/70 bg-background/75 p-3.5 shadow-lg backdrop-blur-lg">
+                {generateFooter}
+              </div>
             )}
           </div>
-        </section>
+        </main>
       </div>
-    </main>
+    </div>
   );
 }

@@ -1,8 +1,10 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import type { ReactNode } from 'react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 vi.mock('@tanstack/react-router', () => ({
+  useNavigate: () => vi.fn(),
   Link: ({
     to,
     params,
@@ -57,6 +59,17 @@ vi.mock('react-i18next', () => ({
 
 import { AnimationPage } from './animation-page';
 
+function renderAnimationPage() {
+  const client = new QueryClient({
+    defaultOptions: { queries: { retry: false } },
+  });
+  return render(
+    <QueryClientProvider client={client}>
+      <AnimationPage />
+    </QueryClientProvider>,
+  );
+}
+
 beforeEach(() => {
   api.cancelAnimationJob.mockResolvedValue(undefined);
   api.generateAnimation.mockResolvedValue('animation_123');
@@ -91,7 +104,7 @@ afterEach(() => {
 });
 
 it('discloses the local planner and sends the prompt only after Generate is selected', async () => {
-  const { container } = render(<AnimationPage />);
+  const { container } = renderAnimationPage();
   expect(container.querySelector('main')).toHaveClass('h-full', 'min-h-0', 'overflow-y-auto');
 
   expect(
@@ -126,7 +139,7 @@ it('links to the local planner model when it has not been downloaded', async () 
     },
   });
 
-  render(<AnimationPage />);
+  renderAnimationPage();
 
   expect(
     await screen.findByRole('link', { name: 'engineSidebar.script_scene · modelSettings.models' }),
@@ -134,7 +147,7 @@ it('links to the local planner model when it has not been downloaded', async () 
 });
 
 it('starts a template sample preview without submitting a prompt to the provider', async () => {
-  render(<AnimationPage />);
+  renderAnimationPage();
   const previews = await screen.findAllByRole('button', { name: 'dub.preview' });
   fireEvent.click(previews[0]);
 
@@ -143,7 +156,7 @@ it('starts a template sample preview without submitting a prompt to the provider
 });
 
 it('fills the prompt and selects a matching supported style from a starter preset', async () => {
-  render(<AnimationPage />);
+  renderAnimationPage();
   const starterButton = await screen.findByRole('button', { name: 'Graph Animation' });
   fireEvent.click(starterButton);
 
@@ -163,7 +176,7 @@ it('shows completion percentage and current stage detail while generating', asyn
     return new Promise(() => {});
   });
 
-  render(<AnimationPage />);
+  renderAnimationPage();
   await screen.findByRole('button', { name: 'Graph Animation' });
 
   fireEvent.change(screen.getByLabelText('clone.prompt'), {
@@ -177,7 +190,7 @@ it('shows completion percentage and current stage detail while generating', asyn
 });
 
 it('sends MotionBrief sidebar settings and video pack tier when configured', async () => {
-  render(<AnimationPage />);
+  renderAnimationPage();
   await screen.findByRole('button', { name: 'Graph Animation' });
 
   fireEvent.change(screen.getByLabelText('motionBrief.videoTitle'), {
