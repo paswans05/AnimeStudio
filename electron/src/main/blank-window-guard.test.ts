@@ -253,3 +253,94 @@ describe('stale blank-window probes', () => {
     }
   });
 });
+
+describe('dev loading grace period', () => {
+  it('waits while dev renderer is still loading (e.g. Vite optimizeDeps) without reloading', async () => {
+    vi.useFakeTimers();
+    let loading = true;
+    let rendered = false;
+    const contents = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      isLoading: () => loading,
+      executeJavaScript: vi.fn(async () => rendered),
+    });
+    const loadURL = vi.fn().mockResolvedValue(undefined);
+    const win = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      webContents: contents,
+      loadURL,
+    });
+    const stop = installBlankWindowGuard(
+      win as never,
+      'http://localhost:3902/',
+      'en-US',
+      'http://localhost:3902',
+    );
+
+    // Simulate 60s of Vite dependency scanning/bundling while isLoading() is true.
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(loadURL).not.toHaveBeenCalled();
+
+    // Vite finishes and React mounts.
+    loading = false;
+    rendered = true;
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(loadURL).not.toHaveBeenCalled();
+    stop();
+  });
+
+  it('falls back to reload recovery if dev loading hangs past the grace period', async () => {
+    vi.useFakeTimers();
+    const contents = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      isLoading: () => true,
+      executeJavaScript: vi.fn().mockResolvedValue(false),
+    });
+    const loadURL = vi.fn().mockResolvedValue(undefined);
+    const win = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      webContents: contents,
+      loadURL,
+    });
+    const stop = installBlankWindowGuard(
+      win as never,
+      'http://localhost:3902/',
+      'en-US',
+      'http://localhost:3902',
+    );
+
+    await vi.advanceTimersByTimeAsync(12_000 + 180_000);
+    expect(loadURL).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('reloads normally in dev mode once loading finishes with an empty root', async () => {
+    vi.useFakeTimers();
+    let loading = true;
+    const contents = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      isLoading: () => loading,
+      executeJavaScript: vi.fn().mockResolvedValue(false),
+    });
+    const loadURL = vi.fn().mockResolvedValue(undefined);
+    const win = Object.assign(new EventEmitter(), {
+      isDestroyed: () => false,
+      webContents: contents,
+      loadURL,
+    });
+    const stop = installBlankWindowGuard(
+      win as never,
+      'http://localhost:3902/',
+      'en-US',
+      'http://localhost:3902',
+    );
+
+    await vi.advanceTimersByTimeAsync(18_000);
+    expect(loadURL).not.toHaveBeenCalled();
+
+    loading = false;
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(loadURL).toHaveBeenCalledTimes(1);
+    stop();
+  });
+});

@@ -7,6 +7,9 @@ const RETRY_BASE_MS = 6_000;
 const HEARTBEAT_MS = 30_000;
 const PROBE_TIMEOUT_MS = 4_000;
 const MAX_RELOADS = 3;
+// Vite's initial dependency scan + bundle in dev mode can block module loads
+// for ~60s on Windows; wait while the page is still loading before reloading.
+const DEV_LOADING_GRACE_MS = 180_000;
 export const BLANK_CACHE_REPAIR_URL = 'app://animestudio/__renderer-cache-repair';
 
 type FallbackCopy = { title: string; retry: string };
@@ -78,6 +81,7 @@ export function installBlankWindowGuard(
   // Bumped whenever a main-frame navigation starts or commits, so a DOM probe
   // that began on an older page can never trigger recovery for a newer one.
   let generation = 0;
+  let loadingWaitStartedAt: number | null = null;
 
   const recoveryUrl = () => {
     try {
@@ -104,6 +108,16 @@ export function installBlankWindowGuard(
   };
   const inspect = async () => {
     if (stopped || showingFallback || win.isDestroyed()) return;
+    if (devOrigin && reloads === 0 && contents.isLoading?.()) {
+      const now = Date.now();
+      if (loadingWaitStartedAt === null) loadingWaitStartedAt = now;
+      if (now - loadingWaitStartedAt < DEV_LOADING_GRACE_MS) {
+        schedule(RETRY_BASE_MS);
+        return;
+      }
+    } else {
+      loadingWaitStartedAt = null;
+    }
     const probed = generation;
     const rendered = await hasRenderedRoot(win);
     if (stopped || win.isDestroyed() || contents.isDestroyed()) return;
@@ -136,6 +150,7 @@ export function installBlankWindowGuard(
   };
   const loaded = (_event: Electron.Event, url: string) => {
     generation += 1;
+    loadingWaitStartedAt = null;
     if (!isTrustedRenderer(url, devOrigin)) return;
     const manualRecovery = showingFallback;
     showingFallback = false;

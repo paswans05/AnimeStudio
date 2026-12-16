@@ -466,7 +466,7 @@ AnimeStudio is free, local-first, and open-source under AGPL-3.0. Sponsorships h
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Sanjay Paswan"></a><br><b>Sanjay Paswan</b><br><sub>Creator and Core Team</sub><br><sub><a href="https://paswans05.dev">paswans.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/unofficialsanju">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Sanjay Paswan"></a><br><b>Sanjay Paswan</b><br><sub>Creator and Core Team</sub><br><sub><a href="https://paswans.dev">paswans.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/unofficialsanju">X</a></sub></td>
 
 <td align="center" width="200"><a href="https://github.com/mukul9897"><img src="https://github.com/mukul9897.png?size=160" width="80" height="80" alt="Mukul Sharma"></a><br><b>Mukul Sharma</b><br><sub>Core Team</sub><br><sub><a href="https://mukulsharma.dev">mukulsharma.dev</a> · <a href="https://github.com/mukul9897">GitHub</a> · <a href="https://x.com/MukulSh89889732">X</a></sub></td>
 
