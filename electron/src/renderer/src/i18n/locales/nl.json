@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Script & Scène",
     "video": "Video",
     "dictation": "Dicteren",
     "inactive": "Inactief",

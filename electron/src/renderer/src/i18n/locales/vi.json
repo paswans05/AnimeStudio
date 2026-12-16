@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Kịch bản & Cảnh",
     "video": "Video",
     "dictation": "Đọc chính tả",
     "inactive": "Không hoạt động",

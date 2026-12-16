@@ -27,6 +27,7 @@ import { DiarisationSettings } from './model-list/diarisation-list';
 import { DictationList } from './model-list/dictation-list';
 import { EngineFamilyList } from './model-list/engine-family-list';
 import { LlmModelList } from './model-list/llm-model-list';
+import { ScriptSceneModelList } from './model-list/script-scene-model-list';
 import { VideoModelList } from './model-list/video-model-list';
 
 export { DiarisationSettings };
@@ -113,7 +114,7 @@ function FamilyIndex() {
         )}
       </SettingsSection>
       <div hidden={Boolean(needle)} className="space-y-1">
-        <LlmModelList title={t('nav.animate')} icon={FilmIcon} />
+        <ScriptSceneModelList title={t('nav.animate')} icon={FilmIcon} />
         <PerformanceModelPacks />
         <VoicePreviewsSettings />
         <MirrorSettings />
@@ -139,6 +140,8 @@ export function ModelSettings({ family }: { family?: ModelFamily }) {
           <LlmSkills />
         </>
       );
+    case 'script_scene':
+      return <ScriptSceneModelList />;
     case 'video':
       return <VideoModelList />;
     case 'translation':

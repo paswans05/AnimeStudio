@@ -864,6 +864,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Scenarij i scena",
     "video": "Video",
     "dictation": "Diktiranje",
     "inactive": "Neaktivno",

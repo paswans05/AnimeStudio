@@ -548,8 +548,8 @@ models:
   # Optional, explicit download for private in-app animation prompt planning.
   - repo_id: "Qwen/Qwen2.5-1.5B-Instruct"
     label: "Qwen2.5 1.5B Instruct (local animation planner)"
-    role: LLM
-    families: [llm]
+    role: script_scene
+    families: [script_scene]
     engines: []
     size_gb: 3.1
     required_files: ["config.json", "model.safetensors", "tokenizer.json", "tokenizer_config.json"]

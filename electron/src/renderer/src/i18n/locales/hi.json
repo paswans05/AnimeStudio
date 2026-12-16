@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "स्क्रिप्ट और दृश्य",
     "video": "वीडियो",
     "dictation": "श्रुतलेख",
     "inactive": "निष्क्रिय",

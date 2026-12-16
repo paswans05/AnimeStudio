@@ -111,6 +111,22 @@ async def _generate_wan_animation(
     active_quant = quant or animation_local_model.DEFAULT_WAN_QUANT
     ffmpeg_bin = wan_renderer_environment()
 
+    effective_prompt = prompt
+    storyboard: list[dict[str, str]] = []
+    scene_plan = await asyncio.to_thread(animation_local_model.plan_scene_script, style.id, prompt)
+    if scene_plan:
+        effective_prompt = scene_plan.get("visual_prompt") or prompt
+        narration = scene_plan.get("narration") or ""
+        captions = scene_plan.get("captions") or []
+        storyboard = [
+            {
+                "title": style.name,
+                "visual": effective_prompt,
+                "caption": narration or (captions[0] if captions else ""),
+            }
+        ]
+        yield _event({"type": "storyboard", "style_id": style.id, "storyboard": storyboard})
+
     yield _event({
         "type": "progress",
         "stage": "planning",
@@ -137,7 +153,7 @@ async def _generate_wan_animation(
     })
     await asyncio.to_thread(
         animation_local_model.generate_wan_video,
-        prompt,
+        effective_prompt,
         raw_path,
         style_id=style.id,
         quant=active_quant,
@@ -175,7 +191,7 @@ async def _generate_wan_animation(
         "model_id": animation_local_model.WAN_PROVIDER_ID,
         "quant": active_quant,
         "duration": round(final_duration, 2),
-        "storyboard": [],
+        "storyboard": storyboard,
         "video_url": f"/animation/jobs/{job_id}/video",
     })
 

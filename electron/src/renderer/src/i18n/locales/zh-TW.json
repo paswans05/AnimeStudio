@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "腳本與場景",
     "video": "影片",
     "dictation": "語音輸入",
     "inactive": "未啟用",

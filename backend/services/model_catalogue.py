@@ -267,3 +267,16 @@ def wan_catalogue_entries(models: "list[dict] | None" = None) -> list[dict]:
 def wan_catalogue_entry(quant: str, models: "list[dict] | None" = None) -> "dict | None":
     """Return the Wan 2.1 (1.3B GGUF) catalogue entry for ``quant``, else None."""
     return catalogue_entry(f"{WAN_2_1_REPO_ID}:{quant}", models=models)
+
+
+SCRIPT_SCENE_FAMILY = "script_scene"
+
+
+def script_scene_catalogue_entries(models: "list[dict] | None" = None) -> list[dict]:
+    """Return all Script & Scene models from the catalogue."""
+    return [
+        m
+        for m in (KNOWN_MODELS if models is None else models)
+        if SCRIPT_SCENE_FAMILY in (m.get("families") or ())
+        or str(m.get("role", "")).lower() == SCRIPT_SCENE_FAMILY
+    ]

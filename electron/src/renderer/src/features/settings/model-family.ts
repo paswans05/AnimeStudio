@@ -1,6 +1,7 @@
 import {
   AudioLinesIcon,
   BrainCircuitIcon,
+  ClapperboardIcon,
   FilmIcon,
   KeyboardIcon,
   LanguagesIcon,
@@ -16,6 +17,7 @@ export const modelFamilies = [
   'diarisation',
   'translation',
   'llm',
+  'script_scene',
   'video',
 ] as const;
 
@@ -28,5 +30,6 @@ export const familyIcons: Record<ModelFamily, LucideIcon> = {
   diarisation: UsersRoundIcon,
   translation: LanguagesIcon,
   llm: BrainCircuitIcon,
+  script_scene: ClapperboardIcon,
   video: FilmIcon,
 };

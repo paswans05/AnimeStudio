@@ -261,10 +261,10 @@ export function AnimationPage() {
           )}
           <Link
             to="/settings/models/$family"
-            params={{ family: 'llm' }}
+            params={{ family: 'script_scene' }}
             className="mt-1 inline-block text-primary underline-offset-4 hover:underline"
           >
-            {t('engineSidebar.llm')} · {t('modelSettings.models')}
+            {t('engineSidebar.script_scene')} · {t('modelSettings.models')}
           </Link>
         </div>
       )}

@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "স্ক্রিপ্ট ও দৃশ্য",
     "video": "ভিডিও",
     "dictation": "শ্রুতিলিখন",
     "inactive": "নিষ্ক্রিয়",

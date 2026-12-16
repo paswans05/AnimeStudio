@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Senaryo ve Sahne",
     "video": "Video",
     "dictation": "Dikte",
     "inactive": "Etkin değil",

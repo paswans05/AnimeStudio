@@ -22,6 +22,11 @@ export function familyModels(models: CatalogueModel[] | undefined, family: Model
         ['diarisation', 'diarization'].includes(model.role.toLowerCase()) ||
         Boolean(model.families?.includes('diarisation'))
       );
+    if (family === 'script_scene')
+      return (
+        model.role.toLowerCase() === 'script_scene' ||
+        Boolean(model.families?.includes('script_scene'))
+      );
     if (family === 'video')
       return (
         ['video', 'animation'].includes(model.role.toLowerCase()) ||

@@ -113,3 +113,24 @@ def test_wan_load_and_unload(monkeypatch, tmp_path):
     assert animation_local_model.wan_status("Q5_K_M")["loaded"] is True
     assert animation_local_model.unload_wan_pipeline() is True
     assert animation_local_model.unload_wan_pipeline() is False
+
+
+def test_script_scene_local_path_and_plan_scene_script(monkeypatch, tmp_path):
+    (tmp_path / "config.json").write_text('{"model_type": "qwen2"}', encoding="utf-8")
+    (tmp_path / "model.safetensors").write_bytes(b"weights")
+    (tmp_path / "tokenizer.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setenv("ANIMESTUDIO_SCRIPT_SCENE_MODEL", str(tmp_path))
+
+    assert animation_local_model.model_snapshot() == tmp_path
+
+    monkeypatch.setattr(
+        animation_local_model,
+        "generate_completion",
+        lambda **_kwargs: '{"visual_prompt": "A glowing lantern in mist", "narration": "Night falls.", "captions": ["Night falls."]}',
+    )
+    plan = animation_local_model.plan_scene_script("kurzgesagt", "Lantern in mist")
+    assert plan == {
+        "visual_prompt": "A glowing lantern in mist",
+        "narration": "Night falls.",
+        "captions": ["Night falls."],
+    }

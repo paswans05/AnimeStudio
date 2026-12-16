@@ -129,8 +129,8 @@ it('links to the local planner model when it has not been downloaded', async () 
   render(<AnimationPage />);
 
   expect(
-    await screen.findByRole('link', { name: 'engineSidebar.llm · modelSettings.models' }),
-  ).toHaveAttribute('href', '/settings/models/llm');
+    await screen.findByRole('link', { name: 'engineSidebar.script_scene · modelSettings.models' }),
+  ).toHaveAttribute('href', '/settings/models/script_scene');
 });
 
 it('starts a template sample preview without submitting a prompt to the provider', async () => {

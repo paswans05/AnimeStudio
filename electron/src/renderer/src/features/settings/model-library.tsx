@@ -58,7 +58,9 @@ export interface ModelRecommendations {
 function packModelFamily(model: CatalogueModel): ModelFamily {
   if (model.dictation_id) return 'dictation';
   const declared = model.families?.find((family) =>
-    ['tts', 'asr', 'dictation', 'diarisation', 'translation', 'llm', 'video'].includes(family),
+    ['tts', 'asr', 'dictation', 'diarisation', 'translation', 'llm', 'script_scene', 'video'].includes(
+      family,
+    ),
   );
   if (declared) return declared as ModelFamily;
   const role = model.role.toLowerCase();

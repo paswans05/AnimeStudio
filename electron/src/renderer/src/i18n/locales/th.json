@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "สคริปต์และฉาก",
     "video": "วิดีโอ",
     "dictation": "การป้อนตามคำบอก",
     "inactive": "ไม่ใช้งาน",

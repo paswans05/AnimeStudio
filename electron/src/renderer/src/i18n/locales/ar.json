@@ -449,6 +449,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "النص والمشهد",
     "video": "فيديو",
     "dictation": "الإملاء",
     "inactive": "غير نشط",

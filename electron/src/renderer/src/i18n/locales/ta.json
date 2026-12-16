@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "திரைக்கதை மற்றும் காட்சி",
     "video": "வீடியோ",
     "dictation": "சொல்வதைக் குறித்தல்",
     "inactive": "செயல்படாத",

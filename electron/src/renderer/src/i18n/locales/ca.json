@@ -864,6 +864,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Guió i escena",
     "video": "Vídeo",
     "dictation": "Dictat",
     "inactive": "Inactiu",

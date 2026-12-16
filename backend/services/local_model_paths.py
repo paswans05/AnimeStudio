@@ -11,11 +11,16 @@ from core import prefs
 from core.path_authorization import LocalModelSelection
 
 PREF_KEY = "engine_local_model_paths"
-SUPPORTED = {"tts": {"omnivoice", "mlx-audio"}, "animation": {"wan-2.1-1.3b-gguf"}}
+SUPPORTED = {
+    "tts": {"omnivoice", "mlx-audio"},
+    "animation": {"wan-2.1-1.3b-gguf"},
+    "script_scene": {"qwen2.5-1.5b-instruct"},
+}
 ENV_KEYS = {
     "omnivoice": "OMNIVOICE_MODEL",
     "mlx-audio": "OMNIVOICE_MLX_AUDIO_MODEL",
     "wan-2.1-1.3b-gguf": "ANIMESTUDIO_WAN_MODEL",
+    "qwen2.5-1.5b-instruct": "ANIMESTUDIO_SCRIPT_SCENE_MODEL",
 }
 
 
@@ -147,6 +152,16 @@ def validate(family: str, engine_id: str, raw_path: str, *, _budget: dict | None
                 raise LocalModelError("The selected local Wan 2.1 folder has no valid .gguf weights")
             return str(path)
         metadata = _metadata(path, budget=_budget)
+        if engine_id == "qwen2.5-1.5b-instruct":
+            if not _has_weights(path, budget=_budget):
+                raise LocalModelError("The selected local Script & Scene model folder has missing or unsupported weight files")
+            has_tokenizer = (
+                _safe_asset(path / "tokenizer.json").is_file()
+                or _safe_asset(path / "tokenizer_config.json").is_file()
+            )
+            if not has_tokenizer:
+                raise LocalModelError("The local Script & Scene checkpoint is missing tokenizer files")
+            return str(path)
         if engine_id == "omnivoice":
             if metadata.get("model_type") != "omnivoice" or not isinstance(metadata.get("llm_config"), dict):
                 raise LocalModelError("This folder is not an OmniVoice checkpoint (expected model_type=omnivoice and llm_config)")

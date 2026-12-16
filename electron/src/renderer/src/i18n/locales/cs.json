@@ -871,6 +871,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Scénář a scéna",
     "video": "Video",
     "dictation": "Diktování",
     "inactive": "Neaktivní",

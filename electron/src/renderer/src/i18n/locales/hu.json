@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Forgatókönyv és jelenet",
     "video": "Videó",
     "dictation": "Diktálás",
     "inactive": "Inaktív",

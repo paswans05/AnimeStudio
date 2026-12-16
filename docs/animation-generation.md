@@ -29,12 +29,14 @@ than builders compatible with the shared template interface. They need separate
 adaptation and render tests before they can generate videos.
 
 Each enabled style uses a fixed template. Download the optional Qwen2.5 1.5B
-Instruct planner from Settings → Models → LLM before generating. Animate runs
-that model inside AnimeStudio to turn the prompt into a short storyboard and
-template fields; it does not use Ollama, another model server, or a remote
-provider. The backend validates the result and does not execute model-generated
-code. Templates animate only the content their fields support. They do not
-create arbitrary characters, actions, or cinematography.
+Instruct planner from Settings → Models → Script & Scene (also listed under
+LLM) or point `ANIMESTUDIO_SCRIPT_SCENE_MODEL` at a local folder before
+generating. Animate runs that model inside AnimeStudio to turn the prompt into
+a short storyboard, scene script/narration, and template or visual prompts; it
+does not use Ollama, another model server, or a remote provider. The backend
+validates the result and does not execute model-generated code. Templates
+animate only the content their fields support. They do not create arbitrary
+characters, actions, or cinematography.
 
 The Preview button renders a real MP4 from the selected template's sample
 content and does not call an AI provider. Generated videos and storyboards are

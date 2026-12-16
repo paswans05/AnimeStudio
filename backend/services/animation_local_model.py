@@ -23,13 +23,23 @@ from services.model_catalogue import (
 MODEL_ID = "Qwen/Qwen2.5-1.5B-Instruct"
 PROVIDER_ID = "animestudio-local"
 DISPLAY_NAME = "AnimeStudio Local (Qwen2.5 1.5B)"
+SCRIPT_SCENE_ENGINE_ID = "qwen2.5-1.5b-instruct"
 _MODEL_SPEC = next((model for model in KNOWN_MODELS if model_key(model) == MODEL_ID), None)
 _MODEL_LOCK = threading.Lock()
 _LOADED: tuple[Any, Any, str] | None = None
 
 
 def model_snapshot() -> Path | None:
-    """Return the complete, pinned model snapshot without contacting the Hub."""
+    """Return the configured local Script & Scene folder or pinned HF snapshot."""
+    configured = os.environ.get("ANIMESTUDIO_SCRIPT_SCENE_MODEL", "").strip() or local_model_paths.get(
+        "script_scene", SCRIPT_SCENE_ENGINE_ID
+    )
+    if configured:
+        try:
+            validated = local_model_paths.validate("script_scene", SCRIPT_SCENE_ENGINE_ID, configured)
+            return Path(validated)
+        except local_model_paths.LocalModelError:
+            pass
     if _MODEL_SPEC is None:
         raise RuntimeError(f"Animation planner model {MODEL_ID!r} is missing from the catalogue.")
     revision = revision_for(MODEL_ID)
@@ -119,6 +129,34 @@ def generate_completion(
         generated = model.generate(**inputs, **options)
     input_length = inputs["input_ids"].shape[-1]
     return tokenizer.decode(generated[0, input_length:], skip_special_tokens=True).strip()
+
+
+def plan_scene_script(style_id: str, prompt: str) -> dict[str, Any] | None:
+    """Use the local Script & Scene model when installed to enrich scene prompts and lines."""
+    if not is_model_installed():
+        return None
+    import json
+
+    raw = generate_completion(
+        system=(
+            "You are a concise Script & Scene planner for a local animation studio. "
+            'Return only one JSON object: {"visual_prompt": string, "narration": string, '
+            '"captions": [string, ...]}.'
+        ),
+        user=f"Style: {style_id}\nPrompt: {prompt.strip()}",
+        temperature=0.2,
+    )
+    try:
+        parsed = json.loads(raw)
+        if isinstance(parsed, dict) and isinstance(parsed.get("visual_prompt"), str):
+            return {
+                "visual_prompt": parsed["visual_prompt"].strip() or prompt.strip(),
+                "narration": str(parsed.get("narration") or "").strip(),
+                "captions": [str(c).strip() for c in (parsed.get("captions") or []) if str(c).strip()],
+            }
+    except (TypeError, ValueError):
+        pass
+    return {"visual_prompt": prompt.strip(), "narration": "", "captions": []}
 
 
 # ── Wan 2.1 (1.3B) GGUF local video-diffusion backend ──────────────────────

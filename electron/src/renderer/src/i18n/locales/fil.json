@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Iskrip at Eksena",
     "video": "Video",
     "dictation": "Pagdidikta",
     "inactive": "Hindi aktibo",

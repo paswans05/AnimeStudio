@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "script_scene": "Skrip & Adegan",
     "video": "Video",
     "dictation": "Dikte",
     "inactive": "Tidak aktif",
