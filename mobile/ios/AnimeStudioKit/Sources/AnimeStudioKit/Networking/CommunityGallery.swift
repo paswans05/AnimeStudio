@@ -18,7 +18,7 @@ public struct GalleryEntry: Codable, Identifiable, Sendable {
     public let sample_script: String?
     public let audio: GalleryRecording?
     public var attribution: [String:String] {
-        var result = ["source":"community","id":id,"name":name,"language":language,"url":"https://github.com/debpalash/animestudio-gallery"]
+        var result = ["source":"community","id":id,"name":name,"language":language,"url":"https://github.com/paswans05/animestudio-gallery"]
         result["author"] = author; result["license"] = license
         return result
     }
@@ -53,7 +53,7 @@ public struct CommunityCatalogue: Codable, Sendable {
     }
 }
 public actor CommunityGallery {
-    public static let manifestURL = URL(string: "https://cdn.jsdelivr.net/gh/debpalash/animestudio-gallery@main/manifest.json")!
+    public static let manifestURL = URL(string: "https://cdn.jsdelivr.net/gh/paswans05/animestudio-gallery@main/manifest.json")!
     private let root: URL
     private let transport: any HTTPTransport
     public init(root: URL,transport: any HTTPTransport = URLSessionTransport()) throws {

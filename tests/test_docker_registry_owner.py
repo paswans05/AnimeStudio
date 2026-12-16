@@ -36,7 +36,7 @@ def resolved_env(tmp_path, owner, job="build-and-push"):
 
 
 @pytest.mark.parametrize("owner,namespace", [
-    ("debpalash", "debpalash"), ("dutch2005", "dutch2005"), ("Mixed-Case", "mixed-case"),
+    ("paswans05", "paswans05"), ("dutch2005", "dutch2005"), ("Mixed-Case", "mixed-case"),
 ])
 @pytest.mark.parametrize("job", JOBS)
 def test_image_and_cache_coordinates_follow_repository_owner(tmp_path, owner, namespace, job):
@@ -58,7 +58,7 @@ def test_image_and_cache_coordinates_follow_repository_owner(tmp_path, owner, na
         if key in build["with"]:
             assert "${{ env.BUILDCACHE_IMAGE }}" in build["with"][key]
     for step in steps:
-        assert "ghcr.io/debpalash/" not in str(step), "Forks must never publish/cache upstream"
+        assert "ghcr.io/paswans05/" not in str(step), "Forks must never publish/cache upstream"
 
 
 def test_owner_resolution_supports_macos_system_bash():

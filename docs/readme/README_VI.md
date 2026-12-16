@@ -156,12 +156,12 @@ Các bộ máy GGUF gốc cũng hỗ trợ tăng tốc Vulkan riêng cho từng 
 
 **Ổn định · Apple Silicon**<br />macOS 13.3+ · Apple Silicon: các công cụ chạy cục bộ với Metal (MPS).
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -364,7 +364,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -395,7 +395,7 @@ Android 10+ · Xem trước · Trên thiết bị, ngoại tuyến sau khi tải
 Thêm kho này vào ứng dụng tương thích với F-Droid; kiểm tra dấu vân tay của khóa ký theo hướng dẫn.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [Hướng dẫn](../../store/fdroid/README.md)
@@ -411,7 +411,7 @@ Thêm nguồn này vào Obtainium hoặc nhập cấu hình được cung cấp.
 https://github.com/paswans05/AnimeStudio
 ```
 
-[Nhập cấu hình](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[Nhập cấu hình](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -517,8 +517,8 @@ AnimeStudio miễn phí và không phụ thuộc vào dịch vụ đám mây tr�
 
 Nếu có thắc mắc về tài trợ, hãy liên hệ [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh).
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Tài trợ qua GitHub Sponsors" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Cấp bậc và lợi ích](../../SPONSORS.md) · [Đưa logo của bạn vào danh sách](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Tài trợ qua GitHub Sponsors" /></a>
+[Ko-fi](https://ko-fi.com/paswans05) · [PayPal](https://paypal.me/palashCoder) · [Cấp bậc và lợi ích](../../SPONSORS.md) · [Đưa logo của bạn vào danh sách](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -526,11 +526,11 @@ Nếu có thắc mắc về tài trợ, hãy liên hệ [sponsor@animestudio.sh]
 
 Nhiều công cụ nguồn mở hơn từ những người xây dựng AnimeStudio.
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Tìm kiếm và bổ sung dữ liệu về doanh nghiệp, cá nhân trong không gian làm việc tiếp cận thị trường do bạn tự triển khai. [Mã nguồn](https://github.com/debpalash/OpenGTM).
-- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Xem, truyền phát và duyệt phương tiện của bạn trong một trình phát mã nguồn mở gốc. [Nguồn](https://github.com/debpalash/Opal).
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Tìm kiếm và bổ sung dữ liệu về doanh nghiệp, cá nhân trong không gian làm việc tiếp cận thị trường do bạn tự triển khai. [Mã nguồn](https://github.com/paswans05/OpenGTM).
+- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Xem, truyền phát và duyệt phương tiện của bạn trong một trình phát mã nguồn mở gốc. [Nguồn](https://github.com/paswans05/Opal).
 - **[Supermetry](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Hiểu rõ trang web và sản phẩm bằng công cụ phân tích tự triển khai, không dùng cookie. [Mã nguồn](https://github.com/velixio/supermetry).
 
-Dự án khác: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+Dự án khác: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -542,7 +542,7 @@ Dự án khác: [debpalash](https://github.com/debpalash?tab=repositories) · [v
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Người sáng lập và nhóm nòng cốt</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Người sáng lập và nhóm nòng cốt</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>Nhóm nòng cốt</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

@@ -120,12 +120,12 @@ Native GGUF engines additionally support engine-specific Vulkan acceleration on 
 
 **Stable · Apple Silicon**<br />macOS 13.3+ · Apple Silicon: local engines with Metal (MPS).
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -326,7 +326,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -357,7 +357,7 @@ Android 10+ · Preview · On-device, offline after model download.
 Add this repository in an F-Droid-compatible client; verify the fingerprint in the guide.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [Guide](store/fdroid/README.md)
@@ -373,7 +373,7 @@ Add this source in Obtainium, or import the provided configuration.
 https://github.com/paswans05/AnimeStudio
 ```
 
-[Import configuration](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[Import configuration](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 

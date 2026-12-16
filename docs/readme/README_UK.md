@@ -156,12 +156,12 @@
 
 **Стабільний · Apple Silicon**<br />macOS 13.3+ · Apple Silicon: локальні рушії з Metal (MPS).
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -364,7 +364,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -395,7 +395,7 @@ Android 10+ · Попередній перегляд · На пристрої, �
 Додайте цей репозиторій у клієнті, сумісному з F-Droid, і звірте відбиток ключа підпису з наведеним у посібнику.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [Посібник](../../store/fdroid/README.md)
@@ -411,7 +411,7 @@ https://debpalash.github.io/AnimeStudio/fdroid/repo
 https://github.com/paswans05/AnimeStudio
 ```
 
-[Імпорт конфігурації](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[Імпорт конфігурації](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -517,8 +517,8 @@ AnimeStudio безкоштовний і не залежить від платн�
 
 З питань спонсорства звертайтеся до [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh).
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Підтримати через GitHub Sponsors" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Рівні та переваги](../../SPONSORS.md) · [Опублікуйте свій логотип](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Підтримати через GitHub Sponsors" /></a>
+[Ko-fi](https://ko-fi.com/paswans05) · [PayPal](https://paypal.me/palashCoder) · [Рівні та переваги](../../SPONSORS.md) · [Опублікуйте свій логотип](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -526,11 +526,11 @@ AnimeStudio безкоштовний і не залежить від платн�
 
 Більше інструментів з відкритим кодом від людей, що будують AnimeStudio.
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Знаходьте компанії й контакти та доповнюйте їхні дані в середовищі для виходу на ринок, розміщеному на власному сервері. [Вихідний код](https://github.com/debpalash/OpenGTM).
-- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Дивіться, транслюйте й переглядайте медіафайли в одному нативному програвачі з відкритим кодом. [Вихідний код](https://github.com/debpalash/Opal).
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Знаходьте компанії й контакти та доповнюйте їхні дані в середовищі для виходу на ринок, розміщеному на власному сервері. [Вихідний код](https://github.com/paswans05/OpenGTM).
+- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Дивіться, транслюйте й переглядайте медіафайли в одному нативному програвачі з відкритим кодом. [Вихідний код](https://github.com/paswans05/Opal).
 - **[Supermetry](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Аналізуйте свої сайти й продукти за допомогою аналітики без файлів cookie, розміщеної на власному сервері. [Вихідний код](https://github.com/velixio/supermetry).
 
-Інші проєкти: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+Інші проєкти: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -542,7 +542,7 @@ AnimeStudio безкоштовний і не залежить від платн�
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Творець і основна команда</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Творець і основна команда</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>Основна команда</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

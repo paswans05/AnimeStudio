@@ -38,7 +38,7 @@ try {
   );
   assert.equal(
     await page.getByRole('link', { name: 'GitHub Sponsors', exact: true }).first().getAttribute('href'),
-    'https://github.com/sponsors/debpalash',
+    'https://github.com/sponsors/paswans05',
   );
   await page.getByRole('button', { name: '$50', exact: true }).click();
   assert.equal(

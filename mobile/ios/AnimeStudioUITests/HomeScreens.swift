@@ -55,11 +55,11 @@ final class MaintainerCardScreens: XCTestCase {
 
     @MainActor func testCoreProfilesOpenLocallyAndKeepOtherContributorsAccessible() {
         let app = launch()
-        let palash = app.buttons["home.contributor.debpalash"]
+        let palash = app.buttons["home.contributor.paswans05"]
         let shimul = app.buttons["home.contributor.velixio"]
         // The other-contributor grid is regenerated weekly from GitHub, so its order is
         // not fixed: read the visible cells instead of hardcoding which login lands where.
-        let core: Set = ["home.contributor.debpalash", "home.contributor.velixio", "home.contributor.all"]
+        let core: Set = ["home.contributor.paswans05", "home.contributor.velixio", "home.contributor.all"]
         var seen = Set<String>()
         let grid = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH %@", "home.contributor.")).allElementsBoundByIndex
@@ -96,7 +96,7 @@ final class MaintainerCardScreens: XCTestCase {
         let compact = XCTAttachment(screenshot: app.screenshot())
         compact.name = "Home-compact-hero"; compact.lifetime = .keepAlways; add(compact)
         for (login, name, role, website, social) in [
-            ("debpalash", "Palash Debnath", "Creator and Core Team", "palash.dev", "@idebpalash"),
+            ("paswans05", "Palash Debnath", "Creator and Core Team", "palash.dev", "@ipaswans05"),
             ("velixio", "Shimul Debnath", "Core Team", "shimul.me", "@shimuldn")
         ] {
             app.buttons["home.contributor." + login].tapReady()

@@ -96,4 +96,4 @@ metadata and the backend fallback mirror it.
 
 ## Earlier releases
 
-See [GitHub Releases](https://github.com/debpalash/AnimeStudio/releases) for prior versions.
+See [GitHub Releases](https://github.com/paswans05/AnimeStudio/releases) for prior versions.

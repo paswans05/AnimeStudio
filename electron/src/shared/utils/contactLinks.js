@@ -6,7 +6,7 @@ export const DISCORD_URL = 'https://discord.gg/xvetq26HP';
 export const SECURITY_URL = `${REPO_URL}/security/advisories/new`;
 export const EMAIL = 'hi@animestudio.sh';
 export const WEBSITE_URL = 'https://palash.dev';
-export const X_URL = 'https://x.com/idebpalash';
+export const X_URL = 'https://x.com/ipaswans05';
 
 export const LICENSE_EMAIL = 'hi@animestudio.sh';
 export const LICENSE_MAILTO =

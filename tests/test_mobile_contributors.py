@@ -19,7 +19,7 @@ def test_mobile_maintainer_catalog_matches_desktop():
 
 def test_mobile_maintainer_catalog_is_localized():
     cards = json.loads((ROOT / 'mobile/contract/maintainer-cards.json').read_text(encoding="utf-8"))
-    assert set(cards) == {'debpalash', 'velixio'}
+    assert set(cards) == {'paswans05', 'velixio'}
     for card in cards.values():
         assert [link['kind'] for link in card['links']] == ['website', 'github', 'x']
         assert all(link['href'].startswith('https://') for link in card['links'])

@@ -45,8 +45,8 @@ import kotlin.math.min
 
 /** Human contributors and portraits mirror Electron's bundled contributor snapshot. */
 object HomeContributors {
-    val logins = listOf("debpalash", "velixio", "kevin9327", "jaketame", "psiberfunk", "rudycelekli", "paoloantinori", "Chang-Jin-Lee", "swadhinbiswas", "BichengWang", "nirmalchatur", "Shivendra-Coherent", "marreiradigital", "nvtoan0201-swe")
-    val coreMaintainers = setOf("debpalash", "velixio")
+    val logins = listOf("paswans05", "velixio", "kevin9327", "jaketame", "psiberfunk", "rudycelekli", "paoloantinori", "Chang-Jin-Lee", "swadhinbiswas", "BichengWang", "nirmalchatur", "Shivendra-Coherent", "marreiradigital", "nvtoan0201-swe")
+    val coreMaintainers = setOf("paswans05", "velixio")
     const val REPOSITORY = "https://github.com/paswans05/AnimeStudio"
     fun rows(items: List<String>): List<List<String>> {
         val top = min(items.size, ceil((items.size + 3) / 3.0).toInt())

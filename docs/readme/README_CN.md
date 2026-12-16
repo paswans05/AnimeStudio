@@ -157,12 +157,12 @@
 
 **稳定版 · Apple Silicon**<br />macOS 13.3+ · Apple Silicon：通过 Metal（MPS）运行本地引擎。
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -365,7 +365,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -396,7 +396,7 @@ Android 10+ · 预览版 · 下载模型后可在设备上离线运行。
 在兼容 F-Droid 的客户端中添加此仓库，并按照指南核对指纹。
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [指南](../../store/fdroid/README.md)
@@ -412,7 +412,7 @@ https://debpalash.github.io/AnimeStudio/fdroid/repo
 https://github.com/paswans05/AnimeStudio
 ```
 
-[导入配置](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[导入配置](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -520,8 +520,8 @@ AnimeStudio 应用免费使用，不需要付费云服务。赞助者让它持�
 
 如有赞助意向，请联系 [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh)。
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="通过 GitHub Sponsors 赞助" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [赞助等级与权益](../../SPONSORS.md) · [申请展示标志](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="通过 GitHub Sponsors 赞助" /></a>
+[Ko-fi](https://ko-fi.com/paswans05) · [PayPal](https://paypal.me/palashCoder) · [赞助等级与权益](../../SPONSORS.md) · [申请展示标志](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -529,11 +529,11 @@ AnimeStudio 应用免费使用，不需要付费云服务。赞助者让它持�
 
 探索 AnimeStudio 开发者打造的更多开源工具。
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — 在自托管的市场拓展工作区中发现企业和联系人，并完善相关数据。 [源码](https://github.com/debpalash/OpenGTM).
-- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — 在一个原生开源播放器中观看、串流和浏览媒体。 [源码](https://github.com/debpalash/Opal).
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — 在自托管的市场拓展工作区中发现企业和联系人，并完善相关数据。 [源码](https://github.com/paswans05/OpenGTM).
+- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — 在一个原生开源播放器中观看、串流和浏览媒体。 [源码](https://github.com/paswans05/Opal).
 - **[Supermetry](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — 通过自托管、无 Cookie 的分析工具了解网站和产品的使用情况。 [源码](https://github.com/velixio/supermetry).
 
-更多项目: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+更多项目: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -545,7 +545,7 @@ AnimeStudio 应用免费使用，不需要付费云服务。赞助者让它持�
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>创始人与核心团队</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>创始人与核心团队</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>核心团队</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

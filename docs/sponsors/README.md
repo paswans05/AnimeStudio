@@ -4,8 +4,8 @@ The README wordmarks have matching light and dark variants. Their symbols come
 from the projects' own repositories, with names set in the same system-font
 treatment as the existing Supermetry wordmark:
 
-- [OpenGTM mark](https://github.com/debpalash/OpenGTM/blob/main/apps/web/public/opengtm-mark-v8.svg)
-- [Opal mark](https://github.com/debpalash/Opal/blob/main/assets/logo.svg)
+- [OpenGTM mark](https://github.com/paswans05/OpenGTM/blob/main/apps/web/public/opengtm-mark-v8.svg)
+- [Opal mark](https://github.com/paswans05/Opal/blob/main/assets/logo.svg)
 - [Supermetry brand](https://github.com/velixio/supermetry/tree/main/docs/brand)
 
 The app imports the bundled symbols from
@@ -24,7 +24,7 @@ assets are checked together by `tests/test_sponsors_lockstep.py`.
 
 The special sponsor, Spicrawl, has a separate centered README logo credit and is listed in
 SPONSORS.md. It is distinct from the app's paid-tier roster. Its bundled
-[artwork](https://github.com/debpalash/OpenGTM/blob/main/docs/assets/spicrawl-sponsor.svg)
+[artwork](https://github.com/paswans05/OpenGTM/blob/main/docs/assets/spicrawl-sponsor.svg)
 comes from the OpenGTM sponsor card; transparent light/dark variants match the
 other sponsor wordmarks without changing its shapes.
 The logo link uses AnimeStudio-specific `special_sponsor` campaign tags.

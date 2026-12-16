@@ -5,14 +5,14 @@ source in [CONTRIBUTING.md](CONTRIBUTING.md) or [CLAUDE.md](../CLAUDE.md).
 
 1. **Sign the CLA first.** The person submitting the work posts this exact line,
    on its own line, as a new comment on the
-   [signing issue (#2586)](https://github.com/debpalash/AnimeStudio/issues/2586)
+   [signing issue (#2586)](https://github.com/paswans05/AnimeStudio/issues/2586)
    or on the pull request. Until then the pull request stays a draft and CI waits.
    ```text
    I have read the AnimeStudio CLA 1.0 and I hereby sign it.
    ```
    ([Contribution licensing](CONTRIBUTING.md#contribution-licensing))
 2. **Start from the latest `main`.** Fetch `main` from
-   the upstream repository (`https://github.com/debpalash/AnimeStudio.git`; in a
+   the upstream repository (`https://github.com/paswans05/AnimeStudio.git`; in a
    fork `origin` may be stale), branch from it, and merge it again right before
    you push.
 3. **One focused change.** One fix or feature per pull request; no giant or

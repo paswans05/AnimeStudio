@@ -36,10 +36,10 @@ it('opens only the explicit destination and applies selected amounts only to Pay
   expect(paypal).toHaveAttribute('href', 'https://paypal.me/palashCoder/20');
   expect(screen.getByRole('link', { name: 'Ko-fi' })).toHaveAttribute(
     'href',
-    'https://ko-fi.com/debpalash',
+    'https://ko-fi.com/paswans05',
   );
   const sponsors = screen.getByRole('link', { name: 'GitHub Sponsors' });
-  expect(sponsors).toHaveAttribute('href', 'https://github.com/sponsors/debpalash');
+  expect(sponsors).toHaveAttribute('href', 'https://github.com/sponsors/paswans05');
   expect(
     within(screen.getByRole('group', { name: 'donate.choose_method' })).getAllByRole('link')[0],
   ).toBe(sponsors);

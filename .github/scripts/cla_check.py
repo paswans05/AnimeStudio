@@ -65,7 +65,7 @@ MAX_COMMITS = 250
 MAX_AUTHORS = 20  # authors (author plus co-authors) read per commit
 
 # GitHub account IDs exempt from signing. IDs cannot be claimed by anyone else.
-MAINTAINER_IDS = {4178343}  # debpalash
+MAINTAINER_IDS = {4178343}  # paswans05
 BOT_IDS = {
     49699333,  # dependabot[bot]
     41898282,  # github-actions[bot]

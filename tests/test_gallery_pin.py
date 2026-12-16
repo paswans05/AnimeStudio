@@ -114,7 +114,7 @@ def test_workflow_reads_the_base_pin_from_the_base_submodule_path(tmp_path, base
     the base pin at the new path failed with "exists on disk, but not in BASE".
     """
     pin = "5908cff55421b17ab585dd8873c8b16bd09b9359"
-    url = "https://github.com/debpalash/animestudio-gallery.git"
+    url = "https://github.com/paswans05/animestudio-gallery.git"
     repo = tmp_path / "app"
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "main")

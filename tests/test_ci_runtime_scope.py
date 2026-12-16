@@ -213,7 +213,7 @@ ALICE = {"login": "alice", "id": 1001, "type": "User"}
     ({"user": ALICE}, None, False),  # signatures unreadable: run CI
     ({"user": ALICE, "labels": [{"name": "cla-signed"}]}, set(), False),
     ({"user": ALICE, "labels": [{"name": "cla-override"}]}, set(), False),
-    ({"user": {"login": "debpalash", "id": 4178343, "type": "User"}}, set(), False),
+    ({"user": {"login": "paswans05", "id": 4178343, "type": "User"}}, set(), False),
     ({"user": {"login": "dependabot[bot]", "id": 49699333, "type": "Bot"}}, set(), False),
     ({"user": {"login": "renovate[bot]", "id": 29139614, "type": "Bot"}}, set(), False),
     ({"user": {"login": "ghost", "type": "User"}}, set(), False),
@@ -268,7 +268,7 @@ def test_signed_or_overridden_opener_runs_everything(tmp_path, monkeypatch, sign
 
 
 def test_owner_needs_no_cla_lookup(tmp_path, monkeypatch):
-    event = {"number": 7, "pull_request": {"user": {"login": "debpalash", "id": 4178343, "type": "User"}}}
+    event = {"number": 7, "pull_request": {"user": {"login": "paswans05", "id": 4178343, "type": "User"}}}
     out, calls = _scope_main(tmp_path, monkeypatch, "pull_request", event, _api(set()))
     assert out == "runtime=true\ncla=clear\n" and all(c.endswith("/files") for c in calls)
 

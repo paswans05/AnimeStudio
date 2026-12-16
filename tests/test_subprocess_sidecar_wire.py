@@ -5,7 +5,7 @@ JSON-over-stdio wire protocol (_send, _recv, MAX_FRAME_BYTES). This file
 parametrizes the protocol invariants across all of them, so a bug in one
 sidecar's copy is caught without a per-engine test file.
 
-Inspired by debpalash's test_pockettts_sidecar.py (PR
+Inspired by paswans05's test_pockettts_sidecar.py (PR
 paoloantinori/OmniVoice-Studio#1), which established the pattern for testing
 the wire protocol against a single sidecar. This lifts the generic protocol
 tests (send/recv roundtrip, EOF, oversized-frame cap, truncated-body) so every

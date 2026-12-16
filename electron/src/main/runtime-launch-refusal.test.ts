@@ -161,7 +161,7 @@ function candidateProbes(ready: string[], refused: string[]) {
 function runtimeCandidates() {
   return {
     own: join(host.data, 'runtime', 'project'),
-    legacy: join(host.data, 'legacy', 'com.debpalash.omnivoice-studio', 'project'),
+    legacy: join(host.data, 'legacy', 'com.paswans05.omnivoice-studio', 'project'),
   };
 }
 
@@ -198,7 +198,7 @@ it('reuses a healthy legacy runtime after the default interpreter refuses to lau
     expect.any(Number),
   );
   expect(value.status.runtimePath).toBe(
-    join(host.data, 'legacy', 'com.debpalash.omnivoice-studio'),
+    join(host.data, 'legacy', 'com.paswans05.omnivoice-studio'),
   );
   expect(repair).not.toHaveBeenCalled();
 });

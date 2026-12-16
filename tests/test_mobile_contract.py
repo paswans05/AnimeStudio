@@ -632,7 +632,7 @@ def test_ios_home_contributors_match_electron_snapshot():
     assert ios == electron
     core = re.findall(r"'([^']+)'", re.search(r"homeCoreMaintainers = \[(.*?)\]", data, re.S).group(1))
     ios_core = re.findall(r'"([^"]+)"', re.search(r"coreMaintainers: Set<String> = \[(.*?)\]", swift, re.S).group(1))
-    assert set(ios_core) == set(core) == {"debpalash", "velixio"}
+    assert set(ios_core) == set(core) == {"paswans05", "velixio"}
     for login in electron:
         assert (ROOT / f"mobile/ios/AnimeStudio/Resources/Contributors.xcassets/contributor-{login}.imageset/{login}.png").is_file()
 
@@ -647,7 +647,7 @@ def test_android_home_contributors_match_electron_snapshot():
     data = (ROOT / "electron/src/renderer/src/features/home/home-contributors-data.ts").read_text(encoding="utf-8")
     core = re.findall(r"'([^']+)'", re.search(r"homeCoreMaintainers = \[(.*?)\]", data, re.S).group(1))
     android_core = re.findall(r'"([^"]+)"', re.search(r"coreMaintainers = setOf\((.*?)\)", kotlin, re.S).group(1))
-    assert set(android_core) == set(core) == {"debpalash", "velixio"}
+    assert set(android_core) == set(core) == {"paswans05", "velixio"}
     for login in electron:  # the Gradle catalog task copies these into the APK assets
         assert list((ROOT / "electron/src/renderer/src/features/home/contributors").glob(f"{login}.*"))
 

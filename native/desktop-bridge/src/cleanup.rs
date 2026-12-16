@@ -101,7 +101,7 @@ fn exact_managed_layout(path: &Path, home: Option<&Path>) -> bool {
         "OmniVoice",
         ".omnivoice",
         "AnimeStudio",
-        "com.debpalash.omnivoice-studio",
+        "com.paswans05.omnivoice-studio",
     ];
     const CHILDREN: [&str; 9] = [
         "data",

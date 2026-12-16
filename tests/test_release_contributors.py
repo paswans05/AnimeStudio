@@ -52,7 +52,7 @@ class FakeGh:
 
 
 def test_authors_are_ranked_by_commits_and_include_maintainers(release):
-    gh = FakeGh(authors=["debpalash"] * 5 + ["velixio"] * 3 + ["rudycelekli"] * 3 + ["zed"])
+    gh = FakeGh(authors=["paswans05"] * 5 + ["velixio"] * 3 + ["rudycelekli"] * 3 + ["zed"])
     block = release.contributors_section("o/r", "v0.5.7", gh)
     assert block.startswith("### Contributors\n")
     # most commits first; a tie (velixio and rudycelekli, 3 each) is alphabetical
@@ -69,7 +69,7 @@ def test_bots_agents_and_unlinked_placeholders_are_never_credited(release):
 
 
 def test_pr_authors_with_unlinked_commits_are_still_credited_after_the_committers(release):
-    gh = FakeGh(authors=["debpalash", "velixio", "velixio"], pr_authors=["JoshuaWIls", "velixio", "alice"])
+    gh = FakeGh(authors=["paswans05", "velixio", "velixio"], pr_authors=["JoshuaWIls", "velixio", "alice"])
     block = release.contributors_section("o/r", "v0.5.7", gh)
     assert block.endswith("@mukul9897, @paswans05, @alice, @JoshuaWIls\n")
 
@@ -89,8 +89,8 @@ def test_a_later_beta_names_who_is_new_since_the_previous_beta_first(release):
     releases = ["v0.5.8-beta.3 2026-11-09T11:41:42Z", "v0.5.8-beta.2 2026-11-05T00:00:00Z",
                 "v0.5.8-beta.5 2026-12-01T00:00:00Z", "v0.5.7 2026-10-26T00:00:00Z",
                 "v0.5.7-beta.9 2026-10-20T00:00:00Z"]
-    gh = FakeGh(base="v0.5.7", authors=["debpalash", "debpalash", "velixio", "kellerkind84"],
-                releases=releases, since_beta=("v0.5.8-beta.3", ["kellerkind84", "debpalash", "kellerkind84"]))
+    gh = FakeGh(base="v0.5.7", authors=["paswans05", "paswans05", "velixio", "kellerkind84"],
+                releases=releases, since_beta=("v0.5.8-beta.3", ["kellerkind84", "paswans05", "kellerkind84"]))
     block = release.contributors_section("o/r", "v0.5.8-beta.4", gh)
     assert "New since v0.5.8-beta.3: @kellerkind84, @paswans05\n" in block
     assert block.endswith("Everyone who contributed since v0.5.7: @paswans05, @kellerkind84, @mukul9897\n")
@@ -123,7 +123,7 @@ CHANGELOG = "## [Unreleased]\n\n## [1.2.3-beta.1] — 2026-10-24\n\n- A fix (#1)
 
 def test_release_notes_get_the_contributors_block_appended(release, monkeypatch, tmp_path):
     notes = _prepare(release, monkeypatch, tmp_path, CHANGELOG, repo="o/r",
-                     gh=FakeGh(authors=["velixio", "debpalash", "debpalash"]))
+                     gh=FakeGh(authors=["velixio", "paswans05", "paswans05"]))
     assert notes.startswith("- A fix (#1)\n\n### Contributors\n")
     assert notes.endswith("@paswans05, @mukul9897\n")
 

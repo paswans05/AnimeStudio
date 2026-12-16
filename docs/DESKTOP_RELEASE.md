@@ -259,7 +259,7 @@ For our current goal (friend on the same M2 air), **stop at Phase D**. Cross-pla
 - In-app feedback form.
 - Notarized installer — Phase E, deferred.
 - Cross-platform builds — see "Cross-platform extension" section.
-- Homebrew cask — shipped: Stable releases update `debpalash/homebrew-tap` (see `RELEASING.md`).
+- Homebrew cask — shipped: Stable releases update `paswans05/homebrew-tap` (see `RELEASING.md`).
 
 ---
 

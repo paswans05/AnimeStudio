@@ -3,13 +3,13 @@
     {
       "id": "github",
       "name": "GitHub Sponsors",
-      "url": "https://github.com/sponsors/debpalash",
+      "url": "https://github.com/sponsors/paswans05",
       "detailKey": "donate.github_desc"
     },
     {
       "id": "kofi",
       "name": "Ko-fi",
-      "url": "https://ko-fi.com/debpalash",
+      "url": "https://ko-fi.com/paswans05",
       "detailKey": "donate.coffee_desc"
     },
     {
@@ -23,7 +23,7 @@
     {
       "id": "opengtm",
       "name": "OpenGTM",
-      "url": "https://github.com/debpalash/OpenGTM",
+      "url": "https://github.com/paswans05/OpenGTM",
       "detailKey": "mobile.support.opengtm",
       "tierKey": "support.sponsors_tier_strategic",
       "artwork": "opengtm.png"
@@ -31,7 +31,7 @@
     {
       "id": "opal",
       "name": "Opal",
-      "url": "https://github.com/debpalash/Opal",
+      "url": "https://github.com/paswans05/Opal",
       "detailKey": "mobile.support.opal",
       "tierKey": "support.sponsors_tier_strategic",
       "artwork": "opal.png"

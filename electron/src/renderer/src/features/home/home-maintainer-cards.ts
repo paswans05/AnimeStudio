@@ -9,7 +9,7 @@ export const homeMaintainerCards: Record<
     links: CardLink[];
   }
 > = {
-  debpalash: {
+  paswans05: {
     name: 'homeUi.maintainerSanjay',
     role: 'homeUi.creatorCoreTeam',
     links: [

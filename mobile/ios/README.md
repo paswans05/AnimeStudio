@@ -217,7 +217,7 @@ text), Models, the licence sheet and the dub glyph. They run the same offline mo
 (`AppModel(mock: true)`), so screens render with realistic data and update as you edit. Open a view file
 and press Option-Command-Return; Run (Command-R) is still a full rebuild.
 
-Home identifies debpalash and velixio with a small core-maintainer star on their
+Home identifies paswans05 and velixio with a small core-maintainer star on their
 avatars; VoiceOver announces the localized role.
 
 ### Physical iPhone first-use review
@@ -230,7 +230,7 @@ before generation, and Dictate explains the required download. The same first-us
 flows are implemented on Android. Licence acceptance remains explicit and closing
 a review preserves the speech draft without starting a download.
 
-Gallery opens the public [community catalogue](https://github.com/debpalash/animestudio-gallery)
+Gallery opens the public [community catalogue](https://github.com/paswans05/animestudio-gallery)
 directly on the phone: named design recipes, recorded voices, packs and language
 filters, with author and licence credits. A bundled snapshot and validated cache
 keep browsing useful offline; opening Gallery refreshes its public manifest.

@@ -40,17 +40,17 @@ larger TTS models. See [docs/setup/huggingface-token.md](../setup/huggingface-to
 
 ## Install with Homebrew
 
-The [official tap](https://github.com/debpalash/homebrew-tap) installs the released
+The [official tap](https://github.com/paswans05/homebrew-tap) installs the released
 DMG for your Mac’s architecture:
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 The trust step is required by recent Homebrew versions for third-party casks.
-Check the cask before trusting it with `brew cat --cask debpalash/tap/animestudio`.
+Check the cask before trusting it with `brew cat --cask paswans05/tap/animestudio`.
 Intel Macs still need a backend on another computer. If macOS blocks the first
 launch, follow the [Gatekeeper instructions](#gatekeeper-quarantine).
 

@@ -7,17 +7,33 @@
     "name": "AnimeStudio",
     "email": "partner@animestudio.sh",
     "description": "Maintainers of AnimeStudio, the open-source, fully local voice cloning, voice design, dubbing and dictation app.",
-    "webpageUrl": { "url": "https://animestudio.sh" }
+    "webpageUrl": {
+      "url": "https://animestudio.sh"
+    }
   },
   "projects": [
     {
       "guid": "animestudio",
       "name": "AnimeStudio",
       "description": "A free, fully local alternative to ElevenLabs: voice cloning, voice design, video dubbing and real-time dictation across 646 languages on desktop and phone, with no accounts, API keys or cloud.",
-      "webpageUrl": { "url": "https://animestudio.sh" },
-      "repositoryUrl": { "url": "https://github.com/paswans05/AnimeStudio" },
-      "licenses": ["spdx:AGPL-3.0-only"],
-      "tags": ["text-to-speech", "voice-cloning", "speech-recognition", "dubbing", "desktop-app", "privacy", "open-source"]
+      "webpageUrl": {
+        "url": "https://animestudio.sh"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/paswans05/AnimeStudio"
+      },
+      "licenses": [
+        "spdx:AGPL-3.0-only"
+      ],
+      "tags": [
+        "text-to-speech",
+        "voice-cloning",
+        "speech-recognition",
+        "dubbing",
+        "desktop-app",
+        "privacy",
+        "open-source"
+      ]
     }
   ],
   "funding": {
@@ -25,13 +41,13 @@
       {
         "guid": "github-sponsors",
         "type": "payment-provider",
-        "address": "https://github.com/sponsors/debpalash",
+        "address": "https://github.com/sponsors/paswans05",
         "description": "GitHub Sponsors; tiers and what each includes are listed in SPONSORS.md."
       },
       {
         "guid": "ko-fi",
         "type": "payment-provider",
-        "address": "https://ko-fi.com/debpalash"
+        "address": "https://ko-fi.com/paswans05"
       },
       {
         "guid": "paypal",
@@ -48,7 +64,9 @@
         "amount": 5,
         "currency": "USD",
         "frequency": "monthly",
-        "channels": ["github-sponsors"]
+        "channels": [
+          "github-sponsors"
+        ]
       },
       {
         "guid": "community-sponsor",
@@ -58,7 +76,9 @@
         "amount": 25,
         "currency": "USD",
         "frequency": "monthly",
-        "channels": ["github-sponsors"]
+        "channels": [
+          "github-sponsors"
+        ]
       },
       {
         "guid": "development-sponsor",
@@ -68,7 +88,9 @@
         "amount": 100,
         "currency": "USD",
         "frequency": "monthly",
-        "channels": ["github-sponsors"]
+        "channels": [
+          "github-sponsors"
+        ]
       },
       {
         "guid": "company-sponsor",
@@ -78,7 +100,9 @@
         "amount": 500,
         "currency": "USD",
         "frequency": "monthly",
-        "channels": ["github-sponsors"]
+        "channels": [
+          "github-sponsors"
+        ]
       },
       {
         "guid": "strategic-sponsor",
@@ -88,7 +112,9 @@
         "amount": 1000,
         "currency": "USD",
         "frequency": "monthly",
-        "channels": ["github-sponsors"]
+        "channels": [
+          "github-sponsors"
+        ]
       },
       {
         "guid": "one-time",
@@ -98,7 +124,11 @@
         "amount": 0,
         "currency": "USD",
         "frequency": "one-time",
-        "channels": ["ko-fi", "paypal", "github-sponsors"]
+        "channels": [
+          "ko-fi",
+          "paypal",
+          "github-sponsors"
+        ]
       }
     ]
   }

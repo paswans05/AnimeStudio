@@ -293,12 +293,12 @@ After publication, verify each maintained channel:
 | Rolling containers  | `docker.yml` on `main` pushes only | `:latest`, `:main`, `:rocm` and `:cuda-arm64` timestamps move; a release never moves them                                                                    |
 
 For the Homebrew installation method, update
-[`Casks/animestudio.rb` in the official tap](https://github.com/debpalash/homebrew-tap/blob/main/Casks/animestudio.rb)
+[`Casks/animestudio.rb` in the official tap](https://github.com/paswans05/homebrew-tap/blob/main/Casks/animestudio.rb)
 after publishing a stable release: set its version and both architecture-specific
 DMG SHA-256 values from that release’s `SHA256SUMS.txt`. Validate with
-`brew style --cask debpalash/tap/animestudio`,
-`brew audit --cask --online debpalash/tap/animestudio` and
-`brew fetch --cask --all-platforms debpalash/tap/animestudio` before merging the tap
+`brew style --cask paswans05/tap/animestudio`,
+`brew audit --cask --online paswans05/tap/animestudio` and
+`brew fetch --cask --all-platforms paswans05/tap/animestudio` before merging the tap
 update. Keep prereleases out of this stable cask.
 
 A missing channel is a release bug. There are no RC tags; the one prerelease is
@@ -371,13 +371,13 @@ has no soak period, no side branch and no cherry-picks.
 | Update feed | `electron-stable-<os>-<arch>` | `electron-beta-<os>-<arch>` |
 | Docker | `:X.Y.Z`, `:X.Y`, `:stable` (and `-rocm`, `-cuda-arm64`) | `:beta`, `:X.Y.Z-beta.N` (and `-rocm`, `-cuda-arm64`) |
 | Snap / Microsoft Store / Mac App Store | yes | no (Stable-only) |
-| Homebrew cask (`debpalash/homebrew-tap`) | updated by `homebrew-tap.yml` | not updated |
+| Homebrew cask (`paswans05/homebrew-tap`) | updated by `homebrew-tap.yml` | not updated |
 | Tauri sunset feeds | copied into the release | not copied |
 
 A Stable publish dispatches `homebrew-tap.yml`, which points the tap's cask at
 the release's macOS DMG checksums (`scripts/update_homebrew_cask.py`). Pushing
 needs the `HOMEBREW_TAP_TOKEN` secret, a fine-grained token with contents write
-on `debpalash/homebrew-tap` only; without it the run uploads the updated cask
+on `paswans05/homebrew-tap` only; without it the run uploads the updated cask
 as the `animestudio-cask` artifact to commit by hand. It refuses draft and
 prerelease tags. To retry a failed update, run
 `gh workflow run homebrew-tap.yml -f release_tag=vX.Y.Z` with the latest Stable
@@ -505,7 +505,7 @@ Try it on one PR first. If a queued PR stalls, a required check name in the rule
 The Docker workflow publishes canonical `animestudio`, compatibility
 `omnivoice-studio`, and `animestudio-buildcache` packages under the lowercase
 repository owner on GHCR. Forks publish only into their own GHCR namespace;
-upstream remains under `ghcr.io/debpalash`. CUDA, ROCm and CUDA arm64 share this
+upstream remains under `ghcr.io/paswans05`. CUDA, ROCm and CUDA arm64 share this
 namespace rule, including registry layer caches and manual release backfills.
 Docker Hub publishing still requires its existing explicit credentials and
 retains its configured image coordinate. Publishing a preview from a fork does

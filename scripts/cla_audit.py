@@ -44,7 +44,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-SLUG = "debpalash/AnimeStudio"
+SLUG = "paswans05/AnimeStudio"
 
 _spec = importlib.util.spec_from_file_location("cla_check", REPO / ".github" / "scripts" / "cla_check.py")
 cla = importlib.util.module_from_spec(_spec)

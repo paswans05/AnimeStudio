@@ -49,9 +49,9 @@ All members use multi-factor authentication on GitHub and on SignPath.
 
 | Role | Who | Responsibility |
 |---|---|---|
-| Authors / committers | [@paswans05](https://github.com/debpalash) and other maintainers with write access | Change the source. |
-| Reviewers | [@paswans05](https://github.com/debpalash) | Review every change from contributors without write access (pull requests; the required checks apply, and a pull request merges only once they pass). |
-| Approvers | [@paswans05](https://github.com/debpalash) | Approve each signing request in SignPath, after checking the request's origin (this repository, the release workflow, an exact version tag, and its commit) and the uploaded unsigned artifact `signpath-unsigned-win32-<arch>` of that workflow run. |
+| Authors / committers | [@paswans05](https://github.com/paswans05) and other maintainers with write access | Change the source. |
+| Reviewers | [@paswans05](https://github.com/paswans05) | Review every change from contributors without write access (pull requests; the required checks apply, and a pull request merges only once they pass). |
+| Approvers | [@paswans05](https://github.com/paswans05) | Approve each signing request in SignPath, after checking the request's origin (this repository, the release workflow, an exact version tag, and its commit) and the uploaded unsigned artifact `signpath-unsigned-win32-<arch>` of that workflow run. |
 
 <!-- OWNER: add further maintainers here when they get write access, and list
 them under the right role. Every listed person needs MFA. -->
@@ -72,7 +72,7 @@ program makes, all started or consented to by the user, are listed in the
   and Hugging Face model downloads.
 - The dubbing demo videos (~10 MB), only when the user clicks Download in
   the Dub demo card: sha256-pinned GitHub Release assets of
-  `debpalash/animestudio-gallery`.
+  `paswans05/animestudio-gallery`.
 - Update checks of packaged builds against GitHub Releases, and the background
   download of a found update from that same release. Both are on by default
   (an owner-approved exception to the local-first rule). Settings, Updates,

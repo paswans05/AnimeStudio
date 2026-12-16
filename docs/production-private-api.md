@@ -9,7 +9,7 @@ internet.
 ```yaml
 services:
   animestudio:
-    image: ghcr.io/debpalash/animestudio:0.5.6
+    image: ghcr.io/paswans05/animestudio:0.5.6
     restart: unless-stopped
     environment:
       OMNIVOICE_API_KEY: ${OMNIVOICE_API_KEY:?set a long random key}

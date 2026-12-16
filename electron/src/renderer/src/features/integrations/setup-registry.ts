@@ -82,7 +82,7 @@ export interface IntegrationSetup {
 
 const REPO_DOCS = 'https://github.com/paswans05/AnimeStudio/blob/main/docs';
 const DOCKER_HUB_IMAGE = 'palashdeb/omnivoice-studio';
-const GHCR_IMAGE = 'ghcr.io/debpalash/animestudio';
+const GHCR_IMAGE = 'ghcr.io/paswans05/animestudio';
 // Published images keep this stable even when a desktop build chooses another local default.
 const PUBLISHED_CONTAINER_PORT = 3900;
 

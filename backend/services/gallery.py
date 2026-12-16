@@ -83,7 +83,7 @@ UPDATER_PUBKEY = (
 )
 
 _DEFAULT_BASE_URL = (
-    "https://github.com/debpalash/animestudio-gallery/releases/latest/download"
+    "https://github.com/paswans05/animestudio-gallery/releases/latest/download"
 )
 
 _MANIFEST_NAME = "manifest.json"

@@ -21,9 +21,9 @@ def _env():
 
 
 def test_the_ghcr_paths_are_explicit_and_keep_the_legacy_alias(tmp_path):
-    env = resolved_env(tmp_path, "debpalash")
-    assert env["IMAGE_NAME"] == "debpalash/animestudio"
-    assert env["LEGACY_IMAGE_NAME"] == "debpalash/omnivoice-studio"
+    env = resolved_env(tmp_path, "paswans05")
+    assert env["IMAGE_NAME"] == "paswans05/animestudio"
+    assert env["LEGACY_IMAGE_NAME"] == "paswans05/omnivoice-studio"
 
 
 def test_a_repository_rename_cannot_move_the_published_images():
@@ -75,7 +75,7 @@ def test_docker_hub_keeps_its_existing_coordinate():
 
 
 def test_active_templates_use_the_canonical_public_path():
-    canonical = "ghcr.io/debpalash/animestudio"
+    canonical = "ghcr.io/paswans05/animestudio"
     for rel in (
         "deploy/docker-compose.yml",
         "docs/integration-directory.md",
@@ -88,7 +88,7 @@ def test_active_templates_use_the_canonical_public_path():
 
 def test_the_docs_name_the_path_that_is_actually_published(tmp_path):
     """Docs drift here is invisible: a wrong pull command fails only for users."""
-    env = resolved_env(tmp_path, "debpalash")
+    env = resolved_env(tmp_path, "paswans05")
     published = f"ghcr.io/{env['IMAGE_NAME']}"
     legacy = f"ghcr.io/{env['LEGACY_IMAGE_NAME']}"
     for rel in ("docs/install/docker.md", "deploy/dockerhub-overview.md"):

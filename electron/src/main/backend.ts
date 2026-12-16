@@ -179,7 +179,7 @@ export function bindFailureFromLog(text: string): 'in_use' | 'denied' | null {
   return null;
 }
 const POSIX_SIGKILL_AFTER_MS = 2000;
-const TAURI_APP_ID = 'com.debpalash.omnivoice-studio';
+const TAURI_APP_ID = 'com.paswans05.omnivoice-studio';
 const RUNTIME_LOCATION_FILE = 'runtime-location.json';
 const RUNTIME_PREFERENCES_FILE = 'runtime-preferences.json';
 const RUNTIME_REGIONS = new Set<RuntimeRegion>(['auto', 'global', 'china', 'russia', 'restricted']);
@@ -481,13 +481,13 @@ function storedRuntimeLocation(): RuntimeLocationConfig | null {
     ) as { root?: unknown; owned?: unknown; scoped?: unknown; existing?: unknown };
     return typeof parsed.root === 'string' && isAbsolute(parsed.root)
       ? {
-          root: resolve(parsed.root),
-          owned: parsed.owned === true,
-          scoped: parsed.scoped === true,
-          ...(Array.isArray(parsed.existing)
-            ? { existing: parsed.existing.filter((name) => typeof name === 'string') }
-            : {}),
-        }
+        root: resolve(parsed.root),
+        owned: parsed.owned === true,
+        scoped: parsed.scoped === true,
+        ...(Array.isArray(parsed.existing)
+          ? { existing: parsed.existing.filter((name) => typeof name === 'string') }
+          : {}),
+      }
       : null;
   } catch {
     return null;
@@ -1109,9 +1109,9 @@ async function launchDataRootEstablished(launch: BackendLaunchLog): Promise<stri
   const home =
     process.platform === 'win32'
       ? launch.env.USERPROFILE ||
-        (launch.env.HOMEDRIVE && launch.env.HOMEPATH
-          ? launch.env.HOMEDRIVE + launch.env.HOMEPATH
-          : undefined)
+      (launch.env.HOMEDRIVE && launch.env.HOMEPATH
+        ? launch.env.HOMEDRIVE + launch.env.HOMEPATH
+        : undefined)
       : launch.env.HOME;
   // A missing launch home may be filled by project dotenv before Python picks
   // its default saved-env path; the parent's home is not authority for it.
@@ -1530,22 +1530,22 @@ export class BackendSupervisor extends EventEmitter<{
       logTail: this.log.slice(-LOG_TAIL_LINES),
       lastCrash: this.crashes.latest(),
       ...(this.managed &&
-      this.child &&
-      this.child === this.dataIdentityChild &&
-      !this.remoteUrl &&
-      this.dataIdentity
+        this.child &&
+        this.child === this.dataIdentityChild &&
+        !this.remoteUrl &&
+        this.dataIdentity
         ? { dataIdentity: this.dataIdentity }
         : {}),
       ...(app.isPackaged
         ? {
-            runtimePath: dirname(this.runtimeProject ?? join(defaultRuntimeRoot(), 'project')),
-            runtimeCustom: !samePath(
-              dirname(this.runtimeProject ?? join(defaultRuntimeRoot(), 'project')),
-              defaultRuntimeRoot(),
-            ),
-            runtimeRegion: this.runtimeRegion,
-            ...this.runtimeStorage(),
-          }
+          runtimePath: dirname(this.runtimeProject ?? join(defaultRuntimeRoot(), 'project')),
+          runtimeCustom: !samePath(
+            dirname(this.runtimeProject ?? join(defaultRuntimeRoot(), 'project')),
+            defaultRuntimeRoot(),
+          ),
+          runtimeRegion: this.runtimeRegion,
+          ...this.runtimeStorage(),
+        }
         : {}),
     };
     if (this.stage === 'setup_required' && this.setupIssue) status.setupIssue = this.setupIssue;
@@ -1714,11 +1714,11 @@ export class BackendSupervisor extends EventEmitter<{
             this.unusableRuntimeNote =
               previouslyInstalled && reason
                 ? {
-                    project,
-                    text: scrubText(
-                      `The Python environment in ${project} is not usable: ${reason}.`,
-                    ),
-                  }
+                  project,
+                  text: scrubText(
+                    `The Python environment in ${project} is not usable: ${reason}.`,
+                  ),
+                }
                 : undefined;
             if (this.unusableRuntimeNote) {
               this.pushLog('out', this.unusableRuntimeNote.text);
@@ -1735,10 +1735,10 @@ export class BackendSupervisor extends EventEmitter<{
               'setup_required',
               action === 'repair_failed'
                 ? {
-                    message:
-                      'The Python environment is incomplete and automatic repair did not finish. ' +
-                      `See the engine log in ${app.getPath('logs')}.`,
-                  }
+                  message:
+                    'The Python environment is incomplete and automatic repair did not finish. ' +
+                    `See the engine log in ${app.getPath('logs')}.`,
+                }
                 : undefined,
             );
             if (action === 'repair') {
@@ -1828,7 +1828,7 @@ export class BackendSupervisor extends EventEmitter<{
     this.setupCancelled = false;
     const controller = new AbortController();
     this.installation = controller;
-    let settled = () => {};
+    let settled = () => { };
     this.installationSettled = new Promise<void>((resolve) => {
       settled = resolve;
     });
@@ -1986,7 +1986,7 @@ export class BackendSupervisor extends EventEmitter<{
             child.stderr?.on('data', (chunk: Buffer | string) => {
               capturedStderr = (capturedStderr + chunk.toString()).slice(-8_192);
             });
-            child.stdin?.on('error', () => {});
+            child.stdin?.on('error', () => { });
             child.stdout?.on('data', (chunk: Buffer | string) => {
               capturedStdout = (capturedStdout + chunk.toString()).slice(-65_536);
             });
@@ -2334,11 +2334,11 @@ export class BackendSupervisor extends EventEmitter<{
     else this.testedRemote = null;
     return result.ok
       ? {
-          ok: true,
-          detail: result.detail,
-          target: result.target,
-          authenticated: Boolean(result.session),
-        }
+        ok: true,
+        detail: result.detail,
+        target: result.target,
+        authenticated: Boolean(result.session),
+      }
       : result;
   }
 
@@ -2381,7 +2381,7 @@ export class BackendSupervisor extends EventEmitter<{
         method: 'DELETE',
         headers: { Authorization: `Bearer ${session.token}` },
         signal: AbortSignal.timeout(1500),
-      }).catch(() => {});
+      }).catch(() => { });
     }
     await this.restart();
     return this.connection;
@@ -2539,13 +2539,13 @@ export class BackendSupervisor extends EventEmitter<{
       setupPhase: this.stage === 'setup_required' ? this.setupPhase : undefined,
       ...(program
         ? {
-            program: programBasename(program),
-            programLocation: custom
-              ? ('custom' as const)
-              : this.runtimeProject && program.startsWith(dirname(this.runtimeProject))
-                ? ('runtime' as const)
-                : ('other' as const),
-          }
+          program: programBasename(program),
+          programLocation: custom
+            ? ('custom' as const)
+            : this.runtimeProject && program.startsWith(dirname(this.runtimeProject))
+              ? ('runtime' as const)
+              : ('other' as const),
+        }
         : {}),
       errorCode: /\b(UNKNOWN|EPERM|EACCES|ENOENT|ENOSPC)\b/.exec(this.message ?? '')?.[1],
       ...(typeof this.exitCode === 'number' ? { exitCode: this.exitCode } : {}),
@@ -2852,7 +2852,7 @@ export class BackendSupervisor extends EventEmitter<{
       drain?.resume();
     }
     // EPIPE on a dying child must never take main down with it.
-    child.stdin?.on('error', () => {});
+    child.stdin?.on('error', () => { });
     this.attachLineReader(child.stdout, 'out', gen);
     this.attachLineReader(child.stderr, 'err', gen);
     child.on('error', (err) => {
@@ -2946,12 +2946,12 @@ export class BackendSupervisor extends EventEmitter<{
     const loadBlock =
       windowsLoadBlock(this.childErrorLog) ??
       (process.platform === 'win32' &&
-      /dll load failed/i.test(this.childErrorLog.slice(-20).join('\n')) &&
-      // A missing DLL is a broken runtime that repair can fix, not a refusal.
-      !/the specified module could not be found|could not find module/i.test(
-        this.childErrorLog.slice(-20).join('\n'),
-      ) &&
-      readSmartAppControl() === 'on'
+        /dll load failed/i.test(this.childErrorLog.slice(-20).join('\n')) &&
+        // A missing DLL is a broken runtime that repair can fix, not a refusal.
+        !/the specified module could not be found|could not find module/i.test(
+          this.childErrorLog.slice(-20).join('\n'),
+        ) &&
+        readSmartAppControl() === 'on'
         ? 'application_control'
         : null);
     if (loadBlock) {

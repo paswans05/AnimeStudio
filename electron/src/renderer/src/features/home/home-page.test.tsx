@@ -103,7 +103,7 @@ it('marks each project contact with its own icon', () => {
 it('offers to hide the hero after three different profiles, until the next version', () => {
   const { unmount } = render(<HomePage />);
   const others = homeContributors.filter(
-    ({ login }) => login !== 'debpalash' && login !== 'velixio',
+    ({ login }) => login !== 'paswans05' && login !== 'velixio',
   );
   const open = (login: string) =>
     fireEvent.click(screen.getByRole('link', { name: `GitHub · @${login}` }));

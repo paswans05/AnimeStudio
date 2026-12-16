@@ -53,7 +53,7 @@ _FIXTURE = {
         # valid voice (allow-listed host)
         {"id": "v1", "type": "voice", "name": "Recorded One", "use_case": "narration",
          "facets": {"gender": "male", "lang": "English"},
-         "audio": {"url": "https://github.com/debpalash/animestudio-gallery/releases/download/voices-v1/v1.wav"}},
+         "audio": {"url": "https://github.com/paswans05/animestudio-gallery/releases/download/voices-v1/v1.wav"}},
         # unknown use_case -> dropped
         {"id": "u1", "type": "preset", "name": "Mystery", "use_case": "banana", "instruct": "male"},
     ],
@@ -63,7 +63,7 @@ _FIXTURE = {
 
 @pytest.fixture(scope="module", autouse=True)
 def seed_cache():
-    cache = community._cache_path("debpalash/animestudio-gallery")
+    cache = community._cache_path("paswans05/animestudio-gallery")
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(json.dumps(_FIXTURE), encoding="utf-8")
     yield
@@ -143,7 +143,7 @@ def test_remote_transcript_fields_are_bounded():
 
 # ── merge keeps only valid items ──────────────────────────────────────────────
 def test_merge_drops_invalid_and_dedups():
-    items, packs = community._merge([("debpalash/animestudio-gallery", _FIXTURE)])
+    items, packs = community._merge([("paswans05/animestudio-gallery", _FIXTURE)])
     ids = {i["id"] for i in items}
     assert ids == {"p1", "v1"}
     assert packs and packs[0]["id"] == "starter"
@@ -154,7 +154,7 @@ def test_manifest_endpoint_from_cache(client):
     body = client.get("/community/manifest").json()
     assert body["count"] == 2
     assert {i["id"] for i in body["items"]} == {"p1", "v1"}
-    assert "debpalash/animestudio-gallery" in body["sources"]
+    assert "paswans05/animestudio-gallery" in body["sources"]
 
 
 def test_items_filter_by_type(client):
@@ -227,7 +227,7 @@ def test_submit_url(client):
 # ── bounded cache freshness + stale offline fallback ─────────────────────────
 def test_stale_manifest_refreshes_then_stays_fresh(tmp_path, monkeypatch):
     monkeypatch.setattr(community, "_CACHE_DIR", tmp_path)
-    source = "debpalash/animestudio-gallery"
+    source = "paswans05/animestudio-gallery"
     cache = community._cache_path(source)
     cache.parent.mkdir(parents=True)
     cache.write_text(json.dumps(_FIXTURE), encoding="utf-8")
@@ -247,7 +247,7 @@ def test_stale_manifest_refreshes_then_stays_fresh(tmp_path, monkeypatch):
 
 def test_stale_manifest_falls_back_and_throttles_offline_retry(tmp_path, monkeypatch):
     monkeypatch.setattr(community, "_CACHE_DIR", tmp_path)
-    source = "debpalash/animestudio-gallery"
+    source = "paswans05/animestudio-gallery"
     cache = community._cache_path(source)
     cache.parent.mkdir(parents=True)
     cache.write_text(json.dumps(_FIXTURE), encoding="utf-8")

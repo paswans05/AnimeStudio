@@ -25,9 +25,8 @@ assert(
 const isBeta = channel === 'electron-beta-linux-x64';
 const releaseTag = `v${version}`;
 const manifestPath = resolve(releaseDir, `${channel}-linux.yml`);
-const updateInfo = `gh-releases-zsync|debpalash|AnimeStudio|${
-  isBeta ? releaseTag : 'latest'
-}|AnimeStudio-*-linux-x64.AppImage.zsync`;
+const updateInfo = `gh-releases-zsync|paswans05|AnimeStudio|${isBeta ? releaseTag : 'latest'
+  }|AnimeStudio-*-linux-x64.AppImage.zsync`;
 
 // The pinned electron-builder runtime reserves a fixed-size .upd_info ELF
 // section. Read its actual offset instead of assuming a particular runtime

@@ -7,8 +7,8 @@ Thanks for your interest in improving AnimeStudio! This guide covers everything 
 | | |
 |---|---|
 | 💬 **Chat** | [Discord](https://discord.gg/xvetq26HP) |
-| 🐛 **Bugs** | [GitHub Issues](https://github.com/debpalash/AnimeStudio/issues) |
-| 🏷️ **Good First Issues** | [Filtered list](https://github.com/debpalash/AnimeStudio/labels/good%20first%20issue) |
+| 🐛 **Bugs** | [GitHub Issues](https://github.com/paswans05/AnimeStudio/issues) |
+| 🏷️ **Good First Issues** | [Filtered list](https://github.com/paswans05/AnimeStudio/labels/good%20first%20issue) |
 | 📋 **Roadmap** | [docs/ROADMAP.md](../docs/ROADMAP.md) |
 
 ---
@@ -17,7 +17,7 @@ Thanks for your interest in improving AnimeStudio! This guide covers everything 
 > [CLA checker’s policy](#contribution-licensing), sign the
 > [Contributor License Agreement](CLA-1.0.md) once. It takes a minute: post the
 > line in [Contribution licensing](#contribution-licensing) on the
-> [signing issue (#2586)](https://github.com/debpalash/AnimeStudio/issues/2586), and
+> [signing issue (#2586)](https://github.com/paswans05/AnimeStudio/issues/2586), and
 > your signature covers your future contributions. A pull request opened before
 > you sign is converted to a draft, its heavy CI is skipped and the review bots
 > wait; when you sign, CI re-runs automatically and the pull request is marked
@@ -66,7 +66,7 @@ for Fedora, openSUSE and Arch packages.
 ### Clone & Run
 
 ```bash
-git clone https://github.com/debpalash/AnimeStudio.git
+git clone https://github.com/paswans05/AnimeStudio.git
 cd AnimeStudio
 bun run dev
 ```
@@ -211,7 +211,7 @@ AnimeStudio/
 
 ### Bug Reports
 
-Open an [issue](https://github.com/debpalash/AnimeStudio/issues/new) with:
+Open an [issue](https://github.com/paswans05/AnimeStudio/issues/new) with:
 
 1. **What happened** vs **what you expected**
 2. **Steps to reproduce**
@@ -227,7 +227,7 @@ and closes any newer one with a comment (`.github/workflows/pr-limit.yml`);
 reopen or resubmit it once one of your open pull requests is merged or closed.
 Batch related small fixes into one pull request rather than opening many.
 
-1. **Fork** the repo and create a branch from the latest `main`. In a clone of your fork, add this repository once with `git remote add upstream https://github.com/debpalash/AnimeStudio.git`, then `git fetch upstream` and `git switch -c <branch> upstream/main`
+1. **Fork** the repo and create a branch from the latest `main`. In a clone of your fork, add this repository once with `git remote add upstream https://github.com/paswans05/AnimeStudio.git`, then `git fetch upstream` and `git switch -c <branch> upstream/main`
 2. **Keep it current with `main`**: merge the latest `main` into your branch right before every push. `main` requires branches to be up to date, so a PR that is behind can't merge and has to run CI again once it's updated
 3. **Keep PRs focused** — one feature or fix per PR. Keep **at most 2 PRs open at a time** (enforced, see above); open the next one when one lands. Every PR uses CI resources and gets read before merge
 4. **Prefer user-facing fixes**: bugs with an open issue or a reproducible failure come first. For new meta-tests, CI policy or tooling-only changes, open an issue first so maintainers can say whether they want them
@@ -506,10 +506,10 @@ trusted identity workflow.
 One practical tip: this codebase is large, and re-explaining it to your agent
 every session burns context and tokens fast. A persistent memory layer fixes
 that — the agent recalls the architecture, conventions, and your past findings
-instead of re-reading the tree each time. [**memxt**](https://github.com/debpalash/memxt)
+instead of re-reading the tree each time. [**memxt**](https://github.com/paswans05/memxt)
 (100% local, MCP-based, built by this project's maintainer) exists for exactly
 this; any MCP memory server works. Pair it with the repo's agent skill —
-`npx skills add debpalash/AnimeStudio` — so your agent knows the project's
+`npx skills add paswans05/AnimeStudio` — so your agent knows the project's
 hard rules from the first prompt.
 
 ## Quality gates your PR must pass
@@ -728,7 +728,7 @@ test-only PR. Docker Hub overview edits still publish through the small
   - **Dubbing demo videos, only when the user clicks Download** in the Dub
     demo card (owner-approved 2026-11-21): five ~10 MB clips, sha256- and
     size-pinned in `backend/assets/samples/demo/dubbing/demo_assets.json`, from
-    the `dub-demo-v1` pre-release of `debpalash/animestudio-gallery`
+    the `dub-demo-v1` pre-release of `paswans05/animestudio-gallery`
     (`backend/services/demo_assets.py`). Nothing is fetched at install or
     startup; offline, the card shows bundled poster stills.
   - **Packaged-app update checks** against GitHub Releases, and the background
@@ -848,13 +848,13 @@ I have read the AnimeStudio CLA 1.0 and I hereby sign it.
 The signature covers your earlier and future contributions. The CLA check
 identifies other required signers or cases needing manual review.
 New contributors can sign first: post the same line on the
-[signing issue (#2586)](https://github.com/debpalash/AnimeStudio/issues/2586)
+[signing issue (#2586)](https://github.com/paswans05/AnimeStudio/issues/2586)
 before opening a pull request, or on the pull request itself if you prefer. The
 same signature applies if a maintainer folds your pull request into another one.
 If a pull request contains `Supersedes #N`, its CLA check also covers the
 non-exempt human opener, commit authors and co-authors of pull request #N.
 Contributed before and have no open pull request? Post
-the same line on the [issue labelled `cla`](https://github.com/debpalash/AnimeStudio/issues?q=label%3Acla). If it lists a commit it cannot link to a GitHub
+the same line on the [issue labelled `cla`](https://github.com/paswans05/AnimeStudio/issues?q=label%3Acla). If it lists a commit it cannot link to a GitHub
 account, either add that commit email to your account (Settings → Emails), or
 rewrite the commits with an email that is on it (`git commit --amend
 --reset-author`, or an interactive rebase) and push again. Comment `recheck` to
@@ -868,7 +868,7 @@ replace the CLA.
 ## Need Help?
 
 - **Stuck on setup?** Ask in [Discord #help](https://discord.gg/xvetq26HP)
-- **Not sure where to start?** Check [good first issues](https://github.com/debpalash/AnimeStudio/labels/good%20first%20issue)
-- **Want to discuss a big change?** Open a [discussion](https://github.com/debpalash/AnimeStudio/discussions) or Discord thread before coding
+- **Not sure where to start?** Check [good first issues](https://github.com/paswans05/AnimeStudio/labels/good%20first%20issue)
+- **Want to discuss a big change?** Open a [discussion](https://github.com/paswans05/AnimeStudio/discussions) or Discord thread before coding
 
 Thank you for contributing! 🎙️

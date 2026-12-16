@@ -156,12 +156,12 @@ Mesin GGUF native juga mendukung akselerasi Vulkan khusus mesin pada GPU AMD, In
 
 **Stabil · Apple Silicon**<br />macOS 13.3+ · Apple Silicon: mesin lokal dengan Metal (MPS).
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -364,7 +364,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -395,7 +395,7 @@ Android 10+ · Pratinjau · Di perangkat, offline setelah pengunduhan model.
 Tambahkan repositori ini di klien yang kompatibel dengan F-Droid; verifikasi sidik jari di panduan.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [Panduan](../../store/fdroid/README.md)
@@ -411,7 +411,7 @@ Tambahkan sumber ini di Obtainium, atau impor konfigurasi yang disediakan.
 https://github.com/paswans05/AnimeStudio
 ```
 
-[Impor konfigurasi](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[Impor konfigurasi](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -517,8 +517,8 @@ AnimeStudio gratis dan tidak bergantung pada layanan cloud berbayar. Sponsor mem
 
 Untuk pertanyaan sponsorship, hubungi [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh).
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor di GitHub Sponsor" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Tingkatan dan manfaat](../../SPONSORS.md) · [Cantumkan logo Anda](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor di GitHub Sponsor" /></a>
+[Ko-fi](https://ko-fi.com/paswans05) · [PayPal](https://paypal.me/palashCoder) · [Tingkatan dan manfaat](../../SPONSORS.md) · [Cantumkan logo Anda](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -526,11 +526,11 @@ Untuk pertanyaan sponsorship, hubungi [sponsor@animestudio.sh](mailto:sponsor@an
 
 Lebih banyak alat sumber terbuka dari orang-orang yang membuat AnimeStudio.
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Temukan dan perkaya perusahaan dan orang-orang di ruang kerja masuk ke pasar yang dihosting sendiri. [Sumber](https://github.com/debpalash/OpenGTM).
-- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Tonton, streaming, dan jelajahi media Anda dalam satu pemutar sumber terbuka asli. [Sumber](https://github.com/debpalash/Opal).
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Temukan dan perkaya perusahaan dan orang-orang di ruang kerja masuk ke pasar yang dihosting sendiri. [Sumber](https://github.com/paswans05/OpenGTM).
+- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Tonton, streaming, dan jelajahi media Anda dalam satu pemutar sumber terbuka asli. [Sumber](https://github.com/paswans05/Opal).
 - **[Supermetry](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Pahami situs web dan produk Anda dengan analisis yang dihosting sendiri dan bebas cookie. [Sumber](https://github.com/velixio/supermetry).
 
-Proyek lainnya: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+Proyek lainnya: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -542,7 +542,7 @@ Proyek lainnya: [debpalash](https://github.com/debpalash?tab=repositories) · [v
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Pencipta dan Tim Inti</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Pencipta dan Tim Inti</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>Tim Inti</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

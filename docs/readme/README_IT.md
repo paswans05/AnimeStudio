@@ -156,12 +156,12 @@ I motori GGUF nativi supportano anche l’accelerazione Vulkan specifica del mot
 
 **Stabile · Apple Silicon**<br />macOS 13.3+ · Apple Silicon: motori locali con Metal (MPS).
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -364,7 +364,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -395,7 +395,7 @@ Android 10+ · Anteprima · Sul dispositivo, offline dopo il download del modell
 Aggiungi questo repository in un client compatibile con F-Droid; verificare l'impronta digitale nella guida.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [Guida](../../store/fdroid/README.md)
@@ -411,7 +411,7 @@ Aggiungi questa fonte in Obtainium o importa la configurazione fornita.
 https://github.com/paswans05/AnimeStudio
 ```
 
-[Importa configurazione](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[Importa configurazione](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -517,8 +517,8 @@ AnimeStudio è gratuito e non dipende da un servizio cloud a pagamento. Gli spon
 
 Per richieste di sponsorizzazione, contattare [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh).
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor su GitHub Sponsor" /></a>
-[Ko-fi](https://ko-fi.com/debpalash) · [PayPal](https://paypal.me/palashCoder) · [Livelli e vantaggi](../../SPONSORS.md) · [Inserisci il tuo logo nell'elenco](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="Sponsor su GitHub Sponsor" /></a>
+[Ko-fi](https://ko-fi.com/paswans05) · [PayPal](https://paypal.me/palashCoder) · [Livelli e vantaggi](../../SPONSORS.md) · [Inserisci il tuo logo nell'elenco](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -526,11 +526,11 @@ Per richieste di sponsorizzazione, contattare [sponsor@animestudio.sh](mailto:sp
 
 Altri strumenti open source dalle persone che sviluppano AnimeStudio.
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Trova e arricchisci aziende e persone in uno spazio di lavoro go-to-market self-hosted. [Fonte](https://github.com/debpalash/OpenGTM).
-- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Guarda, riproduci in streaming e sfoglia i tuoi contenuti multimediali in un player nativo e open source. [Fonte](https://github.com/debpalash/Opal).
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Trova e arricchisci aziende e persone in uno spazio di lavoro go-to-market self-hosted. [Fonte](https://github.com/paswans05/OpenGTM).
+- **[Opal](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Guarda, riproduci in streaming e sfoglia i tuoi contenuti multimediali in un player nativo e open source. [Fonte](https://github.com/paswans05/Opal).
 - **[Supermetry](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** — Comprendi i tuoi siti web e i tuoi prodotti con analisi self-hosted e senza cookie. [Fonte](https://github.com/velixio/supermetry).
 
-Altri progetti: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+Altri progetti: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -542,7 +542,7 @@ Altri progetti: [debpalash](https://github.com/debpalash?tab=repositories) · [v
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Creatore e team principale</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>Creatore e team principale</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>Squadra centrale</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

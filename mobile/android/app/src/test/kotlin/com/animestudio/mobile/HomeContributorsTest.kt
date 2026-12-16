@@ -65,21 +65,21 @@ class HomeContributorsTest {
         assertTrue(text.top<portraits.bottom && portraits.top<text.bottom)
         val hero=compose.onNodeWithTag("home.hero").fetchSemanticsNode().boundsInRoot
         assertTrue(hero.height<=with(compose.density) {220.dp.toPx()})
-        compose.onNodeWithTag("home.contributor.debpalash").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("home.contributor.paswans05").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
         compose.onNodeWithTag("home.contributor.velixio").assertIsDisplayed().assertHeightIsAtLeast(48.dp)
     }
     @Test fun homeStripShowsBothLocalCardsAndOnlyLinksOpenTheBrowser() {
         val l=L10n.load(app,"en")
         compose.setContent {Content(dark=false)}
-        val expected=mapOf("debpalash" to listOf("https://palash.dev","https://github.com/debpalash","https://x.com/idebpalash"),
+        val expected=mapOf("paswans05" to listOf("https://palash.dev","https://github.com/paswans05","https://x.com/ipaswans05"),
             "velixio" to listOf("https://shimul.me","https://github.com/velixio","https://x.com/shimuldn"))
         expected.forEach {(login,urls) ->
             val before=opened.toList()
             compose.onNodeWithTag("home.contributor.$login").assertHeightIsAtLeast(48.dp).assertWidthIsAtLeast(48.dp).performClick()
             compose.waitUntil(5000) {compose.onAllNodesWithTag("home.maintainer-card").fetchSemanticsNodes().isNotEmpty()}
             assertEquals(before,opened)
-            compose.onNodeWithText(l.t(if(login=="debpalash") "homeUi.maintainerSanjay" else "homeUi.maintainerShimul")).assertExists()
-            compose.onNodeWithText(l.t(if(login=="debpalash") "homeUi.creatorCoreTeam" else "homeUi.coreTeam")).assertExists()
+            compose.onNodeWithText(l.t(if(login=="paswans05") "homeUi.maintainerSanjay" else "homeUi.maintainerShimul")).assertExists()
+            compose.onNodeWithText(l.t(if(login=="paswans05") "homeUi.creatorCoreTeam" else "homeUi.coreTeam")).assertExists()
             listOf("website","github","x").forEachIndexed {index,kind ->
                 compose.onNodeWithTag("home.maintainer-link.$kind").performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
                 assertEquals(urls[index],opened.last())

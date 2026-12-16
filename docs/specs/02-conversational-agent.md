@@ -2,7 +2,7 @@
 
 **Date:** 2026-06-25
 **Status:** Proposed
-**Owner:** debpalash
+**Owner:** paswans05
 **Spec #:** 02
 
 A fully-offline, low-latency full-duplex voice assistant for AnimeStudio:

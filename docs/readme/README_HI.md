@@ -156,12 +156,12 @@
 
 **स्थिर · एप्पल सिलिकॉन**<br />macOS 13.3+ · Apple सिलिकॉन: मेटल (MPS) के साथ स्थानीय इंजन।
 
-<a href="https://github.com/debpalash/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
+<a href="https://github.com/paswans05/homebrew-tap"><img src="https://img.shields.io/badge/Homebrew-27272a?style=flat-square&amp;logo=homebrew&amp;logoColor=ffffff" alt="Homebrew" height="20" /></a>
 
 ```sh
-brew tap debpalash/tap
-brew trust --cask debpalash/tap/animestudio
-brew install --cask debpalash/tap/animestudio
+brew tap paswans05/tap
+brew trust --cask paswans05/tap/animestudio
+brew install --cask paswans05/tap/animestudio
 ```
 
 <details>
@@ -364,7 +364,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 printf 'API key: %s\n' "$OMNIVOICE_API_KEY"
 ```
 
@@ -395,7 +395,7 @@ Android 10+ · पूर्वावलोकन · ऑन-डिवाइस, �
 इस रिपॉजिटरी को F-Droid-संगत क्लाइंट में जोड़ें; गाइड में फ़िंगरप्रिंट सत्यापित करें.
 
 ```text
-https://debpalash.github.io/AnimeStudio/fdroid/repo
+https://paswans05.github.io/AnimeStudio/fdroid/repo
 ```
 
 [गाइड](../../store/fdroid/README.md)
@@ -411,7 +411,7 @@ https://debpalash.github.io/AnimeStudio/fdroid/repo
 https://github.com/paswans05/AnimeStudio
 ```
 
-[आयात कॉन्फ़िगरेशन](https://debpalash.github.io/AnimeStudio/obtainium.json)
+[आयात कॉन्फ़िगरेशन](https://paswans05.github.io/AnimeStudio/obtainium.json)
 
 </details>
 
@@ -517,8 +517,8 @@ AnimeStudio मुफ़्त है और किसी भुगतान व
 
 प्रायोजन संबंधी पूछताछ के लिए, [sponsor@animestudio.sh](mailto:sponsor@animestudio.sh) से संपर्क करें।
 
-<a href="https://github.com/sponsors/debpalash"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub प्रायोजकों पर प्रायोजक" /></a>
-[को-फाई](https://ko-fi.com/debpalash) · [पेपैल](https://paypal.me/palashCoder) · [स्तर और लाभ](../../SPONSORS.md) · [अपना लोगो सूचीबद्ध कराएं](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
+<a href="https://github.com/sponsors/paswans05"><img src="https://img.shields.io/badge/Sponsor-GitHub%20Sponsors-ea4aaa?logo=githubsponsors&logoColor=white" alt="GitHub प्रायोजकों पर प्रायोजक" /></a>
+[को-फाई](https://ko-fi.com/paswans05) · [पेपैल](https://paypal.me/palashCoder) · [स्तर और लाभ](../../SPONSORS.md) · [अपना लोगो सूचीबद्ध कराएं](https://github.com/paswans05/AnimeStudio/issues/new?template=sponsor.yml)
 
 <a id="other-projects"></a>
 
@@ -526,11 +526,11 @@ AnimeStudio मुफ़्त है और किसी भुगतान व
 
 AnimeStudio बनाने वाले लोगों की ओर से अधिक ओपन-सोर्स टूल।
 
-- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** - स्व-होस्टेड गो-टू-मार्केट कार्यक्षेत्र में कंपनियों और लोगों को खोजें और समृद्ध करें। [स्रोत](https://github.com/debpalash/OpenGTM)।
-- **[ओपल](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** - अपने मीडिया को एक देशी, ओपन-सोर्स प्लेयर में देखें, स्ट्रीम करें और ब्राउज़ करें। [स्रोत](https://github.com/debpalash/Opal)।
+- **[OpenGTM](https://opengtm.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** - स्व-होस्टेड गो-टू-मार्केट कार्यक्षेत्र में कंपनियों और लोगों को खोजें और समृद्ध करें। [स्रोत](https://github.com/paswans05/OpenGTM)।
+- **[ओपल](https://opal.palash.dev/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** - अपने मीडिया को एक देशी, ओपन-सोर्स प्लेयर में देखें, स्ट्रीम करें और ब्राउज़ करें। [स्रोत](https://github.com/paswans05/Opal)।
 - **[सुपरमेट्री](https://supermetry.com/?utm_source=animestudio&utm_medium=sponsor&utm_campaign=strategic-sponsor&utm_content=related-projects)** - स्वयं-होस्टेड, कुकी-मुक्त विश्लेषण के साथ अपनी वेबसाइटों और उत्पादों को समझें। [स्रोत](https://github.com/velixio/supermetry)।
 
-अधिक परियोजनाएँ: [debpalash](https://github.com/debpalash?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
+अधिक परियोजनाएँ: [paswans05](https://github.com/paswans05?tab=repositories) · [velixio](https://github.com/velixio?tab=repositories)
 
 <a id="team"></a>
 
@@ -542,7 +542,7 @@ AnimeStudio बनाने वाले लोगों की ओर से �
 
 <table>
 <tr>
-<td align="center" width="200"><a href="https://github.com/debpalash"><img src="https://github.com/debpalash.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>निर्माता और कोर टीम</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/debpalash">GitHub</a> · <a href="https://x.com/idebpalash">X</a></sub></td>
+<td align="center" width="200"><a href="https://github.com/paswans05"><img src="https://github.com/paswans05.png?size=160" width="80" height="80" alt="Palash Debnath"></a><br><b>Palash Debnath</b><br><sub>निर्माता और कोर टीम</sub><br><sub><a href="https://palash.dev">palash.dev</a> · <a href="https://github.com/paswans05">GitHub</a> · <a href="https://x.com/ipaswans05">X</a></sub></td>
 <td align="center" width="200"><a href="https://github.com/velixio"><img src="https://github.com/velixio.png?size=160" width="80" height="80" alt="Shimul Debnath"></a><br><b>Shimul Debnath</b><br><sub>मूल समूह</sub><br><sub><a href="https://shimul.me">shimul.me</a> · <a href="https://github.com/velixio">GitHub</a> · <a href="https://x.com/shimuldn">X</a></sub></td>
 </tr>
 </table>

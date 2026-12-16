@@ -134,7 +134,7 @@ if (platform === 'win32') {
   const updateRelease = channel.startsWith('electron-beta-') ? `v${version}` : 'latest';
   assert.equal(
     updateInfo,
-    `gh-releases-zsync|debpalash|AnimeStudio|${updateRelease}|AnimeStudio-*-linux-x64.AppImage.zsync`,
+    `gh-releases-zsync|paswans05|AnimeStudio|${updateRelease}|AnimeStudio-*-linux-x64.AppImage.zsync`,
     'External AppImage updaters follow the channel their image was built for',
   );
   const control = `${artifactPath}.zsync`;

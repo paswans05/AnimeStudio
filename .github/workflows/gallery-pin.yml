@@ -28,7 +28,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           # The canonical gallery, not whatever .gitmodules says: a PR that
           # repoints the submodule at a fork could otherwise vouch for itself.
-          GALLERY: https://github.com/debpalash/animestudio-gallery.git
+          GALLERY: https://github.com/paswans05/animestudio-gallery.git
         run: |
           url=$(git config -f .gitmodules submodule.animestudio-gallery.url)
           if [ "$url" != "$GALLERY" ]; then

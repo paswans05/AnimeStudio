@@ -12,9 +12,9 @@ and declining or skipping it keeps them off. Set
 `-e OMNIVOICE_ANALYTICS_DISABLED=1` to switch analytics off entirely. Model
 weights download from Hugging Face when you install a model.
 
-**Official images:** [`ghcr.io/debpalash/animestudio`](https://github.com/paswans05/AnimeStudio/pkgs/container/animestudio)
+**Official images:** [`ghcr.io/paswans05/animestudio`](https://github.com/paswans05/AnimeStudio/pkgs/container/animestudio)
 and [`palashdeb/omnivoice-studio` on Docker Hub](https://hub.docker.com/r/palashdeb/omnivoice-studio) — same images, same tags.
-The former `ghcr.io/debpalash/omnivoice-studio` path remains a compatible alias.
+The former `ghcr.io/paswans05/omnivoice-studio` path remains a compatible alias.
 
 **Upgrading an existing container?** Follow the
 [backup and path-preserving migration procedure](docker-data-recovery.md)
@@ -105,14 +105,14 @@ master key.
 ## Pull and run (CPU)
 
 ```bash
-docker pull ghcr.io/debpalash/animestudio:stable
+docker pull ghcr.io/paswans05/animestudio:stable
 
 docker run -d --name omnivoice \
   -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 ```
 
 > **Docker Hub mirror:** the same images are published to
@@ -132,7 +132,7 @@ docker run -d --name omnivoice --gpus all \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 ```
 
 GPU mode requires the
@@ -152,7 +152,7 @@ docker run -d --name omnivoice --gpus all \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable-cuda-arm64
+  ghcr.io/paswans05/animestudio:stable-cuda-arm64
 ```
 
 It needs the NVIDIA Container Toolkit and a driver that supports CUDA 12.9.
@@ -197,7 +197,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable-rocm
+  ghcr.io/paswans05/animestudio:stable-rocm
 ```
 
 ### AMD GPU on WSL2
@@ -222,7 +222,7 @@ docker run -d --name omnivoice \
   -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v omnivoice-data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable-rocm
+  ghcr.io/paswans05/animestudio:stable-rocm
 ```
 
 The image currently uses ROCm 7.2.x, so `HSA_ENABLE_DXG_DETECTION=1` is
@@ -265,7 +265,7 @@ The same flags work with **Podman** (`podman run --device /dev/kfd
 ```ini
 # ~/.config/containers/systemd/omnivoice.container
 [Container]
-Image=ghcr.io/debpalash/animestudio:stable-rocm
+Image=ghcr.io/paswans05/animestudio:stable-rocm
 AddDevice=/dev/kfd
 AddDevice=/dev/dri
 PublishPort=127.0.0.1:3900:3900
@@ -502,7 +502,7 @@ docker run -e OMNIVOICE_API_KEY="$OMNIVOICE_API_KEY" \
   -e OMNIVOICE_PUBLIC_API_BASE=https://api.your-host.example \
   -e OMNIVOICE_ALLOWED_ORIGINS=https://ui.your-host.example \
   -p 0.0.0.0:3900:3900 \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 ```
 
 List the UI's origin in `OMNIVOICE_ALLOWED_ORIGINS` so the API accepts its
@@ -541,7 +541,7 @@ docker run -d -p 127.0.0.1:3900:3900 \
   -e OMNIVOICE_TRUST_HOST_LOOPBACK=1 \
   -e OMNIVOICE_DATA_DIR=/app/omnivoice_data \
   -v animestudio_data:/app/omnivoice_data \
-  ghcr.io/debpalash/animestudio:stable
+  ghcr.io/paswans05/animestudio:stable
 ```
 
 With `OMNIVOICE_TRUST_HOST_LOOPBACK=1`, requests whose socket address is

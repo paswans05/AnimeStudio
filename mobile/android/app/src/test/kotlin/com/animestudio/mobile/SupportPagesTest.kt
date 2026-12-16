@@ -74,7 +74,7 @@ class SupportPagesTest {
         compose.waitUntil(5000) {compose.onAllNodesWithTag("support.donate.github").fetchSemanticsNodes().isNotEmpty()}
         capture("android-donate-large-text")
         assertTrue(opened.isEmpty())
-        val expected=listOf("github" to "https://github.com/sponsors/debpalash","kofi" to "https://ko-fi.com/debpalash","paypal" to "https://paypal.me/palashCoder",
+        val expected=listOf("github" to "https://github.com/sponsors/paswans05","kofi" to "https://ko-fi.com/paswans05","paypal" to "https://paypal.me/palashCoder",
             "star" to "https://github.com/paswans05/AnimeStudio","discord" to "https://discord.gg/xvetq26HP")
         for((id,url) in expected) {
             compose.onNodeWithTag("support.donate.$id").performScrollTo().assertIsDisplayed().assertHeightIsAtLeast(48.dp).performClick()
@@ -85,7 +85,7 @@ class SupportPagesTest {
     }
 
     @Test fun projectArtAndSponsorLabelsAreBundledAndLinksRequireATap() {
-        val expected=listOf("opengtm" to "https://github.com/debpalash/OpenGTM","opal" to "https://github.com/debpalash/Opal",
+        val expected=listOf("opengtm" to "https://github.com/paswans05/OpenGTM","opal" to "https://github.com/paswans05/Opal",
             "supermetry" to "https://github.com/velixio/supermetry","spicrawl" to "https://spicrawl.com")
         compose.setContent {Content(light=true,large=true) {OtherAppsScreen()}}
         compose.waitUntil(5000) {expected.all {(id,_) ->

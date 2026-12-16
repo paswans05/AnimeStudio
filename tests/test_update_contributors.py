@@ -28,12 +28,12 @@ def _image(fmt: str, colour: str = "red", size: int = 300) -> bytes:
 
 def test_select_keeps_humans_above_threshold_owner_first():
     rows = [
-        _row("alice", 50), _row("debpalash", 20), _row("bob", 50), _row("Carol", 50),
+        _row("alice", 50), _row("paswans05", 20), _row("bob", 50), _row("Carol", 50),
         _row("dependabot[bot]", 900, "Bot"), _row("renovate[bot]", 90), _row("github-actions", 99),
         _row("Copilot", 40), _row("org", 40, "Organization"), _row("edge", 10), _row("over", 11),
     ]
     people = uc.select_contributors(rows)
-    assert [p["login"] for p in people] == ["debpalash", "alice", "bob", "Carol", "over"]
+    assert [p["login"] for p in people] == ["paswans05", "alice", "bob", "Carol", "over"]
     assert people[1] == {"login": "alice", "commits": 50, "avatar_url": "https://avatars.example/alice?v=4"}
 
 
@@ -62,10 +62,10 @@ def test_normalise_png_converts_and_resizes_jpeg():
 
 
 def test_rendered_files_satisfy_mobile_contract_parsers():
-    people = [{"login": "debpalash", "commits": 9}, {"login": "Chang-Jin-Lee", "commits": 5}]
-    ts = uc.render_ts(people, ["debpalash", "velixio"], "2026-01-02")
-    assert re.findall(r"login: '([^']+)'", ts) == ["debpalash", "Chang-Jin-Lee"]
-    assert uc.parse_core(ts) == ["debpalash", "velixio"] and uc.parse_date(ts) == "2026-01-02"
+    people = [{"login": "paswans05", "commits": 9}, {"login": "Chang-Jin-Lee", "commits": 5}]
+    ts = uc.render_ts(people, ["paswans05", "velixio"], "2026-01-02")
+    assert re.findall(r"login: '([^']+)'", ts) == ["paswans05", "Chang-Jin-Lee"]
+    assert uc.parse_core(ts) == ["paswans05", "velixio"] and uc.parse_date(ts) == "2026-01-02"
     assert "import avatar1 from './contributors/Chang-Jin-Lee.png';" in ts
     swift = uc.render_swift('    static let logins = ["old"]\n', ["a", "b"])
     assert swift == '    static let logins = ["a", "b"]\n'
@@ -99,7 +99,7 @@ def sandbox(tmp_path, monkeypatch):
     home = tmp_path / "home"
     (home / "contributors").mkdir(parents=True)
     (home / "contributors/gone.jpg").write_bytes(b"x")
-    (home / "home-contributors-data.ts").write_text(uc.render_ts([], ["debpalash"], "2020-01-01"))
+    (home / "home-contributors-data.ts").write_text(uc.render_ts([], ["paswans05"], "2020-01-01"))
     xcassets = tmp_path / "Contributors.xcassets"
     (xcassets / "contributor-gone.imageset").mkdir(parents=True)
     swift, kotlin = tmp_path / "H.swift", tmp_path / "H.kt"
@@ -116,7 +116,7 @@ def sandbox(tmp_path, monkeypatch):
 
 
 def test_main_writes_every_target_then_is_idempotent(sandbox):
-    rows = [_row("debpalash", 30), _row("ana", 12), _row("bot[bot]", 99, "Bot")]
+    rows = [_row("paswans05", 30), _row("ana", 12), _row("bot[bot]", 99, "Bot")]
 
     def fetch(url: str) -> bytes:
         if url.startswith("https://api.github.com/"):
@@ -125,12 +125,12 @@ def test_main_writes_every_target_then_is_idempotent(sandbox):
 
     assert uc.main(fetch) == 0
     ts = uc.DATA_TS.read_text(encoding="utf-8")
-    assert re.findall(r"login: '([^']+)'", ts) == ["debpalash", "ana"] and "2020-01-01" not in ts
-    assert sorted(p.name for p in uc.AVATARS.iterdir()) == ["ana.png", "debpalash.png"]
-    assert sorted(p.name for p in uc.XCASSETS.iterdir()) == ["contributor-ana.imageset", "contributor-debpalash.imageset"]
-    assert uc.SWIFT.read_text(encoding="utf-8") == 'static let logins = ["debpalash", "ana"]\n'
-    assert uc.KOTLIN.read_text(encoding="utf-8") == 'val logins = listOf("debpalash", "ana")\n'
-    assert "github.com/ana.png" in uc.READMES[0].read_text(encoding="utf-8") and "github.com/debpalash" not in uc.READMES[0].read_text(encoding="utf-8")
+    assert re.findall(r"login: '([^']+)'", ts) == ["paswans05", "ana"] and "2020-01-01" not in ts
+    assert sorted(p.name for p in uc.AVATARS.iterdir()) == ["ana.png", "paswans05.png"]
+    assert sorted(p.name for p in uc.XCASSETS.iterdir()) == ["contributor-ana.imageset", "contributor-paswans05.imageset"]
+    assert uc.SWIFT.read_text(encoding="utf-8") == 'static let logins = ["paswans05", "ana"]\n'
+    assert uc.KOTLIN.read_text(encoding="utf-8") == 'val logins = listOf("paswans05", "ana")\n'
+    assert "github.com/ana.png" in uc.READMES[0].read_text(encoding="utf-8") and "github.com/paswans05" not in uc.READMES[0].read_text(encoding="utf-8")
 
     # Same data on a later day: nothing changes, the snapshot date included.
     people = uc.select_contributors(rows)

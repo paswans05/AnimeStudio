@@ -16,7 +16,7 @@ sys.modules["cla_check"] = cla  # dataclasses resolve their module by name
 _spec.loader.exec_module(cla)
 
 OPENER = cla.Person("alice", 1001)
-MAINTAINER = cla.Person("debpalash", 4178343)
+MAINTAINER = cla.Person("paswans05", 4178343)
 
 
 def actor(login=None, id=None, name="Someone", email="someone@example.com"):
@@ -69,13 +69,13 @@ def test_opener_must_sign_even_without_commits():
 
 def test_git_name_cannot_impersonate_the_maintainer():
     # Unlinked email with the maintainer's name: matched by account, not name.
-    spoof = actor(name="debpalash", email="someone@gmail.com")
+    spoof = actor(name="paswans05", email="someone@gmail.com")
     result = cla.evaluate(OPENER, False, [spoof], {1001})
-    assert result.unknown == ["debpalash <someone@gmail.com>"]
+    assert result.unknown == ["paswans05 <someone@gmail.com>"]
 
 
 def test_maintainer_and_bots_are_exempt_by_id():
-    actors = [actor("debpalash", 4178343), actor("dependabot[bot]", 49699333)]
+    actors = [actor("paswans05", 4178343), actor("dependabot[bot]", 49699333)]
     assert cla.evaluate(MAINTAINER, False, actors, set()).passed
 
 
@@ -142,7 +142,7 @@ def test_comment_renders_untrusted_identities_as_inert_code():
 
 
 class FakeGitHub:
-    repo = "debpalash/AnimeStudio"
+    repo = "paswans05/AnimeStudio"
 
     def __init__(self, comments, actors, store=None, pr=None, others=None, other_commits=None):
         """Hold the comments, commit authors, store and writes one test uses."""
@@ -589,7 +589,7 @@ def test_no_reply_to_ordinary_comments_bots_or_valid_signatures(comment):
 @pytest.mark.parametrize("comment", [
     {**_comment(body="To sign, post: `" + cla.SIGN_PHRASE + "`"), "author_association": "COLLABORATOR"},
     {**_comment(body="Post this line: " + cla.SIGN_PHRASE), "author_association": "MEMBER"},
-    _comment(user_id=4178343, login="debpalash", body="Please post exactly: " + cla.SIGN_PHRASE),
+    _comment(user_id=4178343, login="paswans05", body="Please post exactly: " + cla.SIGN_PHRASE),
 ])
 def test_maintainers_explaining_how_to_sign_get_no_reply(comment):
     gh = _with_reactions(FakeGitHub([comment], [], store=cla.empty_store()))
@@ -651,15 +651,15 @@ def test_unsigned_pr_without_the_label_writes_nothing():
 
 def test_exempt_only_pr_is_not_labelled_as_signed():
     # Maintainer and bot pull requests pass without anyone having signed.
-    maintainer = {"user": {"login": "debpalash", "id": 4178343, "type": "User"}}
-    gh = FakeGitHub([], [actor("debpalash", 4178343), actor("dependabot[bot]", 49699333)],
+    maintainer = {"user": {"login": "paswans05", "id": 4178343, "type": "User"}}
+    gh = FakeGitHub([], [actor("paswans05", 4178343), actor("dependabot[bot]", 49699333)],
                     store=cla.empty_store(), pr=maintainer)
     assert cla.run(gh, "pull_request_target", {"pull_request": {"number": 7}}).passed
     assert writes(gh) == []
 
 
 def test_exempt_opener_with_signed_contributor_is_labelled():
-    maintainer = {"user": {"login": "debpalash", "id": 4178343, "type": "User"}}
+    maintainer = {"user": {"login": "paswans05", "id": 4178343, "type": "User"}}
     gh = FakeGitHub([], [actor("alice", 1001)], store=SIGNED, pr=maintainer)
     assert cla.run(gh, "pull_request_target", {"pull_request": {"number": 7}}).passed
     assert writes(gh) == [ADD]
@@ -724,7 +724,7 @@ def test_label_changing_mid_run_does_not_invalidate_the_evaluation():
 # ── The passing comment ─────────────────────────────────────────────────
 
 RECORDED = {"signatures": [{"id": 1001, "login": "alice", "comment_id": 55, "issue": 2586}]}
-DOC_PERMALINK = f"https://github.com/debpalash/AnimeStudio/blob/d0c/{cla.DOCUMENT_PATH}"
+DOC_PERMALINK = f"https://github.com/paswans05/AnimeStudio/blob/d0c/{cla.DOCUMENT_PATH}"
 
 
 def test_signed_pr_gets_a_comment_with_permalinks_and_no_ping():
@@ -734,7 +734,7 @@ def test_signed_pr_gets_a_comment_with_permalinks_and_no_ping():
     assert len(gh.posted) == 1 and writes(gh) == [ADD]
     body = gh.posted[0]
     assert DOC_PERMALINK in body
-    assert "https://github.com/debpalash/AnimeStudio/blob/rec1/signatures/v1.0/cla.json#L" in body
+    assert "https://github.com/paswans05/AnimeStudio/blob/rec1/signatures/v1.0/cla.json#L" in body
     assert "issuecomment" not in body and "/issues/2586" not in body
     assert "`alice`" in body and "@alice" not in body
 
@@ -756,8 +756,8 @@ def test_old_passing_comment_gains_the_permalinks():
 
 
 def test_exempt_only_pr_gets_no_comment():
-    maintainer = {"user": {"login": "debpalash", "id": 4178343, "type": "User"}}
-    gh = FakeGitHub([], [actor("debpalash", 4178343)], store=cla.empty_store(), pr=maintainer)
+    maintainer = {"user": {"login": "paswans05", "id": 4178343, "type": "User"}}
+    gh = FakeGitHub([], [actor("paswans05", 4178343)], store=cla.empty_store(), pr=maintainer)
     cla.run(gh, "pull_request_target", {"pull_request": {"number": 7}})
     assert not gh.posted
 
@@ -843,7 +843,7 @@ def test_commit_list_is_read_once_across_a_backfill(monkeypatch):
 
 # ── The hold on an unsigned opener's pull request ───────────────────────
 
-GUIDE = f"https://github.com/debpalash/AnimeStudio/blob/main/{cla.AGENT_GUIDE_PATH}"
+GUIDE = f"https://github.com/paswans05/AnimeStudio/blob/main/{cla.AGENT_GUIDE_PATH}"
 PR_EVENT = {"pull_request": {"number": 7}}
 
 
@@ -1001,7 +1001,7 @@ def test_signing_in_the_first_run_restarts_ci_that_may_have_skipped():
 
 @pytest.mark.parametrize("pr", [
     {},  # alice has signed
-    {"user": {"login": "debpalash", "id": 4178343, "type": "User"}},
+    {"user": {"login": "paswans05", "id": 4178343, "type": "User"}},
 ])
 def test_signed_and_owner_pull_requests_see_no_change(pr):
     gh = FakeGitHub([], [actor("alice", 1001)], store=RECORDED, pr=pr)
@@ -1120,7 +1120,7 @@ def test_an_owner_run_checks_the_pull_request_as_it_is_now(tmp_path, monkeypatch
     event = tmp_path / "event.json"
     event.write_text(json.dumps({"inputs": {"pr": "7"}, "repository": {"id": 1}}))
     for key, value in {"GITHUB_EVENT_NAME": "workflow_dispatch", "GITHUB_EVENT_PATH": str(event),
-                       "GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "debpalash/AnimeStudio"}.items():
+                       "GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "paswans05/AnimeStudio"}.items():
         monkeypatch.setenv(key, value)
     live = {"number": 7, "head": {"sha": "f" * 40}}
     monkeypatch.setattr(cla.GitHub, "get", lambda self, path: live if path.endswith("/pulls/7") else pytest.fail(path))

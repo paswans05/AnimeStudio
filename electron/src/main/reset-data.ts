@@ -131,7 +131,7 @@ const APP_NAMES = new Set([
   'omnivoice',
   '.omnivoice',
   'animestudio',
-  'com.debpalash.omnivoice-studio',
+  'com.paswans05.omnivoice-studio',
 ]);
 const MANAGED_CHILDREN = new Set([
   'data',

@@ -350,7 +350,7 @@ an AMD-only machine `torch.cuda.is_available()` is `False` and AnimeStudio runs
 on CPU until you opt into the ROCm variant.
 
 > **Running in Docker or Podman instead?** There's a prebuilt ROCm image —
-> `ghcr.io/debpalash/animestudio:stable-rocm` — with GPU acceleration out of the
+> `ghcr.io/paswans05/animestudio:stable-rocm` — with GPU acceleration out of the
 > box; see [docker.md](docker.md#pull-and-run-amd-gpu--rocm). The rest of this
 > section is about source/desktop installs. Windows has its own opt-in ROCm
 > setup; see [windows-rocm.md](windows-rocm.md).
