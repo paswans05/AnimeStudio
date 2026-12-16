@@ -4834,5 +4834,18 @@
     "layout_portrait": "উচ্চ ছবি",
     "layout_script": "স্ক্রিপ্ট প্রথম",
     "layout_picture": "ছবি প্রথমে"
+  },
+  "motionBrief": {
+    "videoTitle": "Video Title",
+    "videoTitlePlaceholder": "Untitled MotionBrief",
+    "aspectRatio": "Aspect Ratio",
+    "resolution": "Resolution",
+    "duration": "Duration",
+    "voiceover": "Voiceover",
+    "captions": "Synchronized captions",
+    "negativePromptPlaceholder": "Optional negative prompt (e.g. blurry, text artifacts)",
+    "referenceImage": "Reference image",
+    "regenerate": "Regenerate",
+    "saveToProjects": "Save to Projects"
   }
 }

@@ -175,3 +175,37 @@ it('shows completion percentage and current stage detail while generating', asyn
   expect(screen.getByText('62%')).toBeInTheDocument();
   expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '62');
 });
+
+it('sends MotionBrief sidebar settings and video pack tier when configured', async () => {
+  render(<AnimationPage />);
+  await screen.findByRole('button', { name: 'Graph Animation' });
+
+  fireEvent.change(screen.getByLabelText('motionBrief.videoTitle'), {
+    target: { value: 'Solar Flare Explainer' },
+  });
+  fireEvent.click(screen.getByText('performanceProfile.fast').closest('button')!);
+  fireEvent.change(screen.getByLabelText('clone.prompt'), {
+    target: { value: 'Solar flare erupting from the sun.' },
+  });
+  fireEvent.change(screen.getByLabelText('motionBrief.negativePromptPlaceholder'), {
+    target: { value: 'blurry, low contrast' },
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'sfx.generate' }));
+
+  await waitFor(() =>
+    expect(api.generateAnimation).toHaveBeenCalledWith(
+      expect.objectContaining({
+        style_id: 'graph',
+        prompt: 'Solar flare erupting from the sun.',
+        confirmed_provider_id: 'animestudio-local',
+        tier: 'fast',
+        title: 'Solar Flare Explainer',
+        negative_prompt: 'blurry, low contrast',
+        aspect_ratio: '16:9',
+        resolution: '480p',
+        target_duration: 5,
+        fps: 16,
+      }),
+    ),
+  );
+});

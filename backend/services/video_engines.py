@@ -45,6 +45,32 @@ class VideoGenerationContext:
     audio_path: str | None = None
     subtitle_path: str | None = None
     prefer_cloud: bool = False
+    title: str | None = None
+    negative_prompt: str | None = None
+    aspect_ratio: str | None = None
+    resolution: str | None = None
+    fps: int | None = None
+    voiceover_language: str | None = None
+    captions: bool | None = None
+    reference_image: str | None = None
+
+
+def resolve_dimensions(aspect_ratio: str | None, resolution: str | None) -> tuple[int, int]:
+    """Map aspect ratio + resolution label to even-aligned (width, height)."""
+    res = (resolution or "480p").lower()
+    ar = aspect_ratio or "16:9"
+    base_h = 1080 if res == "1080p" else 720 if res == "720p" else 480
+    if ar == "9:16":
+        w = base_h
+        h = round(base_h * 16 / 9)
+    elif ar == "1:1":
+        w = base_h
+        h = base_h
+    else:
+        w = round(base_h * 16 / 9)
+        h = base_h
+    # Ensure dimensions are multiples of 16 for video diffusion/H.264.
+    return max(256, (w // 16) * 16), max(256, (h // 16) * 16)
 
 
 def _sse(payload: dict[str, Any]) -> str:
@@ -211,6 +237,8 @@ class AIVideoEngine(VideoEngine):
                 yield ev
             return
 
+        width, height = resolve_dimensions(ctx.aspect_ratio, ctx.resolution)
+        fps = ctx.fps or 16
         async for ev in _generate_wan_animation(
             ctx.job_id,
             ctx.style_id,

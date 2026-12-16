@@ -4834,5 +4834,18 @@
     "layout_portrait": "ഉയരം കൂടിയ ചിത്രം",
     "layout_script": "സ്ക്രിപ്റ്റ് ആദ്യം",
     "layout_picture": "ചിത്രം ഒന്നാമത്"
+  },
+  "motionBrief": {
+    "videoTitle": "Video Title",
+    "videoTitlePlaceholder": "Untitled MotionBrief",
+    "aspectRatio": "Aspect Ratio",
+    "resolution": "Resolution",
+    "duration": "Duration",
+    "voiceover": "Voiceover",
+    "captions": "Synchronized captions",
+    "negativePromptPlaceholder": "Optional negative prompt (e.g. blurry, text artifacts)",
+    "referenceImage": "Reference image",
+    "regenerate": "Regenerate",
+    "saveToProjects": "Save to Projects"
   }
 }

@@ -57,6 +57,12 @@ export interface AnimationJob {
   created_at: number;
   style_id: string | null;
   prompt: string | null;
+  title?: string | null;
+  tier?: string | null;
+  model_id?: string | null;
+  resolution?: string | null;
+  aspect_ratio?: string | null;
+  fps?: number | null;
   preview: boolean;
   storyboard: Array<{ title: string; visual: string; caption: string }> | null;
   error: string | null;
@@ -71,6 +77,15 @@ export interface AnimationGenerateInput {
   target_duration?: number;
   model_id?: string;
   quant?: string;
+  tier?: string;
+  title?: string;
+  negative_prompt?: string;
+  aspect_ratio?: string;
+  resolution?: string;
+  fps?: number;
+  voiceover_language?: string;
+  captions?: boolean;
+  reference_image?: string;
 }
 
 const jsonPost = (body?: unknown): RequestInit => ({

@@ -4834,5 +4834,18 @@
     "layout_portrait": "ಎತ್ತರದ ಚಿತ್ರ",
     "layout_script": "ಮೊದಲು ಸ್ಕ್ರಿಪ್ಟ್",
     "layout_picture": "ಮೊದಲು ಚಿತ್ರ"
+  },
+  "motionBrief": {
+    "videoTitle": "Video Title",
+    "videoTitlePlaceholder": "Untitled MotionBrief",
+    "aspectRatio": "Aspect Ratio",
+    "resolution": "Resolution",
+    "duration": "Duration",
+    "voiceover": "Voiceover",
+    "captions": "Synchronized captions",
+    "negativePromptPlaceholder": "Optional negative prompt (e.g. blurry, text artifacts)",
+    "referenceImage": "Reference image",
+    "regenerate": "Regenerate",
+    "saveToProjects": "Save to Projects"
   }
 }

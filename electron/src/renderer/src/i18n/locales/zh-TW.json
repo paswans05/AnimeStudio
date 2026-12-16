@@ -4834,5 +4834,18 @@
     "layout_portrait": "直向畫面",
     "layout_script": "劇本優先",
     "layout_picture": "畫面優先"
+  },
+  "motionBrief": {
+    "videoTitle": "Video Title",
+    "videoTitlePlaceholder": "Untitled MotionBrief",
+    "aspectRatio": "Aspect Ratio",
+    "resolution": "Resolution",
+    "duration": "Duration",
+    "voiceover": "Voiceover",
+    "captions": "Synchronized captions",
+    "negativePromptPlaceholder": "Optional negative prompt (e.g. blurry, text artifacts)",
+    "referenceImage": "Reference image",
+    "regenerate": "Regenerate",
+    "saveToProjects": "Save to Projects"
   }
 }

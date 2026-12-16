@@ -4834,5 +4834,18 @@
     "layout_portrait": "بلند تصویر",
     "layout_script": "سکرپٹ پہلے",
     "layout_picture": "تصوير اول"
+  },
+  "motionBrief": {
+    "videoTitle": "Video Title",
+    "videoTitlePlaceholder": "Untitled MotionBrief",
+    "aspectRatio": "Aspect Ratio",
+    "resolution": "Resolution",
+    "duration": "Duration",
+    "voiceover": "Voiceover",
+    "captions": "Synchronized captions",
+    "negativePromptPlaceholder": "Optional negative prompt (e.g. blurry, text artifacts)",
+    "referenceImage": "Reference image",
+    "regenerate": "Regenerate",
+    "saveToProjects": "Save to Projects"
   }
 }
