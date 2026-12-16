@@ -27,6 +27,7 @@ import { DiarisationSettings } from './model-list/diarisation-list';
 import { DictationList } from './model-list/dictation-list';
 import { EngineFamilyList } from './model-list/engine-family-list';
 import { LlmModelList } from './model-list/llm-model-list';
+import { VideoModelList } from './model-list/video-model-list';
 
 export { DiarisationSettings };
 
@@ -48,6 +49,7 @@ function FamilyIndex() {
                     (family) =>
                       model.families?.includes(family) ||
                       model.role.toLowerCase() === family ||
+                      (family === 'video' && model.role.toLowerCase() === 'animation') ||
                       (family === 'dictation' && model.dictation_id),
                   )
                   .map((family) => t('engineSidebar.' + family)),
@@ -137,6 +139,8 @@ export function ModelSettings({ family }: { family?: ModelFamily }) {
           <LlmSkills />
         </>
       );
+    case 'video':
+      return <VideoModelList />;
     case 'translation':
       return <TranslationSettings />;
     case 'diarisation':

@@ -561,7 +561,7 @@ models:
     repo_id: "samuelchristlie/Wan2.1-T2V-1.3B-GGUF"
     label: "Wan 2.1 1.3B GGUF (Q4_K_M, 480p local video)"
     role: Animation
-    families: [animation]
+    families: [animation, video]
     engines: []
     quant: "Q4_K_M"
     size_gb: 4.8
@@ -580,7 +580,7 @@ models:
     repo_id: "samuelchristlie/Wan2.1-T2V-1.3B-GGUF"
     label: "Wan 2.1 1.3B GGUF (Q5_K_M, 480p local video)"
     role: Animation
-    families: [animation]
+    families: [animation, video]
     engines: []
     quant: "Q5_K_M"
     size_gb: 5.0

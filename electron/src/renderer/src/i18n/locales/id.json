@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Video",
     "dictation": "Dikte",
     "inactive": "Tidak aktif",
     "translation": "Terjemahan",

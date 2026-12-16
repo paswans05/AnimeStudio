@@ -22,6 +22,11 @@ export function familyModels(models: CatalogueModel[] | undefined, family: Model
         ['diarisation', 'diarization'].includes(model.role.toLowerCase()) ||
         Boolean(model.families?.includes('diarisation'))
       );
+    if (family === 'video')
+      return (
+        ['video', 'animation'].includes(model.role.toLowerCase()) ||
+        Boolean(model.families?.includes('video'))
+      );
     return model.role.toLowerCase() === family && !model.dictation_id;
   });
 }

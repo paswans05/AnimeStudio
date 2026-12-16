@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "비디오",
     "dictation": "받아쓰기",
     "inactive": "비활성",
     "translation": "번역",

@@ -871,6 +871,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Video",
     "dictation": "Diktování",
     "inactive": "Neaktivní",
     "translation": "Překlad",

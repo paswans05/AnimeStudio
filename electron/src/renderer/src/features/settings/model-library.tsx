@@ -58,11 +58,17 @@ export interface ModelRecommendations {
 function packModelFamily(model: CatalogueModel): ModelFamily {
   if (model.dictation_id) return 'dictation';
   const declared = model.families?.find((family) =>
-    ['tts', 'asr', 'dictation', 'diarisation', 'translation', 'llm'].includes(family),
+    ['tts', 'asr', 'dictation', 'diarisation', 'translation', 'llm', 'video'].includes(family),
   );
   if (declared) return declared as ModelFamily;
   const role = model.role.toLowerCase();
-  return role === 'translation' ? 'translation' : role === 'tts' ? 'tts' : 'asr';
+  return role === 'translation'
+    ? 'translation'
+    : role === 'tts'
+      ? 'tts'
+      : role === 'video' || role === 'animation'
+        ? 'video'
+        : 'asr';
 }
 
 export function PerformanceModelPacks({ compact = false }: { compact?: boolean } = {}) {

@@ -864,6 +864,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "וידאו",
     "dictation": "הכתבה",
     "inactive": "לא פעיל",
     "translation": "תרגום",

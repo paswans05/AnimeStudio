@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "影片",
     "dictation": "語音輸入",
     "inactive": "未啟用",
     "translation": "翻譯",

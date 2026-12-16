@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "ویدیو",
     "dictation": "دیکته",
     "inactive": "غیرفعال",
     "translation": "ترجمه",

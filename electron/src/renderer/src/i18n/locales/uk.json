@@ -437,6 +437,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Відео",
     "dictation": "Диктування",
     "inactive": "Неактивно",
     "translation": "Переклад",

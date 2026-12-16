@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Videó",
     "dictation": "Diktálás",
     "inactive": "Inaktív",
     "translation": "Fordítás",

@@ -857,6 +857,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "ভিডিও",
     "dictation": "শ্রুতিলিখন",
     "inactive": "নিষ্ক্রিয়",
     "translation": "অনুবাদ",

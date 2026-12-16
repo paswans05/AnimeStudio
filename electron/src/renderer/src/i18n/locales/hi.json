@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "वीडियो",
     "dictation": "श्रुतलेख",
     "inactive": "निष्क्रिय",
     "translation": "अनुवाद",

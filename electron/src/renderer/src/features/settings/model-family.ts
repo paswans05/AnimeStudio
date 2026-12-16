@@ -1,6 +1,7 @@
 import {
   AudioLinesIcon,
   BrainCircuitIcon,
+  FilmIcon,
   KeyboardIcon,
   LanguagesIcon,
   MicIcon,
@@ -15,6 +16,7 @@ export const modelFamilies = [
   'diarisation',
   'translation',
   'llm',
+  'video',
 ] as const;
 
 export type ModelFamily = (typeof modelFamilies)[number];
@@ -26,4 +28,5 @@ export const familyIcons: Record<ModelFamily, LucideIcon> = {
   diarisation: UsersRoundIcon,
   translation: LanguagesIcon,
   llm: BrainCircuitIcon,
+  video: FilmIcon,
 };

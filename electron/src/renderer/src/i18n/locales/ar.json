@@ -449,6 +449,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "فيديو",
     "dictation": "الإملاء",
     "inactive": "غير نشط",
     "translation": "الترجمة",

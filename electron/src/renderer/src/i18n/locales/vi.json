@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Video",
     "dictation": "Đọc chính tả",
     "inactive": "Không hoạt động",
     "translation": "Dịch thuật",

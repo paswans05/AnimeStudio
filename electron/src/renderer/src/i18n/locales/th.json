@@ -425,6 +425,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "วิดีโอ",
     "dictation": "การป้อนตามคำบอก",
     "inactive": "ไม่ใช้งาน",
     "translation": "การแปล",

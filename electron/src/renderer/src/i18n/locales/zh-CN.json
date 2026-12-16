@@ -439,6 +439,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "视频",
     "dictation": "语音输入",
     "inactive": "未启用",
     "translation": "翻译",

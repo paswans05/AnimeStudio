@@ -431,6 +431,7 @@
     "tts": "TTS",
     "asr": "ASR",
     "llm": "LLM",
+    "video": "Vidéo",
     "dictation": "Dictée",
     "inactive": "Inactif",
     "translation": "Traduction",
