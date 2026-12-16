@@ -61,6 +61,25 @@ the user to download it rather than falling back to a network provider. Sample
 previews use no language model. Optional voiceover and audio are not required
 for video generation.
 
+## Local video diffusion: Wan 2.1 (1.3B GGUF)
+
+Animate also supports **Wan 2.1 (1.3B GGUF)** (`wan-2.1-1.3b-gguf`) as an
+optional local 480p (`832x480`) video-diffusion backend alongside the
+template-based HTML renderer:
+
+- **Quantizations**: `Q4_K_M` (~4.8 GB, 6.0 GB VRAM recommended) and `Q5_K_M`
+  (~5.0 GB, 6.5 GB VRAM recommended).
+- **Required artifacts**:
+  - `Wan2.1-T2V-1.3B-Q4_K_M.gguf` or `Wan2.1-T2V-1.3B-Q5_K_M.gguf`
+  - `umt5_xxl_fp8_e4m3fn_scaled.safetensors` (umT5-XXL text encoder)
+  - `wan_2.1_vae.safetensors` (Wan 2.1 VAE)
+- **Local path**: Place the files under `<DATA_DIR>/models/wan-2.1-1.3b-gguf/` or
+  set `ANIMESTUDIO_WAN_MODEL` to your local Wan 2.1 directory.
+- **Compositing**: Raw 480p clips are scaled/padded, retimed when
+  `target_duration` is provided, and optionally muxed with voiceover audio and
+  captions via local FFmpeg. Use `POST /animation/wan/unload` to free VRAM/RAM
+  after generation.
+
 ## Upstream attribution
 
 Vendored templates and helper code are adapted from

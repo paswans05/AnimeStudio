@@ -249,3 +249,21 @@ def package_cache_usage(model: dict) -> "dict | None":
                 continue
         return {"size_on_disk": size, "last_accessed": None, "nb_files": len(files)}
     return None
+
+
+WAN_2_1_MODEL_ID = "wan-2.1-1.3b-gguf"
+WAN_2_1_REPO_ID = "samuelchristlie/Wan2.1-T2V-1.3B-GGUF"
+WAN_2_1_QUANTS = ("Q4_K_M", "Q5_K_M")
+
+
+def wan_catalogue_entries(models: "list[dict] | None" = None) -> list[dict]:
+    """Return all Wan 2.1 (1.3B GGUF) entries from the catalogue."""
+    return [
+        m for m in (KNOWN_MODELS if models is None else models)
+        if m.get("repo_id") == WAN_2_1_REPO_ID
+    ]
+
+
+def wan_catalogue_entry(quant: str, models: "list[dict] | None" = None) -> "dict | None":
+    """Return the Wan 2.1 (1.3B GGUF) catalogue entry for ``quant``, else None."""
+    return catalogue_entry(f"{WAN_2_1_REPO_ID}:{quant}", models=models)

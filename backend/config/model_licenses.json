@@ -3855,6 +3855,88 @@
       "upstream_access": "not_required",
       "configured_at": "backend/config/models.yaml",
       "notes": "The pinned upstream model card declares Apache-2.0. Component closure and output terms have not been independently reviewed; this record does not assert commercial clearance."
+    },
+    {
+      "id": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Wan-AI (GGUF repack: samuelchristlie/Wan2.1-T2V-1.3B-GGUF)",
+      "source_url": "https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+      "evidence_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "revision": "main",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [
+        "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+      ],
+      "upstream_access": "not_required",
+      "configured_at": "backend/services/animation_local_model.py",
+      "notes": "Upstream Wan 2.1 T2V 1.3B is Apache-2.0; GGUF repack and companion artifacts have not been independently reviewed."
+    },
+    {
+      "id": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q4_K_M",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Wan-AI (GGUF repack: samuelchristlie/Wan2.1-T2V-1.3B-GGUF)",
+      "source_url": "https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+      "evidence_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "revision": "main",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [
+        "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+      ],
+      "upstream_access": "not_required",
+      "configured_at": "backend/config/models.yaml",
+      "notes": "Upstream Wan 2.1 T2V 1.3B is Apache-2.0; GGUF Q4_K_M repack and companion artifacts have not been independently reviewed."
+    },
+    {
+      "id": "samuelchristlie/Wan2.1-T2V-1.3B-GGUF:Q5_K_M",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Wan-AI (GGUF repack: samuelchristlie/Wan2.1-T2V-1.3B-GGUF)",
+      "source_url": "https://huggingface.co/samuelchristlie/Wan2.1-T2V-1.3B-GGUF",
+      "evidence_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B",
+      "revision": "main",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [
+        "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+      ],
+      "upstream_access": "not_required",
+      "configured_at": "backend/config/models.yaml",
+      "notes": "Upstream Wan 2.1 T2V 1.3B is Apache-2.0; GGUF Q5_K_M repack and companion artifacts have not been independently reviewed."
+    },
+    {
+      "id": "Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Comfy-Org / Wan-AI",
+      "source_url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "evidence_url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged",
+      "revision": "main",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [],
+      "upstream_access": "not_required",
+      "configured_at": "backend/config/models.yaml",
+      "notes": "Repackaged umT5-XXL text encoder and Wan 2.1 VAE artifacts for Wan 2.1 1.3B GGUF. Not independently reviewed."
     }
   ],
   "dynamic_assets": [

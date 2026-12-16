@@ -93,3 +93,47 @@ def log_if_low(context: str, headroom_gb: float = _LOW_RAM_HEADROOM_GB) -> Optio
     if msg:
         logger.warning("%s: %s", log_safe(context), log_safe(msg))
     return msg
+
+
+def preflight_video_memory(required_vram_gb: float, required_ram_gb: float) -> dict:
+    """Non-blocking VRAM/RAM preflight check for local video diffusion models.
+
+    Combines live free memory (``available_memory``) with physical GPU inventory
+    (``core.gpu_inventory.detect_host_gpus``) so callers and the UI can surface a clear
+    advisory before loading heavy weights.
+    """
+    from core.gpu_inventory import detect_host_gpus
+
+    mem = available_memory()
+    gpus = [
+        {"vendor": g.vendor, "name": g.name, "vram_gb": g.vram_gb, "discrete": g.discrete}
+        for g in detect_host_gpus()
+    ]
+    vram_free = mem.get("vram_free_gb")
+    ram_free = mem.get("ram_available_gb")
+    warning: Optional[str] = None
+    ok = True
+
+    if vram_free is not None:
+        if vram_free < required_vram_gb:
+            ok = False
+            warning = (
+                f"Low GPU VRAM: {vram_free:.1f} GB free "
+                f"({required_vram_gb:.1f} GB recommended). "
+                "Consider Q4_K_M or unloading other models."
+            )
+    elif ram_free is not None and ram_free < required_ram_gb:
+        ok = False
+        warning = (
+            f"Low system RAM: {ram_free:.1f} GB free "
+            f"({required_ram_gb:.1f} GB recommended)."
+        )
+
+    return {
+        "ok": ok,
+        "warning": warning,
+        "available": mem,
+        "gpus": gpus,
+        "required_vram_gb": required_vram_gb,
+        "required_ram_gb": required_ram_gb,
+    }

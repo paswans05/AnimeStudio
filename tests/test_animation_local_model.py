@@ -68,3 +68,48 @@ def test_runtime_load_is_local_and_disallows_remote_model_code(monkeypatch, tmp_
         assert calls[kind][1]["local_files_only"] is True
         assert calls[kind][1]["trust_remote_code"] is False
     assert calls["model"][1]["use_safetensors"] is True
+
+
+def _write_fake_wan_bundle(root: Path, quant: str = "Q4_K_M") -> Path:
+    root.mkdir(parents=True, exist_ok=True)
+    gguf = root / animation_local_model.WAN_QUANT_SPECS[quant]["file"]
+    gguf.write_bytes(b"GGUF\x03\x00\x00\x00")
+    (root / animation_local_model.WAN_TEXT_ENCODER_FILE).write_bytes(b"te")
+    (root / animation_local_model.WAN_VAE_FILE).write_bytes(b"vae")
+    return gguf
+
+
+def test_wan_discovery_and_verification(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANIMESTUDIO_WAN_MODEL", str(tmp_path))
+    _write_fake_wan_bundle(tmp_path, "Q4_K_M")
+
+    bundle = animation_local_model.discover_wan_model("Q4_K_M")
+    assert bundle is not None
+    assert bundle.quant == "Q4_K_M"
+    assert bundle.source == "local_dir"
+    ok, reason = animation_local_model.verify_wan_bundle(bundle)
+    assert ok is True
+    assert reason is None
+
+    # Corrupt GGUF magic header should fail verification.
+    bundle.model_path.write_bytes(b"BAD!")
+    ok, reason = animation_local_model.verify_wan_bundle(bundle)
+    assert ok is False
+    assert "Invalid GGUF header" in (reason or "")
+
+
+def test_wan_load_and_unload(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANIMESTUDIO_WAN_MODEL", str(tmp_path))
+    _write_fake_wan_bundle(tmp_path, "Q5_K_M")
+    monkeypatch.setattr(animation_local_model, "_WAN_LOADED", None)
+    monkeypatch.setattr(
+        animation_local_model,
+        "_create_wan_pipeline",
+        lambda bundle: SimpleNamespace(bundle=bundle),
+    )
+
+    loaded = animation_local_model.load_wan_pipeline("Q5_K_M")
+    assert loaded["quant"] == "Q5_K_M"
+    assert animation_local_model.wan_status("Q5_K_M")["loaded"] is True
+    assert animation_local_model.unload_wan_pipeline() is True
+    assert animation_local_model.unload_wan_pipeline() is False

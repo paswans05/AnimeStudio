@@ -57,3 +57,14 @@ def test_sherpa_dictation_models_belong_to_the_sherpa_engine():
     for m in _catalog():
         if m.get("engine") == "sherpa-onnx":
             assert m.get("engines") == ["sherpa-onnx-asr"], m["repo_id"]
+
+
+def test_wan_2_1_gguf_variants_registered_with_dependencies():
+    by_id = {m.get("id") or m["repo_id"]: m for m in _catalog()}
+    for quant in ("Q4_K_M", "Q5_K_M"):
+        entry = by_id.get(f"samuelchristlie/Wan2.1-T2V-1.3B-GGUF:{quant}")
+        assert entry is not None, f"Missing samuelchristlie/Wan2.1-T2V-1.3B-GGUF:{quant} in models.yaml"
+        assert entry["quant"] == quant
+        deps = entry.get("dependencies") or []
+        assert any("umt5_xxl" in f for d in deps for f in d.get("required_files", []))
+        assert any("wan_2.1_vae" in f for d in deps for f in d.get("required_files", []))

@@ -9,12 +9,26 @@ export interface AnimationStyle {
   unavailable_reason: string | null;
 }
 
+export interface AnimationProviderQuant {
+  quant: string;
+  file: string;
+  size_gb: number;
+  installed: boolean;
+}
+
 export interface AnimationProviderStatus {
   id: string | null;
   name: string | null;
   local: boolean | null;
   ready: boolean;
   reason: string | null;
+  selected_quant?: string;
+  installed_quants?: string[];
+  quants?: AnimationProviderQuant[];
+  memory_preflight?: {
+    ok: boolean;
+    warning: string | null;
+  };
 }
 
 export interface AnimationStatus {
@@ -23,7 +37,13 @@ export interface AnimationStatus {
     reason: string | null;
     browser: string | null;
   };
+  wan_renderer?: {
+    available: boolean;
+    reason: string | null;
+    ffmpeg?: string;
+  };
   provider: AnimationProviderStatus;
+  providers?: AnimationProviderStatus[];
 }
 
 export interface AnimationJob {
@@ -44,6 +64,8 @@ export interface AnimationGenerateInput {
   prompt: string;
   confirmed_provider_id: string;
   target_duration?: number;
+  model_id?: string;
+  quant?: string;
 }
 
 const jsonPost = (body?: unknown): RequestInit => ({

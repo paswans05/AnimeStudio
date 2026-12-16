@@ -366,3 +366,12 @@ class ProjectSaveRequest(BaseModel):
     audio_path: Optional[str] = None
     duration: Optional[float] = None
     state: dict  # Full JSON blob: segments, settings, tracks, etc.
+
+
+class AnimationGenerateRequest(BaseModel):
+    style_id: str = Field(min_length=1, max_length=80)
+    prompt: str = Field(min_length=1, max_length=4000)
+    confirmed_provider_id: str = Field(min_length=1, max_length=80)
+    target_duration: Optional[float] = Field(default=None, gt=0, le=300)
+    model_id: Optional[str] = Field(default=None, max_length=80)
+    quant: Optional[str] = Field(default=None, max_length=32)

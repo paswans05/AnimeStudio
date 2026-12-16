@@ -24,6 +24,77 @@ async def test_animation_generation_rejects_non_local_planner_confirmation(monke
         await animation.start_animation_generation(request)
 
     assert exc_info.value.status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_animation_status_lists_wan_provider(monkeypatch):
+    monkeypatch.setattr(animation, "renderer_status", lambda: {"available": True, "reason": None, "browser": "chrome"})
+    monkeypatch.setattr(animation, "wan_renderer_status", lambda: {"available": True, "reason": None, "ffmpeg": "ffmpeg"})
+    monkeypatch.setattr(animation.animation_local_model, "is_model_installed", lambda: False)
+    monkeypatch.setattr(
+        animation.animation_local_model,
+        "wan_status",
+        lambda: {
+            "id": animation.animation_local_model.WAN_PROVIDER_ID,
+            "name": animation.animation_local_model.WAN_DISPLAY_NAME,
+            "local": True,
+            "ready": True,
+            "selected_quant": "Q4_K_M",
+            "installed_quants": ["Q4_K_M"],
+            "quants": [],
+            "reason": None,
+        },
+    )
+
+    status = animation.get_animation_status()
+    provider_ids = [item["id"] for item in status["providers"]]
+    assert animation.animation_local_model.PROVIDER_ID in provider_ids
+    assert animation.animation_local_model.WAN_PROVIDER_ID in provider_ids
+
+
+@pytest.mark.asyncio
+async def test_animation_generation_accepts_wan_gguf_model(monkeypatch):
+    added = []
+
+    async def fake_add_task(*args, **kwargs):
+        added.append((args, kwargs))
+
+    monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
+    monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: quant == "Q5_K_M")
+    monkeypatch.setattr(animation.task_manager, "add_task", fake_add_task)
+
+    result = await animation.start_animation_generation(
+        animation.AnimationGenerateRequest(
+            style_id="kurzgesagt",
+            prompt="A comet passes Jupiter.",
+            confirmed_provider_id=animation.animation_local_model.WAN_PROVIDER_ID,
+            model_id=animation.animation_local_model.WAN_PROVIDER_ID,
+            quant="Q5_K_M",
+        )
+    )
+
+    assert result["task_id"].startswith("animation_")
+    assert added[0][1]["model_id"] == animation.animation_local_model.WAN_PROVIDER_ID
+    assert added[0][1]["quant"] == "Q5_K_M"
+
+
+@pytest.mark.asyncio
+async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
+    monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
+    monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: False)
+
+    with pytest.raises(HTTPException) as exc_info:
+        await animation.start_animation_generation(
+            animation.AnimationGenerateRequest(
+                style_id="kurzgesagt",
+                prompt="A comet passes Jupiter.",
+                confirmed_provider_id=animation.animation_local_model.WAN_PROVIDER_ID,
+                model_id=animation.animation_local_model.WAN_PROVIDER_ID,
+                quant="Q4_K_M",
+            )
+        )
+
+    assert exc_info.value.status_code == 409
     assert not added
 
 
@@ -124,6 +195,77 @@ async def test_animation_generation_requires_downloaded_local_model(monkeypatch)
                 style_id="kurzgesagt",
                 prompt="Stars glowing in space.",
                 confirmed_provider_id=animation.animation_local_model.PROVIDER_ID,
+            )
+        )
+
+    assert exc_info.value.status_code == 409
+
+
+@pytest.mark.asyncio
+async def test_animation_status_lists_wan_provider(monkeypatch):
+    monkeypatch.setattr(animation, "renderer_status", lambda: {"available": True, "reason": None, "browser": "chrome"})
+    monkeypatch.setattr(animation, "wan_renderer_status", lambda: {"available": True, "reason": None, "ffmpeg": "ffmpeg"})
+    monkeypatch.setattr(animation.animation_local_model, "is_model_installed", lambda: False)
+    monkeypatch.setattr(
+        animation.animation_local_model,
+        "wan_status",
+        lambda: {
+            "id": animation.animation_local_model.WAN_PROVIDER_ID,
+            "name": animation.animation_local_model.WAN_DISPLAY_NAME,
+            "local": True,
+            "ready": True,
+            "selected_quant": "Q4_K_M",
+            "installed_quants": ["Q4_K_M"],
+            "quants": [],
+            "reason": None,
+        },
+    )
+
+    status = animation.get_animation_status()
+    provider_ids = [item["id"] for item in status["providers"]]
+    assert animation.animation_local_model.PROVIDER_ID in provider_ids
+    assert animation.animation_local_model.WAN_PROVIDER_ID in provider_ids
+
+
+@pytest.mark.asyncio
+async def test_animation_generation_accepts_wan_gguf_model(monkeypatch):
+    added = []
+
+    async def fake_add_task(*args, **kwargs):
+        added.append((args, kwargs))
+
+    monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
+    monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: quant == "Q5_K_M")
+    monkeypatch.setattr(animation.task_manager, "add_task", fake_add_task)
+
+    result = await animation.start_animation_generation(
+        animation.AnimationGenerateRequest(
+            style_id="kurzgesagt",
+            prompt="A comet passes Jupiter.",
+            confirmed_provider_id=animation.animation_local_model.WAN_PROVIDER_ID,
+            model_id=animation.animation_local_model.WAN_PROVIDER_ID,
+            quant="Q5_K_M",
+        )
+    )
+
+    assert result["task_id"].startswith("animation_")
+    assert added[0][1]["model_id"] == animation.animation_local_model.WAN_PROVIDER_ID
+    assert added[0][1]["quant"] == "Q5_K_M"
+
+
+@pytest.mark.asyncio
+async def test_animation_generation_rejects_missing_wan_quant(monkeypatch):
+    monkeypatch.setattr(animation, "wan_renderer_environment", lambda: "ffmpeg")
+    monkeypatch.setattr(animation.animation_local_model, "is_wan_installed", lambda quant=None: False)
+
+    with pytest.raises(HTTPException) as exc_info:
+        await animation.start_animation_generation(
+            animation.AnimationGenerateRequest(
+                style_id="kurzgesagt",
+                prompt="A comet passes Jupiter.",
+                confirmed_provider_id=animation.animation_local_model.WAN_PROVIDER_ID,
+                model_id=animation.animation_local_model.WAN_PROVIDER_ID,
+                quant="Q4_K_M",
             )
         )
 

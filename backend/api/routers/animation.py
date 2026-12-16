@@ -10,26 +10,25 @@ from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
-from pydantic import BaseModel, Field
 
 from api.dependencies import consumer_generation, require_consumer_reads_admin_writes
 from core import job_store
 from core.config import DATA_DIR
 from core.tasks import task_manager
+from schemas.requests import AnimationGenerateRequest
 from services.animation_generation import generate_animation
 from services import animation_local_model
-from services.animation_renderer import RendererUnavailable, renderer_environment, renderer_status
+from services.animation_renderer import (
+    RendererUnavailable,
+    renderer_environment,
+    renderer_status,
+    wan_renderer_environment,
+    wan_renderer_status,
+)
 from services.animation_styles import editable_defaults, list_styles, resolve_style
 
 router = APIRouter(dependencies=[Depends(require_consumer_reads_admin_writes)])
 _JOB_ID = re.compile(r"^animation_[0-9a-f]{32}$")
-
-
-class AnimationGenerateRequest(BaseModel):
-    style_id: str = Field(min_length=1, max_length=80)
-    prompt: str = Field(min_length=1, max_length=4000)
-    confirmed_provider_id: str = Field(min_length=1, max_length=80)
-    target_duration: float | None = Field(default=None, gt=0, le=300)
 
 
 def _job_output_path(job_id: str) -> Path:
@@ -90,15 +89,19 @@ def get_animation_styles() -> dict[str, Any]:
 @router.get("/animation/status")
 def get_animation_status() -> dict[str, Any]:
     ready = animation_local_model.is_model_installed()
+    template_provider = {
+        "id": animation_local_model.PROVIDER_ID,
+        "name": animation_local_model.DISPLAY_NAME,
+        "local": True,
+        "ready": ready,
+        "reason": None if ready else "Download the local animation planner model from Settings > Models > LLM.",
+    }
+    wan_info = animation_local_model.wan_status()
     return {
         "renderer": renderer_status(),
-        "provider": {
-            "id": animation_local_model.PROVIDER_ID,
-            "name": animation_local_model.DISPLAY_NAME,
-            "local": True,
-            "ready": ready,
-            "reason": None if ready else "Download the local animation planner model from Settings > Models > LLM.",
-        },
+        "wan_renderer": wan_renderer_status(),
+        "provider": template_provider,
+        "providers": [template_provider, wan_info],
     }
 
 
@@ -146,15 +149,58 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
     prompt = req.prompt.strip()
     if not prompt:
         raise HTTPException(status_code=422, detail="Enter a story prompt.")
+    use_wan = (
+        req.model_id == animation_local_model.WAN_PROVIDER_ID
+        or req.confirmed_provider_id == animation_local_model.WAN_PROVIDER_ID
+    )
     try:
         style = resolve_style(req.style_id)
         if not style.supported:
             raise ValueError("This animation style is not available for generation yet.")
-        renderer_environment()
+        if use_wan:
+            wan_renderer_environment()
+        else:
+            renderer_environment()
     except ValueError as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
     except RendererUnavailable as exc:
         raise HTTPException(status_code=501, detail=str(exc)) from exc
+
+    if use_wan:
+        if req.confirmed_provider_id != animation_local_model.WAN_PROVIDER_ID:
+            raise HTTPException(
+                status_code=409,
+                detail="The local animation backend changed. Review it before generating.",
+            )
+        active_quant = req.quant or animation_local_model.DEFAULT_WAN_QUANT
+        if active_quant not in animation_local_model.WAN_QUANT_SPECS:
+            raise HTTPException(status_code=422, detail=f"Unsupported Wan 2.1 quantization: {active_quant}")
+        if not animation_local_model.is_wan_installed(active_quant):
+            raise HTTPException(
+                status_code=409,
+                detail=f"Wan 2.1 ({active_quant}) local weights are not installed.",
+            )
+        job_id = f"animation_{uuid.uuid4().hex}"
+        await task_manager.add_task(
+            job_id,
+            "animation_generate",
+            generate_animation,
+            job_id,
+            style.id,
+            prompt,
+            animation_local_model.WAN_PROVIDER_ID,
+            task_manager,
+            target_duration=req.target_duration,
+            model_id=animation_local_model.WAN_PROVIDER_ID,
+            quant=active_quant,
+            meta={
+                "style_id": style.id,
+                "prompt": prompt,
+                "model_id": animation_local_model.WAN_PROVIDER_ID,
+                "quant": active_quant,
+            },
+        )
+        return {"task_id": job_id}
 
     if not animation_local_model.is_model_installed():
         raise HTTPException(
@@ -181,6 +227,11 @@ async def start_animation_generation(req: AnimationGenerateRequest) -> dict[str,
         meta={"style_id": style.id, "prompt": prompt},
     )
     return {"task_id": job_id}
+
+
+@router.post("/animation/wan/unload")
+def unload_wan_model() -> dict[str, bool]:
+    return {"unloaded": animation_local_model.unload_wan_pipeline()}
 
 
 @router.get("/animation/jobs")

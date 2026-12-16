@@ -1,13 +1,20 @@
 """In-process local language model used to plan template-backed animations."""
 from __future__ import annotations
 
+import gc
+import os
 import threading
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from core.config import DATA_DIR
+from services import local_model_paths, memory_budget
 from services.hf_revisions import revision_for
 from services.model_catalogue import (
     KNOWN_MODELS,
+    WAN_2_1_MODEL_ID,
+    WAN_2_1_QUANTS,
     _snapshot_dirs,
     model_key,
     snapshot_is_complete,
@@ -112,3 +119,323 @@ def generate_completion(
         generated = model.generate(**inputs, **options)
     input_length = inputs["input_ids"].shape[-1]
     return tokenizer.decode(generated[0, input_length:], skip_special_tokens=True).strip()
+
+
+# ── Wan 2.1 (1.3B) GGUF local video-diffusion backend ──────────────────────
+
+WAN_PROVIDER_ID = WAN_2_1_MODEL_ID
+WAN_DISPLAY_NAME = "Wan 2.1 (1.3B GGUF)"
+WAN_QUANTS = WAN_2_1_QUANTS
+DEFAULT_WAN_QUANT = "Q4_K_M"
+WAN_REPO_ID = "samuelchristlie/Wan2.1-T2V-1.3B-GGUF"
+WAN_ARTIFACTS_REPO_ID = "Comfy-Org/Wan_2.1_ComfyUI_repackaged"
+WAN_TEXT_ENCODER_FILE = "umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+WAN_VAE_FILE = "wan_2.1_vae.safetensors"
+
+WAN_QUANT_SPECS: dict[str, dict[str, Any]] = {
+    "Q4_K_M": {
+        "file": "Wan2.1-T2V-1.3B-Q4_K_M.gguf",
+        "size_gb": 4.8,
+        "vram_gb": 6.0,
+        "ram_gb": 12.0,
+    },
+    "Q5_K_M": {
+        "file": "Wan2.1-T2V-1.3B-Q5_K_M.gguf",
+        "size_gb": 5.0,
+        "vram_gb": 6.5,
+        "ram_gb": 12.0,
+    },
+}
+
+_WAN_LOCK = threading.Lock()
+_WAN_LOADED: dict[str, Any] | None = None
+
+
+@dataclass(frozen=True)
+class WanModelBundle:
+    quant: str
+    model_path: Path
+    text_encoder_path: Path | None
+    vae_path: Path | None
+    root_dir: Path
+    source: str  # "local_dir" | "hf_cache"
+
+
+def wan_models_dir() -> Path:
+    """Return the configured local directory for Wan 2.1 GGUF weights."""
+    env_dir = os.environ.get("ANIMESTUDIO_WAN_MODEL", "").strip()
+    if env_dir:
+        return Path(env_dir)
+    configured = local_model_paths.get("animation", WAN_PROVIDER_ID)
+    if configured:
+        return Path(configured)
+    return Path(DATA_DIR) / "models" / WAN_PROVIDER_ID
+
+
+def _find_file_under(root: Path, filename: str) -> Path | None:
+    if not root.is_dir():
+        return None
+    direct = root / filename
+    if direct.is_file():
+        return direct
+    for candidate in root.rglob(filename):
+        if candidate.is_file():
+            return candidate
+    return None
+
+
+def _discover_artifacts(local_root: Path) -> tuple[Path | None, Path | None]:
+    text_encoder = _find_file_under(local_root, WAN_TEXT_ENCODER_FILE)
+    vae = _find_file_under(local_root, WAN_VAE_FILE)
+    if text_encoder is None or vae is None:
+        for snap in _snapshot_dirs(WAN_ARTIFACTS_REPO_ID):
+            snap_path = Path(snap)
+            if text_encoder is None:
+                text_encoder = _find_file_under(snap_path, WAN_TEXT_ENCODER_FILE)
+            if vae is None:
+                vae = _find_file_under(snap_path, WAN_VAE_FILE)
+    return text_encoder, vae
+
+
+def discover_wan_model(quant: str | None = None) -> WanModelBundle | None:
+    """Discover a local Wan 2.1 GGUF bundle without contacting the network."""
+    target_quants = (quant,) if quant else WAN_QUANTS
+    local_root = wan_models_dir()
+    for q in target_quants:
+        spec = WAN_QUANT_SPECS.get(q)
+        if spec is None:
+            continue
+        model_file = _find_file_under(local_root, spec["file"])
+        if model_file is not None:
+            te_path, vae_path = _discover_artifacts(local_root)
+            return WanModelBundle(
+                quant=q,
+                model_path=model_file,
+                text_encoder_path=te_path,
+                vae_path=vae_path,
+                root_dir=local_root,
+                source="local_dir",
+            )
+    for q in target_quants:
+        spec = WAN_QUANT_SPECS.get(q)
+        if spec is None:
+            continue
+        for snap in _snapshot_dirs(WAN_REPO_ID):
+            snap_path = Path(snap)
+            model_file = _find_file_under(snap_path, spec["file"])
+            if model_file is not None:
+                te_path, vae_path = _discover_artifacts(snap_path)
+                return WanModelBundle(
+                    quant=q,
+                    model_path=model_file,
+                    text_encoder_path=te_path,
+                    vae_path=vae_path,
+                    root_dir=snap_path,
+                    source="hf_cache",
+                )
+    return None
+
+
+def verify_wan_bundle(bundle: WanModelBundle) -> tuple[bool, str | None]:
+    """Verify GGUF magic header and required companion artifacts."""
+    if not bundle.model_path.is_file() or bundle.model_path.stat().st_size <= 0:
+        return False, f"Missing or empty GGUF weights: {bundle.model_path.name}"
+    try:
+        with bundle.model_path.open("rb") as fh:
+            magic = fh.read(4)
+        if magic != b"GGUF":
+            return False, f"Invalid GGUF header in {bundle.model_path.name}"
+    except OSError as exc:
+        return False, f"Could not read {bundle.model_path.name}: {exc}"
+    if bundle.text_encoder_path is None or not bundle.text_encoder_path.is_file():
+        return False, f"Missing text encoder artifact ({WAN_TEXT_ENCODER_FILE})"
+    if bundle.text_encoder_path.stat().st_size <= 0:
+        return False, f"Empty text encoder artifact ({WAN_TEXT_ENCODER_FILE})"
+    if bundle.vae_path is None or not bundle.vae_path.is_file():
+        return False, f"Missing VAE artifact ({WAN_VAE_FILE})"
+    if bundle.vae_path.stat().st_size <= 0:
+        return False, f"Empty VAE artifact ({WAN_VAE_FILE})"
+    return True, None
+
+
+def is_wan_installed(quant: str | None = None) -> bool:
+    bundle = discover_wan_model(quant)
+    if bundle is None:
+        return False
+    ok, _reason = verify_wan_bundle(bundle)
+    return ok
+
+
+def wan_status(quant: str | None = None) -> dict[str, Any]:
+    """Return installation, quant, and memory preflight status for Wan 2.1 GGUF."""
+    active_quant = quant if quant in WAN_QUANT_SPECS else DEFAULT_WAN_QUANT
+    spec = WAN_QUANT_SPECS[active_quant]
+    installed_quants: list[str] = []
+    missing_reason: str | None = None
+
+    for q in WAN_QUANTS:
+        bundle = discover_wan_model(q)
+        if bundle is not None:
+            ok, reason = verify_wan_bundle(bundle)
+            if ok:
+                installed_quants.append(q)
+            elif q == active_quant:
+                missing_reason = reason
+
+    if active_quant not in installed_quants and missing_reason is None:
+        missing_reason = (
+            f"Place {spec['file']}, {WAN_TEXT_ENCODER_FILE}, and {WAN_VAE_FILE} "
+            f"in {wan_models_dir()}."
+        )
+
+    preflight = memory_budget.preflight_video_memory(
+        required_vram_gb=spec["vram_gb"],
+        required_ram_gb=spec["ram_gb"],
+    )
+    return {
+        "id": WAN_PROVIDER_ID,
+        "name": WAN_DISPLAY_NAME,
+        "local": True,
+        "ready": bool(installed_quants) and (quant is None or active_quant in installed_quants),
+        "selected_quant": active_quant if active_quant in installed_quants else (installed_quants[0] if installed_quants else active_quant),
+        "installed_quants": installed_quants,
+        "quants": [
+            {
+                "quant": q,
+                "file": q_spec["file"],
+                "size_gb": q_spec["size_gb"],
+                "installed": q in installed_quants,
+            }
+            for q, q_spec in WAN_QUANT_SPECS.items()
+        ],
+        "models_dir": str(wan_models_dir()),
+        "loaded": _WAN_LOADED is not None,
+        "reason": None if installed_quants else missing_reason,
+        "memory_preflight": preflight,
+    }
+
+
+def _create_wan_pipeline(bundle: WanModelBundle) -> Any:
+    """Instantiate the local Wan 2.1 GGUF diffusion pipeline without network access."""
+    import torch
+    from diffusers import GGUFQuantizationConfig, WanPipeline, WanTransformer3DModel
+
+    device = (
+        "cuda"
+        if torch.cuda.is_available()
+        else ("mps" if torch.backends.mps.is_available() else "cpu")
+    )
+    dtype = torch.bfloat16 if device != "cpu" else torch.float32
+    transformer = WanTransformer3DModel.from_single_file(
+        str(bundle.model_path),
+        quantization_config=GGUFQuantizationConfig(compute_dtype=dtype),
+        torch_dtype=dtype,
+        local_files_only=True,
+    )
+    pipe = WanPipeline.from_single_file(
+        str(bundle.vae_path),
+        transformer=transformer,
+        torch_dtype=dtype,
+        local_files_only=True,
+    )
+    if device == "cuda":
+        pipe.enable_model_cpu_offload()
+    else:
+        pipe.to(device)
+    return pipe
+
+
+def load_wan_pipeline(quant: str = DEFAULT_WAN_QUANT) -> dict[str, Any]:
+    """Discover, verify, and load local Wan 2.1 GGUF weights into memory."""
+    global _WAN_LOADED
+    if quant not in WAN_QUANT_SPECS:
+        raise ValueError(f"Unsupported Wan 2.1 quantization: {quant!r}")
+    with _WAN_LOCK:
+        if _WAN_LOADED is not None and _WAN_LOADED.get("quant") == quant:
+            return _WAN_LOADED
+        if _WAN_LOADED is not None:
+            _WAN_LOADED = None
+            gc.collect()
+
+        bundle = discover_wan_model(quant)
+        if bundle is None:
+            raise RuntimeError(
+                f"Wan 2.1 ({quant}) weights were not found in {wan_models_dir()}."
+            )
+        ok, reason = verify_wan_bundle(bundle)
+        if not ok:
+            raise RuntimeError(reason or "Wan 2.1 GGUF bundle verification failed.")
+
+        spec = WAN_QUANT_SPECS[quant]
+        memory_budget.log_if_low(f"Wan 2.1 ({quant})", headroom_gb=spec["vram_gb"])
+
+        try:
+            pipeline = _create_wan_pipeline(bundle)
+        except ImportError as exc:
+            raise RuntimeError(
+                "Local Wan 2.1 GGUF runtime requires diffusers with GGUF support and torch."
+            ) from exc
+
+        _WAN_LOADED = {
+            "quant": quant,
+            "bundle": bundle,
+            "pipeline": pipeline,
+        }
+        return _WAN_LOADED
+
+
+def unload_wan_pipeline() -> bool:
+    """Unload the cached Wan 2.1 GGUF pipeline and reclaim memory."""
+    global _WAN_LOADED
+    with _WAN_LOCK:
+        if _WAN_LOADED is None:
+            return False
+        _WAN_LOADED = None
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+    return True
+
+
+def generate_wan_video(
+    prompt: str,
+    output_path: Path,
+    *,
+    style_id: str | None = None,
+    quant: str = DEFAULT_WAN_QUANT,
+    width: int = 832,
+    height: int = 480,
+    num_frames: int = 81,
+    fps: int = 16,
+    seed: int | None = None,
+) -> Path:
+    """Generate a 480p fluid-motion video clip locally via Wan 2.1 GGUF."""
+    loaded = load_wan_pipeline(quant)
+    pipeline = loaded["pipeline"]
+    styled_prompt = prompt.strip()
+    if style_id:
+        styled_prompt = f"[{style_id} style, fluid motion, high detail] {styled_prompt}"
+
+    import torch
+    from diffusers.utils import export_to_video
+
+    generator = None
+    if seed is not None:
+        generator = torch.Generator().manual_seed(seed)
+
+    result = pipeline(
+        prompt=styled_prompt,
+        height=height,
+        width=width,
+        num_frames=num_frames,
+        generator=generator,
+    )
+    frames = result.frames[0]
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    export_to_video(frames, str(output_path), fps=fps)
+    return output_path

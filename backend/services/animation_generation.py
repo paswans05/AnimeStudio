@@ -14,11 +14,16 @@ from typing import Any, AsyncIterator
 
 from core.config import DATA_DIR
 from core.contained_subprocess import spawn_owned
-from services.animation_renderer import renderer_environment
+from services.animation_renderer import (
+    composite_wan_video,
+    renderer_environment,
+    wan_renderer_environment,
+)
 from services.animation_styles import (
     builder_path,
     decode_planner_reply,
     public_fields,
+    resolve_style,
     template_duration,
     validate_spec,
 )
@@ -88,6 +93,93 @@ def _planner_prompt(style_id: str, prompt: str) -> str:
     )
 
 
+async def _generate_wan_animation(
+    job_id: str,
+    style_id: str,
+    prompt: str,
+    task_manager: Any,
+    *,
+    quant: str | None = None,
+    target_duration: float | None = None,
+    audio_path: str | None = None,
+    subtitle_path: str | None = None,
+) -> AsyncIterator[str]:
+    """Generate a 480p fluid-motion clip via local Wan 2.1 GGUF and composite via FFmpeg."""
+    from services import animation_local_model
+
+    style = resolve_style(style_id)
+    active_quant = quant or animation_local_model.DEFAULT_WAN_QUANT
+    ffmpeg_bin = wan_renderer_environment()
+
+    yield _event({
+        "type": "progress",
+        "stage": "planning",
+        "percent": 10,
+        "detail": f"Loading Wan 2.1 ({active_quant})",
+    })
+    if task_manager.is_cancelled(job_id):
+        yield _event({"type": "progress", "stage": "cancelled"})
+        return
+
+    job_dir = Path(DATA_DIR) / "animations" / job_id
+    job_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = job_dir / "wan_raw.mp4"
+    video_path = job_dir / "output.mp4"
+    num_frames = 81
+    fps = 16
+    raw_duration = num_frames / fps
+
+    yield _event({
+        "type": "progress",
+        "stage": "rendering",
+        "percent": 30,
+        "detail": f"Generating 480p clip ({style.name})",
+    })
+    await asyncio.to_thread(
+        animation_local_model.generate_wan_video,
+        prompt,
+        raw_path,
+        style_id=style.id,
+        quant=active_quant,
+        width=832,
+        height=480,
+        num_frames=num_frames,
+        fps=fps,
+    )
+    if task_manager.is_cancelled(job_id):
+        yield _event({"type": "progress", "stage": "cancelled"})
+        return
+
+    yield _event({
+        "type": "progress",
+        "stage": "finalizing",
+        "percent": 85,
+        "detail": "Compositing 480p output with FFmpeg",
+    })
+    await asyncio.to_thread(
+        composite_wan_video,
+        ffmpeg_bin,
+        raw_path,
+        video_path,
+        width=832,
+        height=480,
+        target_duration=target_duration,
+        source_duration=raw_duration,
+        audio_path=Path(audio_path) if audio_path else None,
+        subtitle_path=Path(subtitle_path) if subtitle_path else None,
+    )
+    final_duration = target_duration if (target_duration and target_duration > 0) else raw_duration
+    yield _event({
+        "type": "done",
+        "style_id": style.id,
+        "model_id": animation_local_model.WAN_PROVIDER_ID,
+        "quant": active_quant,
+        "duration": round(final_duration, 2),
+        "storyboard": [],
+        "video_url": f"/animation/jobs/{job_id}/video",
+    })
+
+
 async def generate_animation(
     job_id: str,
     style_id: str,
@@ -96,15 +188,35 @@ async def generate_animation(
     task_manager: Any,
     sample_fields: dict[str, Any] | None = None,
     target_duration: float | None = None,
+    model_id: str | None = None,
+    quant: str | None = None,
+    audio_path: str | None = None,
+    subtitle_path: str | None = None,
 ) -> AsyncIterator[str]:
     """Plan a story or render a template sample, then create a local MP4."""
     process: Any | None = None
     output_thread: threading.Thread | None = None
     try:
         if sample_fields is None:
+            from services import animation_local_model
+
+            if model_id == animation_local_model.WAN_PROVIDER_ID or provider_id == animation_local_model.WAN_PROVIDER_ID:
+                if not prompt:
+                    raise RuntimeError("Animation generation needs a prompt.")
+                async for item in _generate_wan_animation(
+                    job_id,
+                    style_id,
+                    prompt,
+                    task_manager,
+                    quant=quant,
+                    target_duration=target_duration,
+                    audio_path=audio_path,
+                    subtitle_path=subtitle_path,
+                ):
+                    yield item
+                return
             if not prompt or not provider_id:
                 raise RuntimeError("Animation generation needs a prompt and the local planner.")
-            from services import animation_local_model
 
             if provider_id != animation_local_model.PROVIDER_ID:
                 raise RuntimeError("The local animation planner changed. Start the job again.")

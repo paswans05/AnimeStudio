@@ -3,6 +3,13 @@ import { DownloadIcon, FilmIcon, LoaderCircleIcon, PlayIcon, WandSparklesIcon } 
 import { useTranslation } from 'react-i18next';
 import { Link } from '@tanstack/react-router';
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import {
   animationVideoUrl,
@@ -53,6 +60,8 @@ export function AnimationPage() {
   const [status, setStatus] = useState<AnimationStatus | null>(null);
   const [jobs, setJobs] = useState<AnimationJob[]>([]);
   const [selectedStyleId, setSelectedStyleId] = useState('');
+  const [selectedProviderId, setSelectedProviderId] = useState('');
+  const [selectedQuant, setSelectedQuant] = useState('Q4_K_M');
   const [prompt, setPrompt] = useState('');
   const [activeJobId, setActiveJobId] = useState<string | null>(null);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
@@ -82,6 +91,12 @@ export function AnimationPage() {
         setStatus(animationStatus);
         setJobs(history);
         setSelectedStyleId(styleList.find((style) => style.supported)?.id ?? '');
+        const defaultProvider = animationStatus.provider.id ?? '';
+        setSelectedProviderId(defaultProvider);
+        const wanProvider = animationStatus.providers?.find(
+          (item) => item.id === 'wan-2.1-1.3b-gguf',
+        );
+        if (wanProvider?.selected_quant) setSelectedQuant(wanProvider.selected_quant);
       })
       .catch(() => {
         if (!controller.signal.aborted) setError(true);
@@ -149,8 +164,22 @@ export function AnimationPage() {
     }
   };
 
+  const activeProvider = useMemo(() => {
+    const providers = status?.providers;
+    if (providers && providers.length > 0) {
+      return (
+        providers.find((item) => item.id === selectedProviderId) ??
+        status?.provider ??
+        null
+      );
+    }
+    return status?.provider ?? null;
+  }, [selectedProviderId, status]);
+
+  const isWanSelected = activeProvider?.id === 'wan-2.1-1.3b-gguf';
+
   const startGeneration = async () => {
-    const provider = status?.provider;
+    const provider = activeProvider;
     if (!selectedStyle?.supported || !provider?.ready || !provider.id || !prompt.trim()) return;
     setVideoUrl(null);
     setStoryboard([]);
@@ -165,6 +194,7 @@ export function AnimationPage() {
           style_id: selectedStyle.id,
           prompt: prompt.trim(),
           confirmed_provider_id: provider.id,
+          ...(isWanSelected ? { model_id: provider.id, quant: selectedQuant } : {}),
         }),
       );
     } catch {
@@ -190,10 +220,12 @@ export function AnimationPage() {
     setError(false);
   };
 
-  const isReady = Boolean(status?.renderer.available);
+  const isReady = isWanSelected
+    ? Boolean(status?.wan_renderer?.available ?? status?.renderer.available)
+    : Boolean(status?.renderer.available);
   const canGenerate =
     isReady &&
-    Boolean(status?.provider.ready) &&
+    Boolean(activeProvider?.ready) &&
     Boolean(selectedStyle?.supported) &&
     Boolean(prompt.trim()) &&
     !busy;
@@ -221,9 +253,12 @@ export function AnimationPage() {
           <p className="mt-1 text-muted-foreground">{t('animationGeneration.rendererSetup')}</p>
         </div>
       )}
-      {status && !status.provider.ready && (
+      {status && !activeProvider?.ready && (
         <div role="status" className="rounded-lg border border-border bg-muted/40 p-3 text-sm">
           <p className="font-medium">{t('settings.llmskills_needs_setup')}</p>
+          {activeProvider?.reason && (
+            <p className="mt-1 text-muted-foreground">{activeProvider.reason}</p>
+          )}
           <Link
             to="/settings/models/$family"
             params={{ family: 'llm' }}
@@ -331,14 +366,63 @@ export function AnimationPage() {
               rows={5}
               disabled={busy}
             />
+            {status?.providers && status.providers.length > 1 && (
+              <div className="flex flex-wrap items-center gap-2">
+                <Select
+                  value={activeProvider?.id ?? ''}
+                  disabled={busy}
+                  onValueChange={(value) => {
+                    if (typeof value === 'string') setSelectedProviderId(value);
+                  }}
+                >
+                  <SelectTrigger aria-label={t('modelSettings.models')}>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {status.providers.map((item) =>
+                      item.id ? (
+                        <SelectItem key={item.id} value={item.id}>
+                          {item.name ?? item.id}
+                        </SelectItem>
+                      ) : null,
+                    )}
+                  </SelectContent>
+                </Select>
+                {isWanSelected && activeProvider?.quants && (
+                  <Select
+                    value={selectedQuant}
+                    disabled={busy}
+                    onValueChange={(value) => {
+                      if (typeof value === 'string') setSelectedQuant(value);
+                    }}
+                  >
+                    <SelectTrigger aria-label={t('ggufQuant.label')}>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {activeProvider.quants.map((q) => (
+                        <SelectItem key={q.quant} value={q.quant}>
+                          {q.quant} ({q.size_gb} GB)
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                )}
+              </div>
+            )}
             <p className="text-sm text-muted-foreground">
               {t('animationGeneration.templateNote')}
             </p>
-            {status?.provider.ready && status.provider.name && (
+            {activeProvider?.ready && activeProvider.name && (
               <p className="text-sm text-muted-foreground" role="note">
                 {t('animationGeneration.providerNotice', {
-                  provider: status.provider.name,
+                  provider: activeProvider.name,
                 })}
+              </p>
+            )}
+            {isWanSelected && activeProvider?.memory_preflight?.warning && (
+              <p className="text-xs text-amber-600 dark:text-amber-400" role="note">
+                {activeProvider.memory_preflight.warning}
               </p>
             )}
             <div className="flex flex-wrap items-center gap-2">

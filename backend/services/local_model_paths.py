@@ -11,8 +11,12 @@ from core import prefs
 from core.path_authorization import LocalModelSelection
 
 PREF_KEY = "engine_local_model_paths"
-SUPPORTED = {"tts": {"omnivoice", "mlx-audio"}}
-ENV_KEYS = {"omnivoice": "OMNIVOICE_MODEL", "mlx-audio": "OMNIVOICE_MLX_AUDIO_MODEL"}
+SUPPORTED = {"tts": {"omnivoice", "mlx-audio"}, "animation": {"wan-2.1-1.3b-gguf"}}
+ENV_KEYS = {
+    "omnivoice": "OMNIVOICE_MODEL",
+    "mlx-audio": "OMNIVOICE_MLX_AUDIO_MODEL",
+    "wan-2.1-1.3b-gguf": "ANIMESTUDIO_WAN_MODEL",
+}
 
 
 class LocalModelError(ValueError):
@@ -132,6 +136,16 @@ def validate(family: str, engine_id: str, raw_path: str, *, _budget: dict | None
             path = Path(os.path.realpath(os.path.expanduser(raw_path)))
         if not path.is_dir():
             raise LocalModelError("The selected local model folder does not exist")
+        if engine_id == "wan-2.1-1.3b-gguf":
+            files = (
+                [Path(entry.path) for entry in _scan(path, _budget)]
+                if _budget is not None
+                else list(path.glob("*.gguf"))
+            )
+            ggufs = [_safe_asset(p) for p in files if p.name.endswith(".gguf")]
+            if not any(p.is_file() and p.stat().st_size > 0 for p in ggufs):
+                raise LocalModelError("The selected local Wan 2.1 folder has no valid .gguf weights")
+            return str(path)
         metadata = _metadata(path, budget=_budget)
         if engine_id == "omnivoice":
             if metadata.get("model_type") != "omnivoice" or not isinstance(metadata.get("llm_config"), dict):

@@ -38,3 +38,43 @@ def test_renderer_status_explains_missing_prerequisites(monkeypatch):
         "reason": "Install a browser.",
         "browser": None,
     }
+
+
+def test_wan_renderer_status_and_composite(monkeypatch, tmp_path):
+    ffmpeg = tmp_path / "ffmpeg"
+    ffmpeg.write_bytes(b"ffmpeg")
+    monkeypatch.setattr(animation_renderer, "find_ffmpeg", lambda: str(ffmpeg))
+    assert animation_renderer.wan_renderer_status() == {
+        "available": True,
+        "reason": None,
+        "ffmpeg": "ffmpeg",
+    }
+
+    raw = tmp_path / "raw.mp4"
+    raw.write_bytes(b"raw")
+    audio = tmp_path / "voice.wav"
+    audio.write_bytes(b"wav")
+    subs = tmp_path / "captions.srt"
+    subs.write_text("1\n00:00:00,000 --> 00:00:01,000\nHi\n", encoding="utf-8")
+    out = tmp_path / "out.mp4"
+    recorded = {}
+
+    def fake_run(cmd, **_kwargs):
+        recorded["cmd"] = cmd
+        out.write_bytes(b"mp4")
+        return type("Proc", (), {"returncode": 0, "stderr": ""})()
+
+    monkeypatch.setattr(animation_renderer.subprocess, "run", fake_run)
+    result = animation_renderer.composite_wan_video(
+        str(ffmpeg),
+        raw,
+        out,
+        target_duration=4.0,
+        source_duration=5.0,
+        audio_path=audio,
+        subtitle_path=subs,
+    )
+    assert result == out
+    assert "-c:a" in recorded["cmd"]
+    assert "aac" in recorded["cmd"]
+    assert any("subtitles=" in arg for arg in recorded["cmd"])
