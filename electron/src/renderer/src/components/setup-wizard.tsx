@@ -54,6 +54,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
   const advanced = step === 3 ? dictationSetup : setupAdvanced;
   const setAdvanced = step === 3 ? setDictationSetup : setSetupAdvanced;
   const [family, setFamily] = useState<ModelFamily>('tts');
+  const [packTab, setPackTab] = useState<'tuned' | 'video'>('tuned');
   const [consentRequired, setConsentRequired] = useState<boolean>();
   const [accountChoiceRequired, setAccountChoiceRequired] = useState<boolean>();
   const accountOptions = useRef<HTMLDivElement>(null);
@@ -140,14 +141,36 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
                   <h2 className="min-w-0 flex-1 hyphens-auto text-lg font-semibold [overflow-wrap:anywhere]">
                     {t(steps[step])}
                   </h2>
-                  <Button
-                    className="h-auto min-h-8 max-w-full whitespace-normal py-1.5"
-                    variant={advanced ? 'secondary' : 'outline'}
-                    aria-pressed={advanced}
-                    onClick={() => setAdvanced((value) => !value)}
-                  >
-                    {t('dub.advanced')}
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    {step === 1 && (
+                      <div role="group" aria-label={t('models.pack_title')} className="flex flex-wrap items-center gap-1.5">
+                        <Button
+                          className="h-auto min-h-8 whitespace-normal py-1.5"
+                          variant={packTab === 'tuned' ? 'secondary' : 'outline'}
+                          aria-pressed={packTab === 'tuned'}
+                          onClick={() => setPackTab('tuned')}
+                        >
+                          {t('models.pack_tuned')}
+                        </Button>
+                        <Button
+                          className="h-auto min-h-8 whitespace-normal py-1.5"
+                          variant={packTab === 'video' ? 'secondary' : 'outline'}
+                          aria-pressed={packTab === 'video'}
+                          onClick={() => setPackTab('video')}
+                        >
+                          {t('engineSidebar.video')}
+                        </Button>
+                      </div>
+                    )}
+                    <Button
+                      className="h-auto min-h-8 max-w-full whitespace-normal py-1.5"
+                      variant={advanced ? 'secondary' : 'outline'}
+                      aria-pressed={advanced}
+                      onClick={() => setAdvanced((value) => !value)}
+                    >
+                      {t('dub.advanced')}
+                    </Button>
+                  </div>
                 </div>
                 {advanced && (
                   <div
@@ -184,8 +207,11 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
                 )}
                 {step === 1 && (
                   <>
-                    <PerformanceModelPacks compact={!advanced} />
-                    <VideoModelPacks />
+                    {packTab === 'tuned' ? (
+                      <PerformanceModelPacks compact={!advanced} />
+                    ) : (
+                      <VideoModelPacks />
+                    )}
                     {advanced && (
                       <div className="space-y-4">
                         <ModelLibrary />

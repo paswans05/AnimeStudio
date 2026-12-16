@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modellcsomagok",
     "pack_for": "Hangolás {{device}}",
+    "pack_tuned": "Hangolt",
     "pack_video_for": "Videó ehhez: {{device}}",
     "pack_desc": "Válassz egy szintet, nézd meg a helyi modelleket és a lemezhasználatot, majd telepítsd és aktiváld a készletet egy lépésben.A Diarisation és a LLM továbbra is explicit választások maradnak.",
     "pack_download": "{{size}} GB Letöltés",

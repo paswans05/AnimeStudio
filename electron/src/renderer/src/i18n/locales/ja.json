@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "モデルパック",
     "pack_for": "{{device}} 向けに最適化",
+    "pack_tuned": "最適化",
     "pack_video_for": "{{device}} 向け動画",
     "pack_desc": "レベルを選び、ローカルモデルとディスク使用量を確認して、セットを一度にインストールして有効化します。話者分離と LLM は個別に選択します。",
     "pack_download": "ダウンロード {{size}} GB",

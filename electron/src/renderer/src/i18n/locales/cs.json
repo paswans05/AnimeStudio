@@ -2455,6 +2455,7 @@
   "models": {
     "pack_title": "Modelové balíčky",
     "pack_for": "Vyladěno pro {{device}}",
+    "pack_tuned": "Vyladěno",
     "pack_video_for": "Video pro {{device}}",
     "pack_desc": "Vyberte si úroveň, prohlédněte si její lokální modely a využití disku, pak nainstalujte a aktivujte sadu v jednom kroku. Diarisation a LLM zůstávají explicitní volby.",
     "pack_download": "{{size}} GB ke stažení",

@@ -2267,6 +2267,7 @@
   "models": {
     "pack_title": "Pakiety modeli",
     "pack_for": "Dostosowano do {{device}}",
+    "pack_tuned": "Dostosowane",
     "pack_video_for": "Wideo dla {{device}}",
     "pack_desc": "Wybierz poziom, sprawdź lokalne modele i użycie dysku, a następnie zainstaluj i aktywuj zestaw w jednym kroku. Diarizacja i LLM pozostają osobnymi opcjami.",
     "pack_download": "{{size}} GB do pobrania",

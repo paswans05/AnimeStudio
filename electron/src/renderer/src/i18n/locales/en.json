@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Model packs",
     "pack_for": "Tuned for {{device}}",
+    "pack_tuned": "Tuned",
     "pack_video_for": "Video for {{device}}",
     "pack_desc": "Choose a tier, review its local models and disk use, then install and activate the set in one step. Diarisation and LLM remain explicit choices.",
     "pack_download": "{{size}} GB to download",

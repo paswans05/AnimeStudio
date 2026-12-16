@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "模型套件",
     "pack_for": "已針對 {{device}} 調整",
+    "pack_tuned": "已調校",
     "pack_video_for": "適用於 {{device}} 的影片",
     "pack_desc": "選擇等級，檢視本機模型與磁碟用量，然後一步安裝並啟用整套模型。說話者分離與 LLM 仍需個別選擇。",
     "pack_download": "需下載 {{size}} GB",

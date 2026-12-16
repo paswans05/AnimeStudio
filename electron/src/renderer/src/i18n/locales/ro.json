@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Pachete de model",
     "pack_for": "Reglat pentru {{device}}",
+    "pack_tuned": "Reglat",
     "pack_video_for": "Video pentru {{device}}",
     "pack_desc": "Alegeți un nivel, revizuiți modelele locale și utilizarea discului, apoi instalați și activați setul într-un singur pas. Diarizarea și LLM rămân alegeri explicite.",
     "pack_download": "{{size}} GB pentru a descărca",

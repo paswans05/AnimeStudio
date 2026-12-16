@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modelpakker",
     "pack_for": "Indstillet til {{device}}",
+    "pack_tuned": "Indstillet",
     "pack_video_for": "Video til {{device}}",
     "pack_desc": "Vælg et niveau, gennemgå dets lokale modeller og diskbrug, installer og aktivér derefter sættet i ét trin. Diarisation og LLM forbliver eksplicitte valg.",
     "pack_download": "{{size}} GB til download",

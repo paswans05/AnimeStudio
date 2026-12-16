@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mudelpaketid",
     "pack_for": "Häälitatud {{device}}",
+    "pack_tuned": "Häälestatud",
     "pack_video_for": "Video {{device}} jaoks",
     "pack_desc": "Vali tasand, vaata üle selle kohalikud mudelid ja ketta kasutamine, seejärel paigalda ja aktiveeri komplekt ühe sammuga. Diarisation ja LLM jäävad otseste valikute hulka.",
     "pack_download": "{{size}} GB allalaadimiseks",

@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mfano vifurushi",
     "pack_for": "Kujifunza kwa ajili ya {{device}}",
+    "pack_tuned": "Iliyoundwa",
     "pack_video_for": "Video kwa {{device}}",
     "pack_desc": "Chagua ngazi, kuangalia upya mifano yake ya ndani na disk matumizi, kisha kufunga na kuanzisha seti katika hatua moja. Diarisation na LLM kubaki chaguzi wazi.",
     "pack_download": "{{size}} GB kupakua",

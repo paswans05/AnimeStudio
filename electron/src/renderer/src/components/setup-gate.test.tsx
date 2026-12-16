@@ -103,7 +103,7 @@ it('requires passing preflight and installed models before completion', async ()
     expect(screen.getByRole('button', { name: 'setup.continue_ok' })).toBeEnabled(),
   );
   fireEvent.click(screen.getByRole('button', { name: 'setup.continue_ok' }));
-  await screen.findByText('Model packs');
+  await screen.findByRole('heading', { name: 'models.pack_title' });
   expect(screen.queryByText('Models')).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'dub.advanced' }));
   expect(screen.getByText('Models')).toBeInTheDocument();
@@ -196,4 +196,28 @@ it('lets a long footer label wrap instead of clipping the Next button', async ()
     const button = screen.getByRole('button', { name });
     expect(button).toHaveClass('whitespace-normal', 'h-auto');
   }
+});
+
+it('shows Tuned and Video toggle buttons next to Advanced on the Model packs step', async () => {
+  mock.ready = false;
+  mock.preflight = { ok: true };
+  mount();
+  await screen.findByText('Preflight');
+  await waitFor(() =>
+    expect(screen.getByRole('button', { name: 'setup.continue_ok' })).toBeEnabled(),
+  );
+  fireEvent.click(screen.getByRole('button', { name: 'setup.continue_ok' }));
+  await screen.findByRole('heading', { name: 'models.pack_title' });
+
+  const tunedBtn = screen.getByRole('button', { name: 'models.pack_tuned' });
+  const videoBtn = screen.getByRole('button', { name: 'engineSidebar.video' });
+  const advBtn = screen.getByRole('button', { name: 'dub.advanced' });
+
+  expect(tunedBtn).toHaveAttribute('aria-pressed', 'true');
+  expect(videoBtn).toHaveAttribute('aria-pressed', 'false');
+  expect(advBtn).toHaveAttribute('aria-pressed', 'false');
+
+  fireEvent.click(videoBtn);
+  expect(videoBtn).toHaveAttribute('aria-pressed', 'true');
+  expect(tunedBtn).toHaveAttribute('aria-pressed', 'false');
 });

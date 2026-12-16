@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Paquets de models",
     "pack_for": "Afinat per a {{device}}",
+    "pack_tuned": "Afinat",
     "pack_video_for": "Vídeo per a {{device}}",
     "pack_desc": "Escolliu un nivell, reviseu els seus models locals i l' ús del disc, llavors instal· leu i activeu el conjunt en un pas. Diarisation i LLM continuen sent opcions explícites.",
     "pack_download": "{{size}} GB per descarregar",

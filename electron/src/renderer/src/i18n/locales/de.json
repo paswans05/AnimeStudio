@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Modellpakete",
     "pack_for": "Abgestimmt auf {{device}}",
+    "pack_tuned": "Abgestimmt",
     "pack_video_for": "Video für {{device}}",
     "pack_desc": "Wähle eine Stufe, prüfe lokale Modelle und Speicherbedarf und installiere und aktiviere das Paket in einem Schritt. Sprechertrennung und LLM bleiben eigene Optionen.",
     "pack_download": "{{size}} GB herunterzuladen",

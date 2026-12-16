@@ -2251,6 +2251,7 @@
   "models": {
     "pack_title": "Pacchetti di modelli",
     "pack_for": "Ottimizzato per {{device}}",
+    "pack_tuned": "Ottimizzato",
     "pack_video_for": "Video per {{device}}",
     "pack_desc": "Scegli un livello, controlla i modelli locali e lo spazio richiesto, quindi installa e attiva il set in un solo passaggio. Diarizzazione e LLM restano scelte separate.",
     "pack_download": "{{size}} GB da scaricare",

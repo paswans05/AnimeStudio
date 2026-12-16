@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modelo ng pack",
     "pack_for": "Tuned para sa {{device}}",
+    "pack_tuned": "Tuned",
     "pack_video_for": "Video para sa {{device}}",
     "pack_desc": "Pumili ng isang antas, suriin ang mga lokal na modelo at disk paggamit, pagkatapos ay i-install at i-activate ang set sa isang hakbang. Diarisation at LLM mananatiling malinaw na mga pagpipilian.",
     "pack_download": "{{size}} GB upang i-download",

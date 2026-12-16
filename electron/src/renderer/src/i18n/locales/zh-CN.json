@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "模型包",
     "pack_for": "已针对 {{device}} 调整",
+    "pack_tuned": "已调优",
     "pack_video_for": "适用于 {{device}} 的视频",
     "pack_desc": "选择档位，查看本地模型和磁盘占用，然后一步安装并启用整套模型。说话人分离和 LLM 仍需单独选择。",
     "pack_download": "需下载 {{size}} GB",

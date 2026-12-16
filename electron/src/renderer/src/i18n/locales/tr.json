@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Model paketleri",
     "pack_for": "{{device}} için ayarlandı",
+    "pack_tuned": "Ayarlı",
     "pack_video_for": "{{device}} için video",
     "pack_desc": "Bir seviye seçin, yerel modelleri ve disk kullanımını inceleyin, ardından paketi tek adımda yükleyip etkinleştirin. Konuşmacı ayırma ve LLM ayrı seçimler olarak kalır.",
     "pack_download": "İndirilecek {{size}} GB",

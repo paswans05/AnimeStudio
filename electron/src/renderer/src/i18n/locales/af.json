@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Model pakkette",
     "pack_for": "Afgestem vir {{device}}",
+    "pack_tuned": "Afgestem",
     "pack_video_for": "Video vir {{device}}",
     "pack_desc": "Kies 'n laag, bekyk sy plaaslike modelle en skyfgebruik, installeer en aktiveer dan die stel in een stap. Diaarisering en LLM bly eksplisiete keuses.",
     "pack_download": "{{size}} GB om af te laai",

@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Modellpaket",
     "pack_for": "Anpassat för {{device}}",
+    "pack_tuned": "Anpassat",
     "pack_video_for": "Video för {{device}}",
     "pack_desc": "Välj en nivå, granska lokala modeller och diskutrymme och installera och aktivera uppsättningen i ett steg. Talarseparering och LLM förblir separata val.",
     "pack_download": "{{size}} GB att hämta",

@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Gói mô hình",
     "pack_for": "Tinh chỉnh cho {{device}}",
+    "pack_tuned": "Tinh chỉnh",
     "pack_video_for": "Video cho {{device}}",
     "pack_desc": "Chọn một mức, xem các mô hình cục bộ và dung lượng đĩa, rồi cài đặt và kích hoạt cả bộ trong một bước. Phân tách người nói và LLM vẫn là lựa chọn riêng.",
     "pack_download": "Cần tải {{size}} GB",

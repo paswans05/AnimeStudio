@@ -191,18 +191,14 @@ export function VideoModelPacks() {
   }
   if (!data?.hardware || !data?.summary) return null;
 
-  const hwSummaryParts = [
-    data.hardware.gpu_model,
-    data.hardware.vram_total_gb != null ? `${data.hardware.vram_total_gb.toFixed(1)} GB VRAM` : null,
-    data.hardware.ram_total_gb != null ? `${data.hardware.ram_total_gb.toFixed(1)} GB RAM` : null,
-  ].filter(Boolean);
+
 
   return (
     <SettingsSection
       collapsible={!packView && !lowDisk}
       defaultOpen
       icon={FilmIcon}
-      title={t('models.pack_video_for', { device: data.hardware.device_label })}
+      title={t('models.pack_title')}
     >
       <div className="space-y-2.5 p-3">
         <div className="flex min-w-0 flex-wrap items-start justify-between gap-3">

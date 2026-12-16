@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Modelpakketten",
     "pack_for": "Afgestemd op {{device}}",
+    "pack_tuned": "Afgestemd",
     "pack_video_for": "Video voor {{device}}",
     "pack_desc": "Kies een niveau, controleer de lokale modellen en schijfruimte en installeer en activeer de set in één stap. Diarisatie en LLM blijven aparte keuzes.",
     "pack_download": "{{size}} GB te downloaden",

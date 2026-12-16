@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Pakej model",
     "pack_for": "Diset untuk {{device}}",
+    "pack_tuned": "Diset",
     "pack_video_for": "Video untuk {{device}}",
     "pack_desc": "Pilih satu aras, semak model setempat dan penggunaan cakera, kemudian pasang dan aktifkan set dalam satu langkah. Diarisasi dan LLM masih pilihan eksplisit.",
     "pack_download": "{{size}} GB untuk muat turun",

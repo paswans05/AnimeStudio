@@ -2251,6 +2251,7 @@
   "models": {
     "pack_title": "Paquetes de modelos",
     "pack_for": "Ajustado para {{device}}",
+    "pack_tuned": "Ajustado",
     "pack_video_for": "Video para {{device}}",
     "pack_desc": "Elige un nivel, revisa sus modelos locales y el espacio necesario, e instala y activa el conjunto en un paso. La diarización y el LLM siguen siendo opciones explícitas.",
     "pack_download": "{{size}} GB por descargar",

@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Paketi modela",
     "pack_for": "Prilagođeno za {{device}}",
+    "pack_tuned": "Prilagođeno",
     "pack_video_for": "Video za {{device}}",
     "pack_desc": "Odaberite razinu, pregledajte lokalne modele i korištenje diskova, zatim instalirajte i aktivirajte skup u jednom koraku. Diarizacija i LLM ostaju eksplicitni odabiri.",
     "pack_download": "{{size}} GB za preuzimanje",

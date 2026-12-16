@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Paket model",
     "pack_for": "Disetel untuk {{device}}",
+    "pack_tuned": "Disetel",
     "pack_video_for": "Video untuk {{device}}",
     "pack_desc": "Pilih tingkat, periksa model lokal dan penggunaan disknya, lalu instal dan aktifkan set dalam satu langkah. Diarisasi dan LLM tetap menjadi pilihan tersendiri.",
     "pack_download": "{{size}} GB untuk diunduh",

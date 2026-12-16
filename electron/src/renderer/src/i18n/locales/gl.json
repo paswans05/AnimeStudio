@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Paquetes de modelos",
     "pack_for": "Sintonizado para {{device}}",
+    "pack_tuned": "Sintonizado",
     "pack_video_for": "Vídeo para {{device}}",
     "pack_desc": "Escolle un nivel, revisa os seus modelos locais e o uso do disco, despois instala e activa o conxunto nun só paso. A diarización e o LLM seguen sendo opcións explícitas.",
     "pack_download": "{{size}} GB para descargar",

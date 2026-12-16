@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mallipaketit",
     "pack_for": "Viritetty {{device}}",
+    "pack_tuned": "Viritetty",
     "pack_video_for": "Video laitteelle {{device}}",
     "pack_desc": "Valitse taso, katso sen paikalliset mallit ja levyn käyttö, asenna ja aktivoi sarja yhdessä vaiheessa. Diarisation ja LLM pysyvät selkeinä valintoina.",
     "pack_download": "{{size}} GB Lataa tästä",
