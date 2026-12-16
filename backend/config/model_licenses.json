@@ -3943,6 +3943,28 @@
       "upstream_access": "not_required",
       "configured_at": "backend/config/models.yaml",
       "notes": "Repackaged umT5-XXL text encoder and Wan 2.1 VAE artifacts for Wan 2.1 1.3B GGUF. Not independently reviewed."
+    },
+    {
+      "id": "Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "license": "Apache-2.0",
+      "commercial_use": false,
+      "review_status": "unreviewed",
+      "credit": "Wan-AI",
+      "source_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "evidence_url": "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B-Diffusers",
+      "revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+      "runtime_revision": "0fad780a534b6463e45facd96134c9f345acfa5b",
+      "runtime_pin_scope": "central",
+      "runtime_pin_source": "backend/services/hf_revisions.py",
+      "component_closure": "incomplete",
+      "commercial_inference": "unknown",
+      "commercial_outputs": "unknown",
+      "documents": [],
+      "artifacts": [],
+      "required_components": [],
+      "upstream_access": "not_required",
+      "configured_at": "backend/config/models.yaml",
+      "notes": "Tokenizer and diffusers config JSONs for Wan 2.1 1.3B. Apache-2.0 upstream; not independently reviewed."
     }
   ],
   "dynamic_assets": [

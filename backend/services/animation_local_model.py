@@ -353,10 +353,90 @@ def wan_status(quant: str | None = None) -> dict[str, Any]:
     }
 
 
+def _ensure_wan_configs(root: Path) -> Path:
+    """Write local Wan 2.1 1.3B transformer and VAE configs so diffusers never hits hf.co."""
+    import json
+
+    cfg_root = root / ".diffusers-config"
+    transformer_dir = cfg_root / "transformer"
+    vae_dir = cfg_root / "vae"
+    transformer_dir.mkdir(parents=True, exist_ok=True)
+    vae_dir.mkdir(parents=True, exist_ok=True)
+
+    transformer_cfg = transformer_dir / "config.json"
+    if not transformer_cfg.is_file():
+        transformer_cfg.write_text(
+            json.dumps(
+                {
+                    "_class_name": "WanTransformer3DModel",
+                    "patch_size": [1, 2, 2],
+                    "num_attention_heads": 12,
+                    "attention_head_dim": 128,
+                    "in_channels": 16,
+                    "out_channels": 16,
+                    "text_dim": 4096,
+                    "freq_dim": 256,
+                    "ffn_dim": 8960,
+                    "num_layers": 30,
+                    "cross_attn_norm": True,
+                    "qk_norm": "rms_norm_across_heads",
+                    "eps": 1e-6,
+                    "rope_max_seq_len": 1024,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    vae_cfg = vae_dir / "config.json"
+    if not vae_cfg.is_file():
+        vae_cfg.write_text(
+            json.dumps(
+                {
+                    "_class_name": "AutoencoderKLWan",
+                    "base_dim": 96,
+                    "z_dim": 16,
+                    "dim_mult": [1, 2, 4, 4],
+                    "num_res_blocks": 2,
+                    "attn_scales": [],
+                    "temperal_downsample": [False, True, True],
+                    "dropout": 0.0,
+                    "in_channels": 3,
+                    "out_channels": 3,
+                    "scale_factor_temporal": 4,
+                    "scale_factor_spatial": 8,
+                },
+                indent=2,
+            ),
+            encoding="utf-8",
+        )
+    return cfg_root
+
+
+def _resolve_wan_tokenizer_dir(bundle: WanModelBundle) -> Path:
+    for candidate in (bundle.root_dir, bundle.root_dir / "tokenizer"):
+        if (candidate / "tokenizer_config.json").is_file() or (candidate / "spiece.model").is_file():
+            return candidate
+    for snap in _snapshot_dirs("Wan-AI/Wan2.1-T2V-1.3B-Diffusers"):
+        tok = Path(snap) / "tokenizer"
+        if (tok / "tokenizer_config.json").is_file() or (tok / "spiece.model").is_file():
+            return tok
+    raise RuntimeError(
+        "Wan 2.1 tokenizer files are missing. Re-install Wan 2.1 1.3B GGUF from Settings > Models > Video."
+    )
+
+
 def _create_wan_pipeline(bundle: WanModelBundle) -> Any:
     """Instantiate the local Wan 2.1 GGUF diffusion pipeline without network access."""
     import torch
-    from diffusers import GGUFQuantizationConfig, WanPipeline, WanTransformer3DModel
+    from diffusers import (
+        AutoencoderKLWan,
+        FlowMatchEulerDiscreteScheduler,
+        GGUFQuantizationConfig,
+        WanPipeline,
+        WanTransformer3DModel,
+    )
+    from safetensors.torch import load_file
+    from transformers import AutoTokenizer, UMT5Config, UMT5EncoderModel
 
     device = (
         "cuda"
@@ -364,17 +444,53 @@ def _create_wan_pipeline(bundle: WanModelBundle) -> Any:
         else ("mps" if torch.backends.mps.is_available() else "cpu")
     )
     dtype = torch.bfloat16 if device != "cpu" else torch.float32
+    cfg_root = _ensure_wan_configs(bundle.root_dir)
     transformer = WanTransformer3DModel.from_single_file(
         str(bundle.model_path),
+        config=str(cfg_root),
+        subfolder="transformer",
         quantization_config=GGUFQuantizationConfig(compute_dtype=dtype),
         torch_dtype=dtype,
         local_files_only=True,
     )
-    pipe = WanPipeline.from_single_file(
+    vae = AutoencoderKLWan.from_single_file(
         str(bundle.vae_path),
-        transformer=transformer,
-        torch_dtype=dtype,
+        config=str(cfg_root),
+        subfolder="vae",
         local_files_only=True,
+    )
+    umt5_config = UMT5Config(
+        vocab_size=256384,
+        d_model=4096,
+        d_kv=64,
+        d_ff=10240,
+        num_layers=24,
+        num_heads=64,
+        relative_attention_num_buckets=32,
+        relative_attention_max_distance=128,
+        dropout_rate=0.1,
+        layer_norm_epsilon=1e-6,
+        feed_forward_proj="gated-gelu",
+        tie_word_embeddings=False,
+    )
+    text_encoder = UMT5EncoderModel(umt5_config)
+    state_dict = load_file(str(bundle.text_encoder_path))
+    text_encoder.load_state_dict(state_dict, strict=False, assign=True)
+    text_encoder = text_encoder.to(dtype=dtype)
+
+    tokenizer_dir = _resolve_wan_tokenizer_dir(bundle)
+    tokenizer = AutoTokenizer.from_pretrained(
+        str(tokenizer_dir),
+        local_files_only=True,
+        trust_remote_code=False,
+    )
+    scheduler = FlowMatchEulerDiscreteScheduler(shift=5.0)
+    pipe = WanPipeline(
+        tokenizer=tokenizer,
+        text_encoder=text_encoder,
+        vae=vae,
+        scheduler=scheduler,
+        transformer=transformer,
     )
     if device == "cuda":
         pipe.enable_model_cpu_offload()
@@ -404,6 +520,16 @@ def load_wan_pipeline(quant: str = DEFAULT_WAN_QUANT) -> dict[str, Any]:
         if not ok:
             raise RuntimeError(reason or "Wan 2.1 GGUF bundle verification failed.")
 
+        # Reclaim VRAM/RAM held by resident TTS or planner models before probing
+        # free memory and loading Wan 2.1.
+        unload_planner_model()
+        try:
+            from services.engine_memory import evict_all_engines_sync
+
+            evict_all_engines_sync()
+        except Exception:
+            pass
+
         spec = WAN_QUANT_SPECS[quant]
         memory_budget.log_if_low(f"Wan 2.1 ({quant})", headroom_gb=spec["vram_gb"])
 
@@ -420,6 +546,24 @@ def load_wan_pipeline(quant: str = DEFAULT_WAN_QUANT) -> dict[str, Any]:
             "pipeline": pipeline,
         }
         return _WAN_LOADED
+
+
+def unload_planner_model() -> bool:
+    """Unload the local Qwen Script & Scene planner to reclaim VRAM/RAM."""
+    global _LOADED
+    with _MODEL_LOCK:
+        if _LOADED is None:
+            return False
+        _LOADED = None
+    gc.collect()
+    try:
+        import torch
+
+        if torch.cuda.is_available():
+            torch.cuda.empty_cache()
+    except Exception:
+        pass
+    return True
 
 
 def unload_wan_pipeline() -> bool:

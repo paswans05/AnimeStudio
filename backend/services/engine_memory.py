@@ -124,3 +124,41 @@ async def evict_other_tts_engines(keep_id: str) -> list[str]:
     if evicted:
         logger.info("single-engine eviction: freed %s (keeping %s)", log_safe(evicted), log_safe(keep_id))
     return evicted
+
+
+def evict_all_engines_sync() -> list[str]:
+    """Synchronously unload all idle TTS engines and reclaim device memory.
+
+    Used before loading heavy local video-diffusion pipelines (e.g. Wan 2.1)
+    on a worker thread so resident TTS weights do not hold VRAM/RAM. Never raises.
+    """
+    evicted: list[str] = []
+    try:
+        import gc
+        import services.model_manager as mm
+        from services import tts_backend
+
+        with tts_backend._ENGINE_CACHE_LOCK:
+            core_busy = tts_backend._ENGINE_IN_USE.get(tts_backend.OmniVoiceBackend)
+        if not core_busy and mm.unload_shared_model():
+            evicted.append("omnivoice")
+        evicted.extend(_evict_instance_cache(None))
+        with tts_backend._ENGINE_CACHE_LOCK:
+            active = tts_backend._active_instance
+            if active is not None and not tts_backend._ENGINE_IN_USE.get(type(active)):
+                active_id = tts_backend._active_instance_id
+                tts_backend.reset_active_backend()
+                if active_id:
+                    evicted.append(active_id)
+        gc.collect()
+        try:
+            torch = __import__("torch")
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+        except Exception:
+            pass
+    except Exception:  # noqa: BLE001
+        logger.warning("evict_all_engines_sync failed", exc_info=True)
+    if evicted:
+        logger.info("evict: unloaded %s before video model load", ", ".join(evicted))
+    return evicted

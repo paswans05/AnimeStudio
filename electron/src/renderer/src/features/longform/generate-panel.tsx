@@ -21,6 +21,10 @@ export interface GenerateSession {
   progress?: RenderProgressSnapshot | null;
   startedAt?: number | null;
   lastActivityAt?: number | null;
+  visualDetail?: string | null;
+  visualDone?: number;
+  visualTotal?: number;
+  visualPercent?: number;
 }
 
 const STATUS_ID = 'generate-status';
@@ -36,6 +40,8 @@ function statusLine(
   switch (session.stage) {
     case 'assembling':
       return t('audiobook.assembling');
+    case 'visuals':
+      return session.visualDetail || t('stories.visual');
     case 'starting':
       return t('common.loading');
     default:
@@ -90,6 +96,10 @@ export function GeneratePanel({
             progress={session.progress ?? null}
             startedAt={session.startedAt ?? null}
             lastActivityAt={session.lastActivityAt ?? null}
+            visualDetail={session.visualDetail ?? null}
+            visualDone={session.visualDone ?? 0}
+            visualTotal={session.visualTotal ?? 0}
+            visualPercent={session.visualPercent ?? 0}
           />
         </div>
       )}

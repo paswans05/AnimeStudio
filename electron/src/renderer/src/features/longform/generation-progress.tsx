@@ -29,6 +29,10 @@ export function GenerationProgress({
   progress = null,
   startedAt = null,
   lastActivityAt = null,
+  visualDetail = null,
+  visualDone = 0,
+  visualTotal = 0,
+  visualPercent = 0,
 }: {
   chapters: AudiobookRenderChapter[];
   assembling: boolean;
@@ -36,6 +40,10 @@ export function GenerationProgress({
   progress?: RenderProgressSnapshot | null;
   startedAt?: number | null;
   lastActivityAt?: number | null;
+  visualDetail?: string | null;
+  visualDone?: number;
+  visualTotal?: number;
+  visualPercent?: number;
 }) {
   const { t } = useTranslation();
   // The clock lives in the session (startedAt), so leaving the page and
@@ -56,8 +64,9 @@ export function GenerationProgress({
     lastActivityAt,
     now,
   });
-  const percent = Math.round(status.percent);
-  const eta = status.etaS;
+  const isVisuals = stage === 'visuals' && !assembling;
+  const percent = isVisuals ? Math.round(visualPercent) : Math.round(status.percent);
+  const eta = isVisuals ? null : status.etaS;
 
   useVisibleInterval(() => setNow(Date.now()), 1000);
 
@@ -68,10 +77,12 @@ export function GenerationProgress({
       className="rounded-xl border border-primary/15 bg-primary/5 p-3 shadow-[inset_0_1px_0_rgb(255_255_255/4%)]"
     >
       <div className="flex items-center justify-between gap-3 text-xs">
-        <span className="font-medium">
+        <span className="truncate font-medium">
           {assembling
             ? t('audiobook.assembling')
-            : t('audiobook.progress_summary', { current: completed, total })}
+            : isVisuals
+              ? `${visualDetail || t('stories.visual')}${visualTotal > 0 ? ` (${Math.min(visualDone + 1, visualTotal)}/${visualTotal})` : ''}`
+              : t('audiobook.progress_summary', { current: completed, total })}
         </span>
         <span className="shrink-0 font-mono tabular-nums text-muted-foreground">
           {formatDuration(status.elapsedS)}
@@ -90,7 +101,7 @@ export function GenerationProgress({
           style={{ width: `${assembling ? 100 : percent}%` }}
         />
       </div>
-      {!assembling && (progress || status.stalledForS != null) && (
+      {!assembling && (isVisuals || progress || status.stalledForS != null) && (
         <div className="mt-1.5 flex items-center justify-between gap-3 text-[11px] text-muted-foreground">
           <span className="tabular-nums">{percent}%</span>
           {status.rtf != null && (

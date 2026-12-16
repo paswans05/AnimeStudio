@@ -109,6 +109,10 @@ export interface Session {
   progress: RenderProgressSnapshot | null;
   /** Per-line animation generation progress while rendering visuals. */
   visualProgress?: Record<string, VisualProgress>;
+  visualDetail?: string | null;
+  visualDone?: number;
+  visualTotal?: number;
+  visualPercent?: number;
   /** `Date.now()` of `started`, kept here so leaving the page keeps the clock. */
   startedAt: number | null;
   /** `Date.now()` of the last sign of life — the stall detector's baseline. */
@@ -771,13 +775,28 @@ async function renderPendingStoryVisuals(
 ): Promise<void> {
   const initialDraft = longformSession.state.drafts.stories;
   const pending = initialDraft.lines.filter(
-    (line) => line.visual?.prompt?.trim() && !line.visual.videoUrl,
+    (line) => (line.visual?.prompt?.trim() || line.text?.trim()) && !line.visual?.videoUrl,
   );
   if (pending.length === 0) return;
 
-  const animStatus = await getAnimationStatus(signal);
-  if (!animStatus.renderer.available) {
-    if (animStatus.renderer.reason) patch({ error: animStatus.renderer.reason });
+  let animStatus;
+  try {
+    animStatus = await getAnimationStatus(signal);
+  } catch {
+    return;
+  }
+  const wanProvider = animStatus?.providers?.find(
+    (p) => p.id === 'wan-2.1-1.3b-gguf' && p.ready,
+  );
+  const useWan = Boolean(wanProvider && (animStatus?.wan_renderer?.available ?? true));
+  const useTemplate = Boolean(
+    animStatus?.renderer?.available && animStatus?.provider?.ready && animStatus?.provider?.id,
+  );
+  const hasExplicitPrompt = pending.some((line) => Boolean(line.visual?.prompt?.trim()));
+  if (!useWan && !useTemplate && !(hasExplicitPrompt && animStatus?.renderer?.available)) {
+    if (hasExplicitPrompt && animStatus?.renderer?.reason) {
+      patch({ error: animStatus.renderer.reason });
+    }
     return;
   }
 
@@ -790,15 +809,25 @@ async function renderPendingStoryVisuals(
     clipDuration.set(clip.id, Math.max(0.5, Math.round((clip.end - clip.start) * 100) / 100));
   }
 
-  for (const line of pending) {
+  for (const [index, line] of pending.entries()) {
     if (signal.aborted) return;
-    const styleId = line.visual!.styleId || 'kurzgesagt';
-    const rawVisual = line.visual!.prompt.trim();
+    const styleId = line.visual?.styleId || 'kurzgesagt';
+    const rawVisual = line.visual?.prompt?.trim() || line.text.trim();
     const targetDuration = clipDuration.get(line.id);
     const speakerName = initialDraft.cast.find((c) => c.id === line.character)?.name;
 
     const setLineProgress = (percent: number, detail: string | null) => {
+      const overallPercent = Math.min(
+        100,
+        Math.round(((index * 100 + percent) / pending.length)),
+      );
       patch({
+        stage: 'visuals',
+        visualDone: index,
+        visualTotal: pending.length,
+        visualPercent: overallPercent,
+        visualDetail: detail || `${styleId} (${index + 1}/${pending.length})`,
+        lastActivityAt: Date.now(),
         visualProgress: {
           ...longformSession.state.visualProgress,
           [line.id]: { percent, detail },
@@ -813,16 +842,25 @@ async function renderPendingStoryVisuals(
 
     setLineProgress(5, null);
     try {
-      const taskId =
-        animStatus.provider.ready && animStatus.provider.id
+      const syncPrompt = buildSynchronizedVisualPrompt(
+        rawVisual,
+        line.text,
+        speakerName,
+        targetDuration,
+      ).slice(0, 4000);
+      const taskId = useWan && wanProvider?.id
+        ? await generateAnimation({
+            style_id: styleId,
+            prompt: syncPrompt,
+            confirmed_provider_id: wanProvider.id,
+            model_id: wanProvider.id,
+            ...(wanProvider.selected_quant ? { quant: wanProvider.selected_quant } : {}),
+            ...(targetDuration ? { target_duration: targetDuration } : {}),
+          })
+        : useTemplate && animStatus.provider.id
           ? await generateAnimation({
               style_id: styleId,
-              prompt: buildSynchronizedVisualPrompt(
-                rawVisual,
-                line.text,
-                speakerName,
-                targetDuration,
-              ).slice(0, 4000),
+              prompt: syncPrompt,
               confirmed_provider_id: animStatus.provider.id,
               ...(targetDuration ? { target_duration: targetDuration } : {}),
             })
@@ -1072,7 +1110,15 @@ export async function renderLongform(mode: Mode, resumeId?: string) {
     finishActivity();
     if (controller === current) {
       controller = null;
-      patch({ active: null, stage: '', visualProgress: {} });
+      patch({
+        active: null,
+        stage: '',
+        visualProgress: {},
+        visualDetail: null,
+        visualDone: 0,
+        visualTotal: 0,
+        visualPercent: 0,
+      });
     }
   }
 }

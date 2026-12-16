@@ -134,3 +134,91 @@ def test_script_scene_local_path_and_plan_scene_script(monkeypatch, tmp_path):
         "narration": "Night falls.",
         "captions": ["Night falls."],
     }
+
+
+def test_available_memory_includes_cuda_cached_free_blocks(monkeypatch):
+    from services import memory_budget
+
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: True)
+    monkeypatch.setattr(torch.cuda, "mem_get_info", lambda: (0, 8 * 1024**3))
+    monkeypatch.setattr(torch.cuda, "memory_reserved", lambda: 4 * 1024**3)
+    monkeypatch.setattr(torch.cuda, "memory_allocated", lambda: 1 * 1024**3)
+
+    mem = memory_budget.available_memory()
+    assert mem["vram_free_gb"] == 3.0
+    assert mem["vram_total_gb"] == 8.0
+
+
+def test_wan_load_evicts_resident_models_before_memory_check(monkeypatch, tmp_path):
+    monkeypatch.setenv("ANIMESTUDIO_WAN_MODEL", str(tmp_path))
+    _write_fake_wan_bundle(tmp_path, "Q4_K_M")
+    monkeypatch.setattr(animation_local_model, "_WAN_LOADED", None)
+
+    order = []
+    monkeypatch.setattr(animation_local_model, "unload_planner_model", lambda: order.append("planner") or True)
+    monkeypatch.setattr("services.engine_memory.evict_all_engines_sync", lambda: order.append("engines") or ["omnivoice"])
+    monkeypatch.setattr(animation_local_model.memory_budget, "log_if_low", lambda *_a, **_kw: order.append("memory_check"))
+    monkeypatch.setattr(animation_local_model, "_create_wan_pipeline", lambda bundle: order.append("create") or SimpleNamespace(bundle=bundle))
+
+    animation_local_model.load_wan_pipeline("Q4_K_M")
+    assert order == ["planner", "engines", "memory_check", "create"]
+    animation_local_model.unload_wan_pipeline()
+
+
+def test_create_wan_pipeline_avoids_vae_to_dtype_cast_warning(monkeypatch, tmp_path):
+    vae_calls = []
+
+    class FakePipe:
+        def enable_model_cpu_offload(self):
+            return None
+
+        def to(self, _device):
+            return self
+
+    diffusers_mod = ModuleType("diffusers")
+    diffusers_mod.GGUFQuantizationConfig = lambda **kw: kw
+    diffusers_mod.FlowMatchEulerDiscreteScheduler = lambda **kw: SimpleNamespace(**kw)
+    diffusers_mod.WanTransformer3DModel = SimpleNamespace(from_single_file=lambda *_a, **_kw: SimpleNamespace())
+    diffusers_mod.AutoencoderKLWan = SimpleNamespace(
+        from_single_file=lambda *_a, **kw: vae_calls.append(kw) or SimpleNamespace()
+    )
+    diffusers_mod.WanPipeline = lambda **kw: FakePipe()
+
+    safetensors_torch = ModuleType("safetensors.torch")
+    safetensors_torch.load_file = lambda *_a, **_kw: {}
+    safetensors_mod = ModuleType("safetensors")
+    safetensors_mod.torch = safetensors_torch
+
+    class FakeUMT5:
+        def __init__(self, _cfg):
+            pass
+
+        def load_state_dict(self, *_a, **_kw):
+            pass
+
+        def to(self, **_kw):
+            return self
+
+    transformers_mod = ModuleType("transformers")
+    transformers_mod.AutoTokenizer = SimpleNamespace(from_pretrained=lambda *_a, **_kw: SimpleNamespace())
+    transformers_mod.UMT5Config = lambda **kw: SimpleNamespace(**kw)
+    transformers_mod.UMT5EncoderModel = FakeUMT5
+
+    monkeypatch.setitem(sys.modules, "diffusers", diffusers_mod)
+    monkeypatch.setitem(sys.modules, "safetensors", safetensors_mod)
+    monkeypatch.setitem(sys.modules, "safetensors.torch", safetensors_torch)
+    monkeypatch.setitem(sys.modules, "transformers", transformers_mod)
+
+    (tmp_path / "tokenizer_config.json").write_text("{}", encoding="utf-8")
+    bundle = animation_local_model.WanModelBundle(
+        quant="Q4_K_M",
+        model_path=tmp_path / "m.gguf",
+        text_encoder_path=tmp_path / "te.safetensors",
+        vae_path=tmp_path / "vae.safetensors",
+        root_dir=tmp_path,
+        source="local_dir",
+    )
+
+    animation_local_model._create_wan_pipeline(bundle)
+    assert len(vae_calls) == 1
+    assert "torch_dtype" not in vae_calls[0]

@@ -49,7 +49,9 @@ def available_memory() -> dict:
         torch = __import__("torch")
         if torch.cuda.is_available():
             free, total = torch.cuda.mem_get_info()
-            out["vram_free_gb"] = round(free / (1024 ** 3), 2)
+            cached_free = max(0, int(torch.cuda.memory_reserved()) - int(torch.cuda.memory_allocated()))
+            effective_free = min(total, free + cached_free)
+            out["vram_free_gb"] = round(effective_free / (1024 ** 3), 2)
             out["vram_total_gb"] = round(total / (1024 ** 3), 2)
     except Exception:  # noqa: BLE001 — no CUDA / probe failed
         pass
