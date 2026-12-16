@@ -78,3 +78,18 @@ def test_wan_renderer_status_and_composite(monkeypatch, tmp_path):
     assert "-c:a" in recorded["cmd"]
     assert "aac" in recorded["cmd"]
     assert any("subtitles=" in arg for arg in recorded["cmd"])
+
+
+def test_renderer_falls_back_to_repo_hyperframes_when_env_unset(monkeypatch, tmp_path):
+    monkeypatch.delenv("ANIMESTUDIO_NODE_BINARY", raising=False)
+    monkeypatch.delenv("ANIMESTUDIO_HYPERFRAMES_CLI", raising=False)
+    cli = tmp_path / "electron" / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs"
+    cli.parent.mkdir(parents=True)
+    cli.write_text("// cli", encoding="utf-8")
+    node = tmp_path / "node.exe"
+    node.write_bytes(b"node")
+    monkeypatch.setattr(animation_renderer.shutil, "which", lambda name: str(node) if name == "node" else None)
+
+    resolved_node, resolved_cli = animation_renderer._discover_node_and_hyperframes(repo_root=tmp_path)
+    assert resolved_node == str(node)
+    assert resolved_cli == str(cli)

@@ -66,9 +66,26 @@ def find_installed_browser() -> str | None:
     return None
 
 
-def renderer_environment() -> tuple[dict[str, str], str]:
+def _discover_node_and_hyperframes(repo_root: Path | None = None) -> tuple[str, str]:
+    """Resolve Node/Electron binary and HyperFrames CLI from env or repo dev tree."""
     node_binary = os.environ.get("ANIMESTUDIO_NODE_BINARY", "").strip()
+    if not node_binary or not Path(node_binary).is_file():
+        node_binary = shutil.which("node") or ""
+
     hyperframes_cli = os.environ.get("ANIMESTUDIO_HYPERFRAMES_CLI", "").strip()
+    if not hyperframes_cli:
+        root = repo_root or Path(__file__).resolve().parents[2]
+        candidates = (
+            root / "electron" / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs",
+            root / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs",
+        )
+        hyperframes_cli = next((str(p) for p in candidates if p.is_file()), "")
+
+    return node_binary, hyperframes_cli
+
+
+def renderer_environment() -> tuple[dict[str, str], str]:
+    node_binary, hyperframes_cli = _discover_node_and_hyperframes()
     if not node_binary or not Path(node_binary).is_file() or not hyperframes_cli:
         raise RendererUnavailable("The bundled HyperFrames renderer is not available.")
 
