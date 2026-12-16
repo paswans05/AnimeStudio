@@ -2267,6 +2267,7 @@
   "models": {
     "pack_title": "Пакеты моделей",
     "pack_for": "Настроено для {{device}}",
+    "pack_video_for": "Видео для {{device}}",
     "pack_desc": "Выберите уровень, проверьте локальные модели и место на диске, затем установите и активируйте набор одним действием. Диаризация и LLM остаются отдельными настройками.",
     "pack_download": "Скачать {{size}} ГБ",
     "pack_ready": "Пакет {{tier}} активен.",
@@ -2306,7 +2307,11 @@
     "req_tag": "запрос",
     "reco_install_one": "Установить {{label}}",
     "started_downloading_few": "Началась загрузка моделей: {{count}}",
-    "started_downloading_many": "Началась загрузка моделей: {{count}}"
+    "started_downloading_many": "Началась загрузка моделей: {{count}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Установить локальную среду",

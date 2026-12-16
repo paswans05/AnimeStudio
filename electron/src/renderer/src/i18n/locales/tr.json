@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Model paketleri",
     "pack_for": "{{device}} için ayarlandı",
+    "pack_video_for": "{{device}} için video",
     "pack_desc": "Bir seviye seçin, yerel modelleri ve disk kullanımını inceleyin, ardından paketi tek adımda yükleyip etkinleştirin. Konuşmacı ayırma ve LLM ayrı seçimler olarak kalır.",
     "pack_download": "İndirilecek {{size}} GB",
     "pack_ready": "{{tier}} paketi etkin.",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "Tam paket için yeterli alan yok: ~{{need}} GB indirir ve sonrasında {{headroom}} GB boş bırakır (toplam {{total}} GB), ancak yalnızca {{free}} GB boş. Yalnızca gerekli modelleri yükleyin veya önce yer açın.",
     "pack_low_disk": "Bu paket için yeterli alan yok: ~{{need}} GB indirir ve sonrasında {{headroom}} GB boş bırakır (toplam {{total}} GB), ancak yalnızca {{free}} GB boş. Önce yer açın veya model klasörünü daha büyük bir sürücüye taşıyın.",
     "req_tag": "talep",
-    "reco_install_one": "{{label}} yükle"
+    "reco_install_one": "{{label}} yükle",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Yerel çalışma ortamını yükle",

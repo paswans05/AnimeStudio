@@ -2267,6 +2267,7 @@
   "models": {
     "pack_title": "Пакети моделей",
     "pack_for": "Налаштовано для {{device}}",
+    "pack_video_for": "Відео для {{device}}",
     "pack_desc": "Виберіть рівень, перевірте локальні моделі й місце на диску, а потім установіть і активуйте набір одним кроком. Діаризація та LLM залишаються окремими налаштуваннями.",
     "pack_download": "Завантажити {{size}} ГБ",
     "pack_ready": "Пакет {{tier}} активний.",
@@ -2306,7 +2307,11 @@
     "req_tag": "вимога",
     "reco_install_one": "Встановити {{label}}",
     "started_downloading_few": "Розпочато завантаження моделей: {{count}}",
-    "started_downloading_many": "Розпочато завантаження моделей: {{count}}"
+    "started_downloading_many": "Розпочато завантаження моделей: {{count}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Установити локальне середовище",

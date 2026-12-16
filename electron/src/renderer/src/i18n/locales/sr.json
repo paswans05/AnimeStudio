@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Модел пакети",
     "pack_for": "Уређено за {{device}}",
+    "pack_video_for": "Видео за {{device}}",
     "pack_desc": "Изаберите ниво, прегледајте његове локалне моделе и коришћење диска, затим инсталирајте и активирајте сет у једном кораку. Диаризација и LLM остају експлицитни избори.",
     "pack_download": "{{size}} GB да преузме",
     "pack_ready": "{{tier}} пак је активан.",
@@ -2477,7 +2478,11 @@
     "pack_low_disk": "Нема довољно простора за овај пакет: преузима ~{{need}} GB и задржава {{headroom}} GB слободно након тога ({{total}} GB укупно), али само {{free}} GB је слободан. Ослободи простор или прво помери фасциклу модела на већи диск.",
     "req_tag": "обавезно",
     "reco_install_one": "Инсталирај {{label}}",
-    "started_downloading_few": "Почело је преузимање: {{count}} модела"
+    "started_downloading_few": "Почело је преузимање: {{count}} модела",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Проверавам окружење…",

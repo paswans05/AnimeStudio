@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modelo ng pack",
     "pack_for": "Tuned para sa {{device}}",
+    "pack_video_for": "Video para sa {{device}}",
     "pack_desc": "Pumili ng isang antas, suriin ang mga lokal na modelo at disk paggamit, pagkatapos ay i-install at i-activate ang set sa isang hakbang. Diarisation at LLM mananatiling malinaw na mga pagpipilian.",
     "pack_download": "{{size}} GB upang i-download",
     "pack_ready": "{{tier}} pack ay aktibo.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Hindi sapat na espasyo para sa buong bundle: ito ay nag-download ~{{need}} GB at pinapanatili {{headroom}} GB libre pagkatapos ({{total}} GB sa kabuuan), ngunit lamang {{free}} GB ay libre. I-install lamang ang mga kinakailangang modelo, o i-freeze ang espasyo muna.",
     "pack_low_disk": "Hindi sapat na espasyo para sa pack na ito: ito ay nag-download ~{{need}} GB at pinapanatili {{headroom}} GB libre pagkatapos ({{total}} GB sa kabuuan), ngunit lamang {{free}} GB ay libre. Libreng puwang o ilipat ang mga modelo folder sa isang mas malaking drive una.",
     "req_tag": "kailangan",
-    "reco_install_one": "Pag-install {{label}}"
+    "reco_install_one": "Pag-install {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Pag-check ng kapaligiran…",

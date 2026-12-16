@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "ಮಾದರಿ ಪ್ಯಾಕ್‌ಗಳು",
     "pack_for": "{{device}} ಗೆ ಹೊಂದಿಸಲಾಗಿದೆ",
+    "pack_video_for": "{{device}} ಗಾಗಿ ವೀಡಿಯೊ",
     "pack_desc": "ಒಂದು ಮಟ್ಟವನ್ನು ಆರಿಸಿ, ಅದರ ಸ್ಥಳೀಯ ಮಾದರಿಗಳನ್ನು ಮತ್ತು ಡಿಸ್ಕಿನ ಬಳಕೆಯನ್ನು ಪರಿಶೀಲಿಸಿ, ನಂತರ ಒಂದು ಹಂತದಲ್ಲಿ ಸಂಯೋಜನೆಯನ್ನು ಅನುಸ್ಥಾಪಿಸಿ ಮತ್ತು ಸಕ್ರಿಯಗೊಳಿಸಿ. ಡೈರಿಸೇಶನ್ ಮತ್ತು LLM ಸ್ಪಷ್ಟ ಆಯ್ಕೆಗಳಾಗಿ ಉಳಿಯುತ್ತವೆ.",
     "pack_download": "ನಕಲಿಳಿಸಬೇಕಾದ {{size}} GB",
     "pack_ready": "{{tier}} ಪ್ಯಾಕ್ ಸಕ್ರಿಯವಾಗಿದೆ.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "ಪೂರ್ಣ ಬಂಡಲ್ ಗೆ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ: ಇದು ~{{need}} GB ಅನ್ನು ನಕಲಿಳಿಸು ಮತ್ತು ನಂತರ {{headroom}} GB ಅನ್ನು ಮುಕ್ತವಾಗಿಡುತ್ತದೆ ({{total}} GB ಒಟ್ಟು), ಆದರೆ ಕೇವಲ {{free}} GB ಮುಕ್ತವಾಗಿದೆ. ಅಗತ್ಯವಿರುವ ಮಾದರಿಗಳನ್ನು ಮಾತ್ರ ಅನುಸ್ಥಾಪಿಸಿ, ಅಥವಾ ಮೊದಲು ಜಾಗವನ್ನು ಮುಕ್ತಗೊಳಿಸಿ.",
     "pack_low_disk": "ಈ ಪ್ಯಾಕೇಜಿಗೆ ಸಾಕಷ್ಟು ಜಾಗವಿಲ್ಲ: ಇದು ~{{need}} GB ಅನ್ನು ನಕಲಿಳಿಸು ಮತ್ತು ನಂತರ {{headroom}} GB ಅನ್ನು ಮುಕ್ತವಾಗಿಡುತ್ತದೆ ({{total}} GB ಒಟ್ಟು), ಆದರೆ ಕೇವಲ {{free}} GB ಮಾತ್ರ ಮುಕ್ತವಾಗಿದೆ. ಮೊದಲು ಜಾಗವನ್ನು ಮುಕ್ತಗೊಳಿಸಿ ಅಥವಾ ಮಾದರಿಗಳ ಕಡತಕೋಶವನ್ನು ದೊಡ್ಡದಾದ ಡ್ರೈವ್‌ಗೆ ವರ್ಗಾಯಿಸಿ.",
     "req_tag": "ರೆಕ್",
-    "reco_install_one": "ಅನುಸ್ಥಾಪಿಸಿ {{label}}"
+    "reco_install_one": "ಅನುಸ್ಥಾಪಿಸಿ {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "ಪರಿಸರವನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತಿದೆ…",

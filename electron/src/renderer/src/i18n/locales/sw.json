@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mfano vifurushi",
     "pack_for": "Kujifunza kwa ajili ya {{device}}",
+    "pack_video_for": "Video kwa {{device}}",
     "pack_desc": "Chagua ngazi, kuangalia upya mifano yake ya ndani na disk matumizi, kisha kufunga na kuanzisha seti katika hatua moja. Diarisation na LLM kubaki chaguzi wazi.",
     "pack_download": "{{size}} GB kupakua",
     "pack_ready": "{{tier}} mfuko ni hai.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Hakuna nafasi ya kutosha kwa ajili ya mfuko kamili: ni downloads ~{{need}} GB na anashikilia {{headroom}} GB bure baadaye ({{total}} GB kwa jumla), lakini tu {{free}} GB ni bure. Kufunga tu maumbo required, au huru nafasi kwanza.",
     "pack_low_disk": "Hakuna nafasi ya kutosha kwa ajili ya kifurushi hiki: ni downloads ~{{need}} GB na anashikilia {{headroom}} GB bure baadaye ({{total}} GB kwa jumla), lakini tu {{free}} GB ni bure. Kutoa nafasi au kusonga maumbo folder kwa gari kubwa kwanza.",
     "req_tag": "inahitajika",
-    "reco_install_one": "Kufunga {{label}}"
+    "reco_install_one": "Kufunga {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Kuangalia mazingira…",

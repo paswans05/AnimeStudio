@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "חבילות מודלים",
     "pack_for": "מוקלט ל {{device}}",
+    "pack_video_for": "וידאו עבור {{device}}",
     "pack_desc": "בחר רמה, ראה את המודלים המקומיים שלה ושימוש בדיסק, ואז התקן והפעל את הקבוצה בשלב אחד. דיאריזציה וLLM נשארו בחירות מפורשות.",
     "pack_download": "{{size}} GB להוריד",
     "pack_ready": "{{tier}} החבורה פעילה.",
@@ -2477,7 +2478,11 @@
     "pack_low_disk": "אין מספיק מקום לחבילה זו: היא מוריידה ~{{need}}GB ומשאירה {{headroom}}GB חופשיים לאחר מכן ({{total}}GB בסך הכל), אבל רק {{free}}GB הם חופשיים. שחרר מקום או הזיז את תיקיית המודלים לדיסק גדול יותר קודם.",
     "req_tag": "נדרש",
     "reco_install_one": "התקן {{label}}",
-    "started_downloading_two": "החלה הורדה של {{count}} מודלים"
+    "started_downloading_two": "החלה הורדה של {{count}} מודלים",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "בדקתי את הסביבה…",

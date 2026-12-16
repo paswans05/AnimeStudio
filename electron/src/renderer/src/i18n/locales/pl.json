@@ -2267,6 +2267,7 @@
   "models": {
     "pack_title": "Pakiety modeli",
     "pack_for": "Dostosowano do {{device}}",
+    "pack_video_for": "Wideo dla {{device}}",
     "pack_desc": "Wybierz poziom, sprawdź lokalne modele i użycie dysku, a następnie zainstaluj i aktywuj zestaw w jednym kroku. Diarizacja i LLM pozostają osobnymi opcjami.",
     "pack_download": "{{size}} GB do pobrania",
     "pack_ready": "Pakiet {{tier}} jest aktywny.",
@@ -2306,7 +2307,11 @@
     "req_tag": "wymaganie",
     "reco_install_one": "Zainstaluj {{label}}",
     "started_downloading_few": "Rozpoczęto pobieranie modeli: {{count}}",
-    "started_downloading_many": "Rozpoczęto pobieranie modeli: {{count}}"
+    "started_downloading_many": "Rozpoczęto pobieranie modeli: {{count}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Zainstaluj lokalne środowisko",

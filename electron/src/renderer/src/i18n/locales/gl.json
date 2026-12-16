@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Paquetes de modelos",
     "pack_for": "Sintonizado para {{device}}",
+    "pack_video_for": "Vídeo para {{device}}",
     "pack_desc": "Escolle un nivel, revisa os seus modelos locais e o uso do disco, despois instala e activa o conxunto nun só paso. A diarización e o LLM seguen sendo opcións explícitas.",
     "pack_download": "{{size}} GB para descargar",
     "pack_ready": "O paquete {{tier}} está activo.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Non hai espazo suficiente para o paquete completo: descarga ~{{need}} GB e mantén {{headroom}} GB libres despois ({{total}} GB en total), pero só hai {{free}} GB libres. Instala só os modelos requiridos ou libera espazo primeiro.",
     "pack_low_disk": "Non hai espazo suficiente para este paquete: descarga ~{{need}} GB e mantén {{headroom}} GB libres despois ({{total}} GB en total), pero só {{free}} GB son gratuítos. Libera espazo ou move primeiro o cartafol de modelos a unha unidade máis grande.",
     "req_tag": "req",
-    "reco_install_one": "Instalar {{label}}"
+    "reco_install_one": "Instalar {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Comprobando o entorno…",

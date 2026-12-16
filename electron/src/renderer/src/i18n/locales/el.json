@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Πακέτα μοντέλων",
     "pack_for": "Συντονισμένο για {{device}}",
+    "pack_video_for": "Βίντεο για {{device}}",
     "pack_desc": "Επιλέξτε ένα επίπεδο, αναθεωρήστε τα τοπικά μοντέλα και τη χρήση του δίσκου, στη συνέχεια εγκαταστήστε και ενεργοποιήστε το σετ σε ένα βήμα.Η διαγραφή και η LLM παραμένουν ρητές επιλογές.",
     "pack_download": "{{size}} GB για να κατεβάσετε",
     "pack_ready": "{{tier}} Το πακέτο είναι ενεργό.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Δεν υπάρχει αρκετός χώρος για το πλήρες πακέτο: κατεβάζει ~{{need}} GB και κρατάει {{headroom}} GB δωρεάν μετά ({{total}} GB συνολικά), αλλά μόνο {{free}} GB είναι δωρεάν. Εγκαταστήστε μόνο τα απαιτούμενα μοντέλα ή ελευθερώστε χώρο πρώτα.",
     "pack_low_disk": "Δεν υπάρχει αρκετός χώρος για αυτό το πακέτο: κατεβάζει ~{{need}} GB και κρατάει {{headroom}} GB δωρεάν μετά ({{total}} GB συνολικά), αλλά μόνο {{free}} GB είναι δωρεάν. Ελευθερώστε χώρο ή μετακινήστε πρώτα το φάκελο μοντέλων σε μια μεγαλύτερη μονάδα δίσκου.",
     "req_tag": "Απαιτείται",
-    "reco_install_one": "Εγκατάσταση {{label}}"
+    "reco_install_one": "Εγκατάσταση {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Έλεγχος του περιβάλλοντος…",

@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modellcsomagok",
     "pack_for": "Hangolás {{device}}",
+    "pack_video_for": "Videó ehhez: {{device}}",
     "pack_desc": "Válassz egy szintet, nézd meg a helyi modelleket és a lemezhasználatot, majd telepítsd és aktiváld a készletet egy lépésben.A Diarisation és a LLM továbbra is explicit választások maradnak.",
     "pack_download": "{{size}} GB Letöltés",
     "pack_ready": "{{tier}} csomag aktív.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Nem elég hely a teljes csomagnak: letölti ~{{need}} GB és megtartja a {{headroom}} GB-et ({{total}} GB összesen), de csak a {{free}} GB ingyenes. Telepítse csak a szükséges modelleket, vagy szabadítson fel helyet először.",
     "pack_low_disk": "Nincs elég hely a csomagnak: letölti a ~{{need}} GB-t és a {{headroom}} GB-t szabadon hagyja ({{total}} GB összesen), de csak a {{free}} GB szabad. Szabadítson fel helyet, vagy helyezze át a modellek mappát egy nagyobb meghajtóra.",
     "req_tag": "öröklés",
-    "reco_install_one": "Telepítés {{label}}"
+    "reco_install_one": "Telepítés {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Környezet ellenőrzése…",

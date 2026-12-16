@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Paquets de models",
     "pack_for": "Afinat per a {{device}}",
+    "pack_video_for": "Vídeo per a {{device}}",
     "pack_desc": "Escolliu un nivell, reviseu els seus models locals i l' ús del disc, llavors instal· leu i activeu el conjunt en un pas. Diarisation i LLM continuen sent opcions explícites.",
     "pack_download": "{{size}} GB per descarregar",
     "pack_ready": "El paquet {{tier}} està actiu.",
@@ -2477,7 +2478,11 @@
     "pack_low_disk": "No hi ha prou espai per a aquest paquet: descarrega ~{{need}} GB i manté {{headroom}} GB lliures després ({{total}} GB en total), però només {{free}} GB és lliure. Allibereu espai o moveu la carpeta models a una unitat més gran primer.",
     "req_tag": "Obligatori",
     "reco_install_one": "Instal· la {{label}}",
-    "started_downloading_many": "S’ha iniciat la baixada de {{count}} models"
+    "started_downloading_many": "S’ha iniciat la baixada de {{count}} models",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "S' està comprovant l' entorn…",

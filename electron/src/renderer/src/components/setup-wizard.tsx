@@ -1,4 +1,5 @@
 import { ModelLibrary, PerformanceModelPacks } from '@/features/settings/model-library';
+import { VideoModelPacks } from '@/features/settings/video-model-packs';
 import { ModelStoreShownContext } from '@/features/settings/model-list/model-store-context';
 import { AnalyticsConsent } from './analytics-consent';
 import { AccountConsent } from './account-consent';
@@ -184,6 +185,7 @@ export function SetupWizard({ onComplete }: { onComplete: () => void }) {
                 {step === 1 && (
                   <>
                     <PerformanceModelPacks compact={!advanced} />
+                    <VideoModelPacks />
                     {advanced && (
                       <div className="space-y-4">
                         <ModelLibrary />

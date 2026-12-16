@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "ਮਾਡਲ ਪੈਕ",
     "pack_for": "{{device}} ਲਈ ਟੂਨ ਕੀਤਾ",
+    "pack_video_for": "{{device}} ਲਈ ਵੀਡੀਓ",
     "pack_desc": "ਇੱਕ ਟਾਇਰ ਚੁਣੋ, ਇਸ ਦੇ ਲੋਕਲ ਮਾਡਲ ਅਤੇ ਡਿਸਕ ਵਰਤੋਂ ਦੀ ਸਮੀਖਿਆ ਕਰੋ, ਫਿਰ ਇੱਕ ਕਦਮ ਵਿੱਚ ਸੈੱਟ ਇੰਸਟਾਲ ਅਤੇ ਐਕਟਿਵ ਕਰੋ। ਡਾਇਰੀਜ਼ੇਸ਼ਨ ਅਤੇ LLM ਸਪੱਸ਼ਟ ਚੋਣਾਂ ਰਹਿਣਗੀਆਂ।",
     "pack_download": "{{size}} GB ਡਾਊਨਲੋਡ",
     "pack_ready": "{{tier}} ਪੈਕ ਐਕਟਿਵ ਹੈ ।",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "ਪੂਰੇ ਬੰਡਲ ਲਈ ਲੋੜੀਦੀ ਥਾਂ ਨਹੀਂ ਹੈ: ਇਹ ~{{need}} GB ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ ਅਤੇ ਬਾਅਦ ਵਿੱਚ {{headroom}} GB ਮੁਫਤ ਰੱਖਦਾ ਹੈ ({{total}} GB ਕੁੱਲ), ਪਰ ਕੇਵਲ {{free}} GB ਮੁਫਿਤ ਹੈ। ਸਿਰਫ ਲੋੜੀਦੇ ਮਾਡਲ ਹੀ ਇੰਸਟਾਲ ਕਰੋ, ਜਾਂ ਪਹਿਲਾਂ ਥਾਂ ਮੁਕਤ ਕਰੋ ।",
     "pack_low_disk": "ਇਸ ਪੈਕੇਜ ਲਈ ਲੋੜੀਦੀ ਥਾਂ ਨਹੀਂ ਹੈ: ਇਹ ~{{need}} GB ਡਾਊਨਲੋਡ ਕਰਦਾ ਹੈ ਅਤੇ ਬਾਅਦ ਵਿੱਚ {{headroom}} GB ਮੁਫ਼ਤ ਰੱਖਦਾ ਹੈ ({{total}} GB ਕੁੱਲ), ਪਰ ਕੇਵਲ {{free}} GB ਮੁਫ਼ત ਹੈ। ਪਹਿਲਾਂ ਥਾਂ ਮੁਕਤ ਕਰੋ ਜਾਂ ਮਾਡਲ ਫੋਲਡਰ ਨੂੰ ਵੱਡੇ ਡਰਾਇਵ ਉੱਤੇ ਭੇਜੋ ।",
     "req_tag": "ਲੋੜੀਂਦਾ",
-    "reco_install_one": "ਇੰਸਟਾਲ {{label}}"
+    "reco_install_one": "ਇੰਸਟਾਲ {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "ਵਾਤਾਵਰਣ ਚੈੱਕ ਕੀਤਾ ਜਾ ਰਿਹਾ ਹੈ…",

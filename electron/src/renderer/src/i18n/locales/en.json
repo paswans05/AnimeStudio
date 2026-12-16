@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Model packs",
     "pack_for": "Tuned for {{device}}",
+    "pack_video_for": "Video for {{device}}",
     "pack_desc": "Choose a tier, review its local models and disk use, then install and activate the set in one step. Diarisation and LLM remain explicit choices.",
     "pack_download": "{{size}} GB to download",
     "pack_ready": "{{tier}} pack is active.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Not enough space for the full bundle: it downloads ~{{need}} GB and keeps {{headroom}} GB free afterwards ({{total}} GB in total), but only {{free}} GB is free. Install just the required models, or free up space first.",
     "pack_low_disk": "Not enough space for this pack: it downloads ~{{need}} GB and keeps {{headroom}} GB free afterwards ({{total}} GB in total), but only {{free}} GB is free. Free up space or move the models folder to a larger drive first.",
     "req_tag": "req",
-    "reco_install_one": "Install {{label}}"
+    "reco_install_one": "Install {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Checking environment…",

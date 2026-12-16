@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mudelpaketid",
     "pack_for": "Häälitatud {{device}}",
+    "pack_video_for": "Video {{device}} jaoks",
     "pack_desc": "Vali tasand, vaata üle selle kohalikud mudelid ja ketta kasutamine, seejärel paigalda ja aktiveeri komplekt ühe sammuga. Diarisation ja LLM jäävad otseste valikute hulka.",
     "pack_download": "{{size}} GB allalaadimiseks",
     "pack_ready": "{{tier}} pakett on aktiivne.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Pole piisavalt ruumi kogu paketi jaoks: see laeb alla ~{{need}} GB ja hoiab {{headroom}} GB pärast vabaks ({{total}} GB kokku), kuid ainult {{free}} GB on vaba. Installige ainult vajalikud mudelid või vabastage esmalt ruumi.",
     "pack_low_disk": "Selle paketi jaoks pole piisavalt ruumi: see laadib alla ~{{need}} GB ja hoiab pärast seda {{headroom}} GB vaba ({{total}} GB kokku), kuid ainult {{free}} GB on vaba. Vabastage ruumi või teisaldage esmalt kaust models suuremale draivile.",
     "req_tag": "vaja",
-    "reco_install_one": "Paigaldamine {{label}}"
+    "reco_install_one": "Paigaldamine {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Keskkonna kontrollimine…",

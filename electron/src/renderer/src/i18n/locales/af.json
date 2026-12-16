@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Model pakkette",
     "pack_for": "Afgestem vir {{device}}",
+    "pack_video_for": "Video vir {{device}}",
     "pack_desc": "Kies 'n laag, bekyk sy plaaslike modelle en skyfgebruik, installeer en aktiveer dan die stel in een stap. Diaarisering en LLM bly eksplisiete keuses.",
     "pack_download": "{{size}} GB om af te laai",
     "pack_ready": "{{tier}} pak is aktief.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Nie genoeg spasie vir die volle bundel nie: dit laai ~{{need}} GB af en hou {{headroom}} GB vry daarna ({{total}} GB in totaal), maar slegs {{free}} GB is vry. Installeer net die benodigde modelle, of maak ruimte eerste vry.",
     "pack_low_disk": "Nie genoeg spasie vir hierdie pakkie nie: dit laai ~{{need}} GB af en hou {{headroom}} GB vry daarna ({{total}} GB in totaal), maar slegs {{free}} GB is vry. Maak ruimte vry of skuif die modelle gids na 'n groter aandrywer eerste.",
     "req_tag": "Vereis",
-    "reco_install_one": "Installeer {{label}}"
+    "reco_install_one": "Installeer {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Kontroleer omgewing…",

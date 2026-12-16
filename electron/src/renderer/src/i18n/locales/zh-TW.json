@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "模型套件",
     "pack_for": "已針對 {{device}} 調整",
+    "pack_video_for": "適用於 {{device}} 的影片",
     "pack_desc": "選擇等級，檢視本機模型與磁碟用量，然後一步安裝並啟用整套模型。說話者分離與 LLM 仍需個別選擇。",
     "pack_download": "需下載 {{size}} GB",
     "pack_ready": "{{tier}} 模型套件已啟用。",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "空間不足,無法安裝完整套件:需要下載約 {{need}} GB,並在安裝後保留 {{headroom}} GB 可用空間(共 {{total}} GB),但目前僅有 {{free}} GB 可用。請只安裝必要的模型,或先釋放空間。",
     "pack_low_disk": "空間不足,無法安裝此模型包:需要下載約 {{need}} GB,並在安裝後保留 {{headroom}} GB 可用空間(共 {{total}} GB),但目前僅有 {{free}} GB 可用。請先釋放空間,或將模型資料夾移到更大的磁碟。",
     "req_tag": "要求",
-    "reco_install_one": "安裝 {{label}}"
+    "reco_install_one": "安裝 {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "安裝本機執行環境",

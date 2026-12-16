@@ -88,20 +88,25 @@ def get_animation_styles() -> dict[str, Any]:
 
 @router.get("/animation/status")
 def get_animation_status() -> dict[str, Any]:
+    from services.video_model_packs import get_active_video_pack
+
     ready = animation_local_model.is_model_installed()
     template_provider = {
         "id": animation_local_model.PROVIDER_ID,
         "name": animation_local_model.DISPLAY_NAME,
         "local": True,
         "ready": ready,
-        "reason": None if ready else "Download the local animation planner model from Settings > Models > LLM.",
+        "reason": None if ready else "Download the local animation planner model from Settings > Models > Script & Scene.",
     }
-    wan_info = animation_local_model.wan_status()
+    active_pack = get_active_video_pack()
+    preferred_quant = active_pack.get("quant") if isinstance(active_pack, dict) else None
+    wan_info = animation_local_model.wan_status(quant=preferred_quant)
     return {
         "renderer": renderer_status(),
         "wan_renderer": wan_renderer_status(),
         "provider": template_provider,
         "providers": [template_provider, wan_info],
+        "active_video_pack": active_pack,
     }
 
 

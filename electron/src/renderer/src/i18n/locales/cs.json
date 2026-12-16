@@ -2455,6 +2455,7 @@
   "models": {
     "pack_title": "Modelové balíčky",
     "pack_for": "Vyladěno pro {{device}}",
+    "pack_video_for": "Video pro {{device}}",
     "pack_desc": "Vyberte si úroveň, prohlédněte si její lokální modely a využití disku, pak nainstalujte a aktivujte sadu v jednom kroku. Diarisation a LLM zůstávají explicitní volby.",
     "pack_download": "{{size}} GB ke stažení",
     "pack_ready": "{{tier}} balíček je aktivní.",
@@ -2494,7 +2495,11 @@
     "req_tag": "Povinné",
     "reco_install_one": "Instalace {{label}}",
     "started_downloading_few": "Zahájeno stahování {{count}} modelů",
-    "started_downloading_many": "Zahájeno stahování {{count}} modelu"
+    "started_downloading_many": "Zahájeno stahování {{count}} modelu",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Kontrola prostředí…",

@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "بسته‌های مدل",
     "pack_for": "تنظیم شده برای {{device}}",
+    "pack_video_for": "ویدیو برای {{device}}",
     "pack_desc": "یک لایه را انتخاب کنید، مدل‌های محلی و استفاده از دیسک را بررسی کنید، سپس مجموعه را در یک گام نصب و فعال کنید. LLM انتخاب هاي صريح بمانند",
     "pack_download": "{{size}} GB دانلود",
     "pack_ready": "{{tier}} بسته فعال است.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "فضای کافی برای بسته کامل وجود ندارد: ~{{need}} GB را دانلود می‌کند و {{headroom}} GB را بعد از آن آزاد نگه می‌دارد ({{total}} GB در مجموع)، اما فقط {{free}} GB آزاد است. فقط مدل‌های مورد نیاز را نصب کنید یا ابتدا فضای خالی را آزاد کنید.",
     "pack_low_disk": "فضای کافی برای این بسته وجود ندارد: ~{{need}} GB را دانلود می‌کند و {{headroom}} GB را بعد از آن آزاد نگه می‌دارد ({{total}} GB در مجموع)، اما فقط {{free}} GB آزاد است. ابتدا فضای خالی را خالی کنید یا پوشۀ مدلها را به یک درایو بزرگتر منتقل کنید.",
     "req_tag": "الزامی",
-    "reco_install_one": "نصب {{label}}"
+    "reco_install_one": "نصب {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "بررسی محیط…",

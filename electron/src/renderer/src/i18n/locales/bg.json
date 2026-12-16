@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Пакетите за модели",
     "pack_for": "Настроен за {{device}}",
+    "pack_video_for": "Видео за {{device}}",
     "pack_desc": "Изберете ниво, прегледайте неговите локални модели и използването на диска, след което инсталирайте и активирайте комплекта в една стъпка.Диаризацията и LLM остават изрични избори.",
     "pack_download": "{{size}} GB за изтегляне",
     "pack_ready": "{{tier}} пакет е активен.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Няма достатъчно място за пълния пакет: той сваля ~{{need}} GB и след това запазва {{headroom}} GB свободни ({{total}} GB общо), но само {{free}} GB са свободни. Инсталирайте само необходимите модели или първо освободете място.",
     "pack_low_disk": "Няма достатъчно място за този пакет: той сваля ~{{need}} GB и след това запазва {{headroom}} GB свободни ({{total}} GB общо), но само {{free}} GB са свободни. Освободете място или преместете папката с модели на по-голямо устройство първо.",
     "req_tag": "Задължително",
-    "reco_install_one": "Инсталиране на {{label}}"
+    "reco_install_one": "Инсталиране на {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Проверява се околната среда…",

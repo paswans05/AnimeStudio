@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "मॉडेल संच",
     "pack_for": "साठी {{device}}",
+    "pack_video_for": "{{device}} साठी व्हिडिओ",
     "pack_desc": "स्तर निवडा, त्याचे स्थानिक मॉडेल आणि डिस्क वापराची तपासणी करा, मग एकदाच सेट स्थापित करा आणि सक्रीय करा. डायराइजेशन आणि LLM स्पष्ट निवडी आहेत.",
     "pack_download": "डाउनलोड करीता {{size}} GB",
     "pack_ready": "{{tier}} पॅक सक्रीय आहे.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "पूर्ण बँडसाठी पुरेशी जागा नाही: ते ~{{need}} GB डाउनलोड करते आणि नंतर {{headroom}} GB मोफत ठेवते ({{total}} GB एकूण), परंतु फक्त {{free}} GB मोफत आहे. फक्त आवश्यक नमूने प्रतिष्ठापीत करा किंवा प्रथम जागा मोकळी करा.",
     "pack_low_disk": "या पॅकेजसाठी पुरेशी जागा नाही: ~{{need}} GB डाउनलोड करते व {{headroom}} GB नंतर मोकळे ठेवते ({{total}} GB एकूण), पण फक्त {{free}} GB मोकळे आहे. प्रथम जाग मुक्त करा किंवा मॉडेल संचयीका मोठे ड्राइव करीता हलवा.",
     "req_tag": "आवश्यक",
-    "reco_install_one": "प्रतिष्ठापीत करा {{label}}"
+    "reco_install_one": "प्रतिष्ठापीत करा {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "वातावरण तपासत आहे…",

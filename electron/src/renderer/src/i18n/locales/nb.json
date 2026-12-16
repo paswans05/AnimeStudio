@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modellpakker",
     "pack_for": "Innstilt for {{device}}",
+    "pack_video_for": "Video for {{device}}",
     "pack_desc": "Velg et nivå, se gjennom de lokale modellene og diskbruken, og installer og aktiver settet i ett trinn. Diarisering og LLM forblir eksplisitte valg.",
     "pack_download": "{{size}} GB for å laste ned",
     "pack_ready": "{{tier}} pakke er aktiv.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Ikke nok plass for hele pakken: den laster ned ~{{need}} GB og holder {{headroom}} GB gratis etterpå ({{total}} GB totalt), men bare {{free}} GB er gratis. Installer bare de nødvendige modellene, eller frigjør plass først.",
     "pack_low_disk": "Ikke nok plass for denne pakken: den laster ned ~{{need}} GB og holder {{headroom}} GB fritt etterpå ({{total}} GB totalt), men bare {{free}} GB er fritt. Frigjør plass eller flytt modellmappen til en større stasjon først.",
     "req_tag": "arv",
-    "reco_install_one": "Installer {{label}}"
+    "reco_install_one": "Installer {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Sjekker miljøet …",

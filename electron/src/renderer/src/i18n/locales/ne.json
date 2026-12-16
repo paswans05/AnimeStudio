@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "मोडेल प्याकहरू",
     "pack_for": "{{device}} का लागि ट्युन गरिएको",
+    "pack_video_for": "{{device}} का लागि भिडियो",
     "pack_desc": "तह चयन गर्नुहोस्, यसको स्थानीय नमूना र डिस्क प्रयोग समीक्षा गर्नुहोस्, त्यसपछि एक चरणमा सेट स्थापना र सक्रिय पार्नुहोस् । Diarisation र LLM स्पष्ट विकल्पहरू रहन्छन् ।",
     "pack_download": "{{size}} GB डाउनलोड गर्न",
     "pack_ready": "{{tier}} प्याक सक्रिय छ ।",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "पूर्ण बन्डलका लागि पर्याप्त ठाउँ छैन: यो ~{{need}} GB डाउनलोड गर्दछ र पछि {{headroom}} GB निःशुल्क राख्दछ ({{total}} GB कुल), तर केवल {{free}} GB निःशूल्क छ। आवश्यक नमूना मात्र स्थापना गर्नुहोस्, वा पहिला खाली स्थान खाली गर्नुहोस् ।",
     "pack_low_disk": "यो प्याकका लागि पर्याप्त स्थान छैन: यसले ~{{need}} GB डाउनलोड गर्दछ र पछि {{headroom}} GB नि: शुल्क राख्दछ ({{total}} GB कुल), तर केवल {{free}} GB नि:शुल्क छ। खाली स्थान खाली गर्नुहोस् वा नमूना फोल्डरलाई पहिले ठूलो ड्राइभमा सार्नुहोस् ।",
     "req_tag": "अनुरोध",
-    "reco_install_one": "स्थापना गर्नुहोस् {{label}}"
+    "reco_install_one": "स्थापना गर्नुहोस् {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "परिवेश जाँच गर्दैछ…",

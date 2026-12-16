@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "मॉडल पैक",
     "pack_for": "{{device}} के लिए अनुकूलित",
+    "pack_video_for": "{{device}} के लिए वीडियो",
     "pack_desc": "एक स्तर चुनें, उसके स्थानीय मॉडल और डिस्क उपयोग की समीक्षा करें, फिर पूरे सेट को एक चरण में इंस्टॉल और सक्रिय करें। वक्ता पहचान और LLM अलग विकल्प रहते हैं।",
     "pack_download": "{{size}} GB डाउनलोड बाकी",
     "pack_ready": "{{tier}} पैक सक्रिय है।",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "पूरे बंडल के लिए पर्याप्त जगह नहीं है: यह ~{{need}} GB डाउनलोड करता है और उसके बाद {{headroom}} GB खाली रखता है (कुल {{total}} GB), लेकिन केवल {{free}} GB खाली है। केवल आवश्यक मॉडल इंस्टॉल करें, या पहले जगह खाली करें।",
     "pack_low_disk": "इस पैक के लिए पर्याप्त जगह नहीं है: यह ~{{need}} GB डाउनलोड करता है और उसके बाद {{headroom}} GB खाली रखता है (कुल {{total}} GB), लेकिन केवल {{free}} GB खाली है। पहले जगह खाली करें या मॉडल फ़ोल्डर को बड़ी ड्राइव पर ले जाएँ।",
     "req_tag": "अनुरोध",
-    "reco_install_one": "{{label}} स्थापित करें"
+    "reco_install_one": "{{label}} स्थापित करें",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "स्थानीय रनटाइम इंस्टॉल करें",

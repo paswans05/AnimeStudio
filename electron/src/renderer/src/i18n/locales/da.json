@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Modelpakker",
     "pack_for": "Indstillet til {{device}}",
+    "pack_video_for": "Video til {{device}}",
     "pack_desc": "Vælg et niveau, gennemgå dets lokale modeller og diskbrug, installer og aktivér derefter sættet i ét trin. Diarisation og LLM forbliver eksplicitte valg.",
     "pack_download": "{{size}} GB til download",
     "pack_ready": "{{tier}} pakke er aktiv.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Ikke nok plads til hele pakken: den henter ~{{need}} GB og holder {{headroom}} GB fri bagefter ({{total}} GB i alt), men kun {{free}} GB er fri. Installer kun de nødvendige modeller, eller frigør plads først.",
     "pack_low_disk": "Ikke nok plads til denne pakke: den henter ~{{need}} GB og holder {{headroom}} GB fri bagefter ({{total}} GB i alt), men kun {{free}} GB er fri. Frigør plads eller flyt modelmappen til et større drev først.",
     "req_tag": "Påkrævet",
-    "reco_install_one": "Installation af {{label}}"
+    "reco_install_one": "Installation af {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Kontrollerer miljøet…",

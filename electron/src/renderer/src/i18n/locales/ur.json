@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "ماڈل پيک",
     "pack_for": "{{device}} کے لئے ٹون",
+    "pack_video_for": "{{device}} کے لیے ویڈیو",
     "pack_desc": "ایک سطح منتخب کریں، اسکے مقامی ماڈل اور ڈسک استعمال کو دیکھیں، پھر ایک قدم میں سیٹ کو انسٹال اور فعال کریں۔ Diarisation اور LLM واضح انتخاب باقی رہتے ہیں۔",
     "pack_download": "{{size}} GB ڈائون لوڈ کرنے کے لئے",
     "pack_ready": "{{tier}} پک فعال ہے.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "پورے بانڈل کے ليے کافي جگہ نهيں: اس نے ~{{need}} GB ڈائون لوڈ کيا اور {{headroom}} GB بعد میں مفت رکھا ({{total}} GB مجموعي طور پر)، مگر صرف {{free}} GB مفت هے صرف ضروری ماڈل انسٹال کریں، یا پہلے جگہ آزاد کریں.",
     "pack_low_disk": "اس پک کے ليے کافي جگہ نهيں هے: اس نے ~{{need}}GB ڈائون لوڈ کيا اور بعد ميں {{headroom}}GB مفت رکھا ({{total}}GB کل ميں)، مگر صرف {{free}}GB مفت هے سب سے پہلے جگہ آزاد کریں یا ماڈل فولڈر کو بڑے ڈرائیو میں منتقل کریں.",
     "req_tag": "مطلوبہ",
-    "reco_install_one": "انسٹال کریں {{label}}"
+    "reco_install_one": "انسٹال کریں {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "ماحول چیک کررہا ہے…",

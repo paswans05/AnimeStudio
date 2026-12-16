@@ -2251,6 +2251,7 @@
   "models": {
     "pack_title": "Paquetes de modelos",
     "pack_for": "Ajustado para {{device}}",
+    "pack_video_for": "Video para {{device}}",
     "pack_desc": "Elige un nivel, revisa sus modelos locales y el espacio necesario, e instala y activa el conjunto en un paso. La diarización y el LLM siguen siendo opciones explícitas.",
     "pack_download": "{{size}} GB por descargar",
     "pack_ready": "El paquete {{tier}} está activo.",
@@ -2289,7 +2290,11 @@
     "pack_low_disk": "No hay espacio suficiente para este paquete: descarga ~{{need}} GB y deja {{headroom}} GB libres después ({{total}} GB en total), pero solo hay {{free}} GB libres. Libera espacio o mueve la carpeta de modelos a una unidad más grande primero.",
     "req_tag": "req",
     "reco_install_one": "Instalar {{label}}",
-    "started_downloading_many": "Comenzó a descargar modelos {{count}}"
+    "started_downloading_many": "Comenzó a descargar modelos {{count}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Instalar entorno local",

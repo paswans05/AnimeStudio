@@ -782,3 +782,33 @@ def recommendations():
         "all_installed": all_installed,
     }
 
+
+@router.get("/setup/video-pack", dependencies=[Depends(reject_cross_site_get)])
+def get_video_pack(tier: str | None = Query(default=None)):
+    """Return hardware-compatible Video Model Pack state across Fast/Balanced/Quality/Max."""
+    from services.video_model_packs import get_video_pack_state
+
+    return get_video_pack_state(tier=tier)
+
+
+from api.dependencies import require_admin
+
+
+@router.post("/setup/video-pack/activate", dependencies=[Depends(require_admin)])
+def activate_video_pack_endpoint(body: dict):
+    """Activate the selected compatible video pack profile without altering other families."""
+    from services.video_model_packs import activate_video_pack, get_video_pack_state
+
+    tier = body.get("tier") if isinstance(body, dict) else None
+    model_ids = body.get("models") if isinstance(body, dict) else None
+    if not isinstance(tier, str):
+        raise HTTPException(status_code=422, detail="tier is required")
+    try:
+        active = activate_video_pack(
+            tier,
+            model_ids if isinstance(model_ids, list) else None,
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    return {"active": active, "state": get_video_pack_state(tier)}
+

@@ -44,6 +44,11 @@ export interface AnimationStatus {
   };
   provider: AnimationProviderStatus;
   providers?: AnimationProviderStatus[];
+  active_video_pack?: {
+    tier: string;
+    models: string[];
+    quant?: string | null;
+  } | null;
 }
 
 export interface AnimationJob {

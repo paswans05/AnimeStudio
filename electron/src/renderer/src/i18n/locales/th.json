@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "ชุดโมเดล",
     "pack_for": "ปรับให้เหมาะกับ {{device}}",
+    "pack_video_for": "วิดีโอสำหรับ {{device}}",
     "pack_desc": "เลือกระดับ ตรวจสอบโมเดลในเครื่องและพื้นที่ดิสก์ แล้วติดตั้งและเปิดใช้ทั้งชุดในขั้นตอนเดียว การแยกผู้พูดและ LLM ยังคงเลือกแยกต่างหาก",
     "pack_download": "ดาวน์โหลด {{size}} GB",
     "pack_ready": "ชุด {{tier}} เปิดใช้งานแล้ว",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "พื้นที่ไม่พอสำหรับชุดเต็ม: ต้องดาวน์โหลด ~{{need}} GB และเว้นพื้นที่ว่างไว้ {{headroom}} GB หลังติดตั้ง (รวม {{total}} GB) แต่มีพื้นที่ว่างเพียง {{free}} GB ติดตั้งเฉพาะโมเดลที่จำเป็น หรือเพิ่มพื้นที่ว่างก่อน",
     "pack_low_disk": "พื้นที่ไม่พอสำหรับแพ็กนี้: ต้องดาวน์โหลด ~{{need}} GB และเว้นพื้นที่ว่างไว้ {{headroom}} GB หลังติดตั้ง (รวม {{total}} GB) แต่มีพื้นที่ว่างเพียง {{free}} GB เพิ่มพื้นที่ว่างหรือย้ายโฟลเดอร์โมเดลไปยังไดรฟ์ที่ใหญ่กว่าก่อน",
     "req_tag": "คำขอ",
-    "reco_install_one": "ติดตั้ง {{label}}"
+    "reco_install_one": "ติดตั้ง {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "ติดตั้งสภาพแวดล้อมการทำงานในเครื่อง",

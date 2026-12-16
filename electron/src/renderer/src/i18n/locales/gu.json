@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "મોડેલ પેકેજો",
     "pack_for": "{{device}} માટે ટ્યુન થયેલ",
+    "pack_video_for": "{{device}} માટે વિડિયો",
     "pack_desc": "સ્તર પસંદ કરો, તેના સ્થાનિક મોડેલો અને ડિસ્ક વપરાશની સમીક્ષા કરો, પછી સ્થાપિત કરો અને એક પગથિયે સમૂહને સક્રિય કરો. Diarisation અને LLM સ્પષ્ટ પસંદગીઓ તરીકે રહે છે.",
     "pack_download": "{{size}} GB ડાઉનલોડ કરવા માટે",
     "pack_ready": "{{tier}} પેક સક્રિય છે.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "સંપૂર્ણ બંડલ માટે પૂરતી જગ્યા નથી: તે ~{{need}} GB ડાઉનલોડ કરે છે અને પછીથી {{headroom}} GB મુક્ત રાખે છે ({{total}} GB કુલ), પરંતુ માત્ર {{free}} GB મુક્ત છે. ફક્ત જરૂરી મોડેલો સ્થાપિત કરો, અથવા પહેલા જગ્યા મુક્ત કરો.",
     "pack_low_disk": "આ પેકેજ માટે પૂરતી જગ્યા નથી: તે ~{{need}} GB ડાઉનલોડ કરે છે અને પછીથી {{headroom}} GB મુક્ત રાખે છે ({{total}} GB કુલ), પરંતુ માત્ર {{free}} GB મુક્ત છે. જગ્યા મુક્ત કરો અથવા મોડેલો ફોલ્ડરને પહેલા મોટા ડ્રાઇવમાં ખસેડો.",
     "req_tag": "જરૂરી",
-    "reco_install_one": "સ્થાપિત કરો {{label}}"
+    "reco_install_one": "સ્થાપિત કરો {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "પર્યાવરણ ચકાસી રહ્યા છે…",

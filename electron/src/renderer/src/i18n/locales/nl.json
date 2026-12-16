@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Modelpakketten",
     "pack_for": "Afgestemd op {{device}}",
+    "pack_video_for": "Video voor {{device}}",
     "pack_desc": "Kies een niveau, controleer de lokale modellen en schijfruimte en installeer en activeer de set in één stap. Diarisatie en LLM blijven aparte keuzes.",
     "pack_download": "{{size}} GB te downloaden",
     "pack_ready": "Het pakket {{tier}} is actief.",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "Niet genoeg ruimte voor de volledige bundel: deze downloadt ~{{need}} GB en houdt daarna {{headroom}} GB vrij ({{total}} GB in totaal), maar er is maar {{free}} GB vrij. Installeer alleen de vereiste modellen of maak eerst ruimte vrij.",
     "pack_low_disk": "Niet genoeg ruimte voor dit pakket: het downloadt ~{{need}} GB en houdt daarna {{headroom}} GB vrij ({{total}} GB in totaal), maar er is maar {{free}} GB vrij. Maak eerst ruimte vrij of verplaats de modellenmap naar een grotere schijf.",
     "req_tag": "aanvr",
-    "reco_install_one": "{{label}} installeren"
+    "reco_install_one": "{{label}} installeren",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Lokale runtime installeren",

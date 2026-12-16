@@ -2299,6 +2299,7 @@
   "models": {
     "pack_title": "حزم النماذج",
     "pack_for": "مضبوطة لجهاز {{device}}",
+    "pack_video_for": "فيديو لجهاز {{device}}",
     "pack_desc": "اختر مستوى، وراجع نماذجه المحلية ومساحة القرص، ثم ثبّت المجموعة وفعّلها بخطوة واحدة. يبقى فصل المتحدثين ونموذج اللغة خيارين منفصلين.",
     "pack_download": "{{size}} غيغابايت للتنزيل",
     "pack_ready": "حزمة {{tier}} نشطة.",
@@ -2340,7 +2341,11 @@
     "started_downloading_zero": "عدد النماذج التي بدأ تنزيلها: {{count}}",
     "started_downloading_two": "عدد النماذج التي بدأ تنزيلها: {{count}}",
     "started_downloading_few": "عدد النماذج التي بدأ تنزيلها: {{count}}",
-    "started_downloading_many": "عدد النماذج التي بدأ تنزيلها: {{count}}"
+    "started_downloading_many": "عدد النماذج التي بدأ تنزيلها: {{count}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "تثبيت بيئة التشغيل المحلية",

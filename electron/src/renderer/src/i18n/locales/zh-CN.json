@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "模型包",
     "pack_for": "已针对 {{device}} 调整",
+    "pack_video_for": "适用于 {{device}} 的视频",
     "pack_desc": "选择档位，查看本地模型和磁盘占用，然后一步安装并启用整套模型。说话人分离和 LLM 仍需单独选择。",
     "pack_download": "需下载 {{size}} GB",
     "pack_ready": "{{tier}} 模型包已启用。",
@@ -2272,7 +2273,11 @@
     "recommended_installed": "推荐模型均已安装。",
     "started_downloading_one": "已开始下载 {{count}} 个模型",
     "started_downloading_other": "已开始下载 {{count}} 个模型",
-    "voice_previews": "声音试听"
+    "voice_previews": "声音试听",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "安装本地运行环境",

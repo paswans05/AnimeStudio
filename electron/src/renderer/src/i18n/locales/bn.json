@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "মডেল প্যাকেজ",
     "pack_for": "{{device}} এর জন্য টুইন করা হয়েছে",
+    "pack_video_for": "{{device}} এর জন্য ভিডিও",
     "pack_desc": "একটি স্তর নির্বাচন করুন, এর স্থানীয় মডেল এবং ডিস্ক ব্যবহার পর্যালোচনা করুন, তারপর এক ধাপেই সেট ইনস্টল এবং সক্রিয় করুন। ডায়ারিজম এবং LLM স্পষ্টভাবে নির্বাচন করা থাকে।",
     "pack_download": "{{size}} GB ডাউনলোড করতে",
     "pack_ready": "{{tier}} প্যাক সক্রিয়।",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "পুরো বান্ডেলের জন্য পর্যাপ্ত জায়গা নেই: এটি ~{{need}} GB ডাউনলোড করে এবং পরে {{headroom}} GB ফ্রি রাখে ({{total}} GB মোট), কিন্তু শুধুমাত্র {{free}} GB ফ্রি। শুধুমাত্র প্রয়োজনীয় মডেল ইনস্টল করুন, অথবা প্রথমে স্থান মুক্ত করুন।",
     "pack_low_disk": "এই প্যাকেজের জন্য পর্যাপ্ত জায়গা নেই: এটি ~{{need}} GB ডাউনলোড করে এবং পরে {{headroom}} GB মুক্ত রাখে ({{total}} GB মোট), কিন্তু শুধুমাত্র {{free}} GB মুক্ত। স্থান ফাঁকা করুন অথবা প্রথমে মডেল ফোল্ডারটি একটি বড় ড্রাইভে সরিয়ে নিন।",
     "req_tag": "প্রয়োজনীয়",
-    "reco_install_one": "ইনস্টল করুন {{label}}"
+    "reco_install_one": "ইনস্টল করুন {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "এনভায়রনমেন্ট পরীক্ষা করা হচ্ছে…",

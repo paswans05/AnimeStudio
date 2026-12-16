@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Pakej model",
     "pack_for": "Diset untuk {{device}}",
+    "pack_video_for": "Video untuk {{device}}",
     "pack_desc": "Pilih satu aras, semak model setempat dan penggunaan cakera, kemudian pasang dan aktifkan set dalam satu langkah. Diarisasi dan LLM masih pilihan eksplisit.",
     "pack_download": "{{size}} GB untuk muat turun",
     "pack_ready": "{{tier}} pakej adalah aktif.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Tidak cukup ruang untuk bundle penuh: ia muat turun ~{{need}} GB dan menyimpan {{headroom}} GB percuma selepas itu ({{total}} GB keseluruhannya), tetapi hanya {{free}} GB adalah percuma. Pasang model yang diperlukan sahaja, atau bebaskan ruang terlebih dahulu.",
     "pack_low_disk": "Tiada ruang yang cukup untuk pakej ini: ia memuat turun ~{{need}} GB dan menyimpan {{headroom}} GB bebas selepas itu ({{total}} GB keseluruhannya), tetapi hanya {{free}} GB yang bebas. Bebaskan ruang atau alihkan folder model ke pemacu yang lebih besar terlebih dahulu.",
     "req_tag": "wajib",
-    "reco_install_one": "Pasang {{label}}"
+    "reco_install_one": "Pasang {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Menyemak persekitaran…",

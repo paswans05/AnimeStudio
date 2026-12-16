@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Gói mô hình",
     "pack_for": "Tinh chỉnh cho {{device}}",
+    "pack_video_for": "Video cho {{device}}",
     "pack_desc": "Chọn một mức, xem các mô hình cục bộ và dung lượng đĩa, rồi cài đặt và kích hoạt cả bộ trong một bước. Phân tách người nói và LLM vẫn là lựa chọn riêng.",
     "pack_download": "Cần tải {{size}} GB",
     "pack_ready": "Gói {{tier}} đang hoạt động.",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "Không đủ dung lượng cho toàn bộ gói: gói tải xuống ~{{need}} GB và giữ trống {{headroom}} GB sau đó (tổng cộng {{total}} GB), nhưng chỉ còn trống {{free}} GB. Chỉ cài các mô hình bắt buộc hoặc giải phóng dung lượng trước.",
     "pack_low_disk": "Không đủ dung lượng cho gói này: gói tải xuống ~{{need}} GB và giữ trống {{headroom}} GB sau đó (tổng cộng {{total}} GB), nhưng chỉ còn trống {{free}} GB. Hãy giải phóng dung lượng hoặc chuyển thư mục mô hình sang ổ lớn hơn trước.",
     "req_tag": "yêu cầu",
-    "reco_install_one": "Cài đặt {{label}}"
+    "reco_install_one": "Cài đặt {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Cài đặt môi trường cục bộ",

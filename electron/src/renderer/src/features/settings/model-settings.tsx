@@ -17,6 +17,7 @@ import { LlmProviders } from './llm-providers';
 import { TranslationSettings } from './translation-settings';
 import { MirrorSettings } from './mirror-settings';
 import { PerformanceModelPacks } from './model-library';
+import { VideoModelPacks } from './video-model-packs';
 import { familyIcons, modelFamilies, type ModelFamily } from './model-family';
 import { SettingsSection } from './settings-layout';
 import { VoicePreviewsSettings } from './voice-previews-settings';
@@ -116,6 +117,7 @@ function FamilyIndex() {
       <div hidden={Boolean(needle)} className="space-y-1">
         <ScriptSceneModelList title={t('nav.animate')} icon={FilmIcon} />
         <PerformanceModelPacks />
+        <VideoModelPacks />
         <VoicePreviewsSettings />
         <MirrorSettings />
       </div>
@@ -143,7 +145,12 @@ export function ModelSettings({ family }: { family?: ModelFamily }) {
     case 'script_scene':
       return <ScriptSceneModelList />;
     case 'video':
-      return <VideoModelList />;
+      return (
+        <>
+          <VideoModelPacks />
+          <VideoModelList />
+        </>
+      );
     case 'translation':
       return <TranslationSettings />;
     case 'diarisation':

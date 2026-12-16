@@ -2439,6 +2439,7 @@
   "models": {
     "pack_title": "Pachete de model",
     "pack_for": "Reglat pentru {{device}}",
+    "pack_video_for": "Video pentru {{device}}",
     "pack_desc": "Alegeți un nivel, revizuiți modelele locale și utilizarea discului, apoi instalați și activați setul într-un singur pas. Diarizarea și LLM rămân alegeri explicite.",
     "pack_download": "{{size}} GB pentru a descărca",
     "pack_ready": "{{tier}} pachetul este activ.",
@@ -2477,7 +2478,11 @@
     "pack_low_disk": "Nu este suficient spațiu pentru acest pachet: descarcă ~{{need}} GB și păstrează {{headroom}} GB libere după aceea ({{total}} GB în total), dar numai {{free}} GB este liber. Eliberați spațiu sau mutați folderul models pe o unitate mai mare mai întâi.",
     "req_tag": "necesar",
     "reco_install_one": "Instalare {{label}}",
-    "started_downloading_few": "A început descărcarea pentru {{count}} modele"
+    "started_downloading_few": "A început descărcarea pentru {{count}} modele",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Se verifică mediul…",

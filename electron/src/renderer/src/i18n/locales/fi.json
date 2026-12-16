@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "Mallipaketit",
     "pack_for": "Viritetty {{device}}",
+    "pack_video_for": "Video laitteelle {{device}}",
     "pack_desc": "Valitse taso, katso sen paikalliset mallit ja levyn käyttö, asenna ja aktivoi sarja yhdessä vaiheessa. Diarisation ja LLM pysyvät selkeinä valintoina.",
     "pack_download": "{{size}} GB Lataa tästä",
     "pack_ready": "{{tier}} paketti on aktiivinen.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "Ei riittävästi tilaa koko paketille: se lataa ~{{need}} GB ja pitää {{headroom}} GB vapaana jälkeenpäin ({{total}} GB yhteensä), mutta vain {{free}} GB on vapaa. Asenna vain tarvittavat mallit tai vapauta tilaa ensin.",
     "pack_low_disk": "Ei riittävästi tilaa tälle paketille: se lataa ~{{need}} GB ja pitää {{headroom}} GB vapaana jälkeenpäin ({{total}} GB yhteensä), mutta vain {{free}} GB on vapaa. Vapauta ensin tilaa tai siirrä mallit-kansio suuremmalle asemalle.",
     "req_tag": "Pakollinen",
-    "reco_install_one": "Asenna {{label}}"
+    "reco_install_one": "Asenna {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "Tarkistetaan ympäristöä…",

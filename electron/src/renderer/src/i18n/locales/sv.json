@@ -2235,6 +2235,7 @@
   "models": {
     "pack_title": "Modellpaket",
     "pack_for": "Anpassat för {{device}}",
+    "pack_video_for": "Video för {{device}}",
     "pack_desc": "Välj en nivå, granska lokala modeller och diskutrymme och installera och aktivera uppsättningen i ett steg. Talarseparering och LLM förblir separata val.",
     "pack_download": "{{size}} GB att hämta",
     "pack_ready": "Paketet {{tier}} är aktivt.",
@@ -2272,7 +2273,11 @@
     "reco_low_disk": "Inte tillräckligt med utrymme för hela paketet: det laddar ner ~{{need}} GB och lämnar {{headroom}} GB ledigt efteråt ({{total}} GB totalt), men bara {{free}} GB är ledigt. Installera bara de nödvändiga modellerna eller frigör utrymme först.",
     "pack_low_disk": "Inte tillräckligt med utrymme för det här paketet: det laddar ner ~{{need}} GB och lämnar {{headroom}} GB ledigt efteråt ({{total}} GB totalt), men bara {{free}} GB är ledigt. Frigör utrymme eller flytta modellmappen till en större enhet först.",
     "req_tag": "req",
-    "reco_install_one": "Installera {{label}}"
+    "reco_install_one": "Installera {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "backend": {
     "setup_required": "Installera lokal körmiljö",

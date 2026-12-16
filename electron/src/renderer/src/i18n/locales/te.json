@@ -2423,6 +2423,7 @@
   "models": {
     "pack_title": "మాడ్యూల్ ప్యాకేజీలు",
     "pack_for": "{{device}} కోసం టునెడ్",
+    "pack_video_for": "{{device}} కోసం వీడియో",
     "pack_desc": "ఒక స్థాయిని ఎంచుకోండి, దాని స్థానిక నమూనాలను మరియు డిస్కు వినియోగాన్ని సమీక్షించండి, ఆ తరువాత ఒక దశలో సెట్‌ను ఇన్‌స్టాల్ చేయండి మరియు క్రియాశీలం చేయండి. డియారిజేషన్ మరియు LLM స్పష్టమైన ఎంపికలుగా మిగిలిపోతాయి.",
     "pack_download": "{{size}} GB డౌన్లోడ్",
     "pack_ready": "{{tier}} ప్యాక్ క్రియాశీలంగా ఉంది.",
@@ -2460,7 +2461,11 @@
     "reco_low_disk": "పూర్తి బండ్ల కోసం తగినంత స్థలం లేదు: ఇది ~{{need}} GB డౌన్‌లోడ్ చేస్తుంది మరియు తరువాత {{headroom}} GB ఉచితంగా ఉంచుతుంది ({{total}} GB మొత్తం), కానీ కేవలం {{free}} GB ఉచితం. అవసరమైన మాడ్యూల్స్ మాత్రమే ఇన్‌స్టాల్ చేయుము, లేదా ముందుగా ఖాళీ స్థలమును ఖాళిచేయుము.",
     "pack_low_disk": "ఈ ప్యాక్ కొరకు తగినంత స్థలం లేదు: ఇది ~{{need}} GB డౌన్ లోడ్ చేస్తుంది మరియు తరువాత {{headroom}} GB ఖాళీగా ఉంచుతుంది ({{total}} GB మొత్తం), కానీ {{free}} GB మాత్రమే ఖాళిగా ఉంది. ముందుగా స్థిరమైన స్థలమును ఖాళీచేయుము లేదా మాడ్యూల్సు ఫోల్డరును పెద్ద డ్రైవునకు కదుపుము.",
     "req_tag": "అవసరం",
-    "reco_install_one": "ప్రతిస్థాపించు {{label}}"
+    "reco_install_one": "ప్రతిస్థాపించు {{label}}",
+    "video_pack_title": "Video for {{device}}",
+    "video_pack_desc": "Local video generation models tuned for your GPU, VRAM, and system RAM.",
+    "video_pack_summary": "{{selected}} selected · {{installed}} installed ({{installedSize}} GB) · {{downloadSize}} GB to download · {{freeSize}} GB free",
+    "video_pack_use": "Use Video Pack"
   },
   "bootstrap": {
     "checking": "పరిసరమును పరిశీలిస్తున్నది…",
