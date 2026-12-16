@@ -273,30 +273,70 @@ def public_fields(style_id: str) -> dict[str, Any]:
     return defaults
 
 
-def decode_planner_reply(reply: str, style_id: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
+def _extract_json_object(reply: str) -> str:
     candidate = reply.strip()
     if candidate.startswith("```"):
         candidate = candidate.strip("`").removeprefix("json").strip()
+    if not candidate.startswith("{"):
+        start = candidate.find("{")
+        end = candidate.rfind("}")
+        if start != -1 and end > start:
+            candidate = candidate[start : end + 1]
+    return candidate
+
+
+def decode_planner_reply(reply: str, style_id: str) -> tuple[dict[str, Any], list[dict[str, str]]]:
+    candidate = _extract_json_object(reply)
     try:
         payload = json.loads(candidate)
     except (TypeError, ValueError) as exc:
         raise ValueError("The local animation model returned an invalid animation plan.") from exc
-    if not isinstance(payload, dict) or set(payload) != {"render_fields", "storyboard"}:
+    if not isinstance(payload, dict):
+        raise ValueError("The local animation model returned an incomplete animation plan.")
+    defaults = editable_defaults(style_id)
+    storyboard_aliases = ("storyboard", "beats", "scenes", "story_beats", "plan")
+    raw_storyboard = next((payload[k] for k in storyboard_aliases if isinstance(payload.get(k), list)), None)
+    raw_fields = payload.get("render_fields")
+    top_level_fields = {k: v for k, v in payload.items() if k in defaults}
+    if not isinstance(raw_fields, dict) and raw_storyboard is None and not top_level_fields:
         raise ValueError("The local animation model returned an incomplete animation plan.")
 
-    render_fields = validate_spec(style_id, payload["render_fields"])
-    storyboard = payload["storyboard"]
-    if not isinstance(storyboard, list) or not 2 <= len(storyboard) <= 5:
-        raise ValueError("The animation plan must contain between 2 and 5 story beats.")
+    candidate_fields = raw_fields if isinstance(raw_fields, dict) else top_level_fields
+    if candidate_fields:
+        filtered_fields = {k: v for k, v in candidate_fields.items() if k in defaults}
+        merged_fields = {**defaults, **filtered_fields}
+        try:
+            render_fields = validate_spec(style_id, merged_fields)
+        except ValueError:
+            render_fields = validate_spec(style_id, defaults)
+    else:
+        render_fields = validate_spec(style_id, defaults)
+
     normalized: list[dict[str, str]] = []
-    for beat in storyboard:
-        if not isinstance(beat, dict) or set(beat) != {"title", "visual", "caption"}:
-            raise ValueError("The animation plan contains a malformed story beat.")
-        normalized_beat: dict[str, str] = {}
-        for key in ("title", "visual", "caption"):
-            value = beat[key]
-            if not isinstance(value, str) or not value.strip() or len(value) > 240:
-                raise ValueError("The animation plan contains an invalid story beat.")
-            normalized_beat[key] = value.strip()
-        normalized.append(normalized_beat)
+    if isinstance(raw_storyboard, list):
+        for idx, beat in enumerate(raw_storyboard[:5], start=1):
+            if not isinstance(beat, dict):
+                continue
+            title = str(beat.get("title") or f"Scene {idx}").strip()[:240]
+            visual = str(beat.get("visual") or title).strip()[:240]
+            caption = str(beat.get("caption") or visual).strip()[:240]
+            if title and visual and caption:
+                normalized.append({"title": title, "visual": visual, "caption": caption})
+
+    if not normalized:
+        style_name = resolve_style(style_id).name
+        normalized = [
+            {"title": "Opening", "visual": f"{style_name} opening scene.", "caption": "Opening scene."},
+            {"title": "Closing", "visual": f"{style_name} closing scene.", "caption": "Closing scene."},
+        ]
+    elif len(normalized) == 1:
+        first = normalized[0]
+        normalized.append(
+            {
+                "title": "Continuation",
+                "visual": first["visual"],
+                "caption": first["caption"],
+            }
+        )
+
     return render_fields, normalized

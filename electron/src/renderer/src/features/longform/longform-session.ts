@@ -88,6 +88,10 @@ export interface Draft extends BookOptions {
   outputCachedChapters: number;
   outputFailedChapters: number;
 }
+export interface VisualProgress {
+  percent: number;
+  detail: string | null;
+}
 export interface Session {
   drafts: Record<Mode, Draft>;
   active: Mode | null;
@@ -103,6 +107,8 @@ export interface Session {
   stopped: boolean;
   /** Latest per-chunk `progress` event (#3417); null on older backends. */
   progress: RenderProgressSnapshot | null;
+  /** Per-line animation generation progress while rendering visuals. */
+  visualProgress?: Record<string, VisualProgress>;
   /** `Date.now()` of `started`, kept here so leaving the page keeps the clock. */
   startedAt: number | null;
   /** `Date.now()` of the last sign of life — the stall detector's baseline. */
@@ -791,49 +797,83 @@ async function renderPendingStoryVisuals(
     const targetDuration = clipDuration.get(line.id);
     const speakerName = initialDraft.cast.find((c) => c.id === line.character)?.name;
 
-    const taskId =
-      animStatus.provider.ready && animStatus.provider.id
-        ? await generateAnimation({
-            style_id: styleId,
-            prompt: buildSynchronizedVisualPrompt(
-              rawVisual,
-              line.text,
-              speakerName,
-              targetDuration,
-            ).slice(0, 4000),
-            confirmed_provider_id: animStatus.provider.id,
-            ...(targetDuration ? { target_duration: targetDuration } : {}),
-          })
-        : await renderAnimationStylePreview(styleId);
+    const setLineProgress = (percent: number, detail: string | null) => {
+      patch({
+        visualProgress: {
+          ...longformSession.state.visualProgress,
+          [line.id]: { percent, detail },
+        },
+      });
+    };
+    const clearLineProgress = () => {
+      const next = { ...(longformSession.state.visualProgress ?? {}) };
+      delete next[line.id];
+      patch({ visualProgress: next });
+    };
 
-    await streamAnimationJob(
-      taskId,
-      (event) => {
-        if (event.type === 'done' && typeof event.video_url === 'string') {
-          const currentLines = longformSession.state.drafts.stories.lines;
-          editLongform('stories', {
-            lines: currentLines.map((item) =>
-              item.id === line.id
-                ? {
-                    ...item,
-                    visual: {
-                      styleId,
-                      prompt: rawVisual,
-                      jobId: taskId,
-                      videoUrl: event.video_url as string,
-                      duration:
-                        typeof event.duration === 'number' ? event.duration : targetDuration,
-                    },
-                  }
-                : item,
-            ),
-          });
-        } else if (event.type === 'error' && typeof event.reason === 'string') {
-          patch({ error: event.reason });
-        }
-      },
-      signal,
-    );
+    setLineProgress(5, null);
+    try {
+      const taskId =
+        animStatus.provider.ready && animStatus.provider.id
+          ? await generateAnimation({
+              style_id: styleId,
+              prompt: buildSynchronizedVisualPrompt(
+                rawVisual,
+                line.text,
+                speakerName,
+                targetDuration,
+              ).slice(0, 4000),
+              confirmed_provider_id: animStatus.provider.id,
+              ...(targetDuration ? { target_duration: targetDuration } : {}),
+            })
+          : await renderAnimationStylePreview(styleId);
+
+      await streamAnimationJob(
+        taskId,
+        (event) => {
+          if (event.type === 'progress') {
+            const pct =
+              typeof event.percent === 'number'
+                ? event.percent
+                : (longformSession.state.visualProgress?.[line.id]?.percent ?? 10);
+            const detail =
+              typeof event.detail === 'string' && event.detail.trim()
+                ? event.detail.trim()
+                : (longformSession.state.visualProgress?.[line.id]?.detail ?? null);
+            setLineProgress(pct, detail);
+          } else if (event.type === 'storyboard') {
+            setLineProgress(
+              Math.max(25, longformSession.state.visualProgress?.[line.id]?.percent ?? 25),
+              longformSession.state.visualProgress?.[line.id]?.detail ?? null,
+            );
+          } else if (event.type === 'done' && typeof event.video_url === 'string') {
+            const currentLines = longformSession.state.drafts.stories.lines;
+            editLongform('stories', {
+              lines: currentLines.map((item) =>
+                item.id === line.id
+                  ? {
+                      ...item,
+                      visual: {
+                        styleId,
+                        prompt: rawVisual,
+                        jobId: taskId,
+                        videoUrl: event.video_url as string,
+                        duration:
+                          typeof event.duration === 'number' ? event.duration : targetDuration,
+                      },
+                    }
+                  : item,
+              ),
+            });
+          } else if (event.type === 'error' && typeof event.reason === 'string') {
+            patch({ error: event.reason });
+          }
+        },
+        signal,
+      );
+    } finally {
+      clearLineProgress();
+    }
   }
 }
 
@@ -1032,7 +1072,7 @@ export async function renderLongform(mode: Mode, resumeId?: string) {
     finishActivity();
     if (controller === current) {
       controller = null;
-      patch({ active: null, stage: '' });
+      patch({ active: null, stage: '', visualProgress: {} });
     }
   }
 }

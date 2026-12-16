@@ -5,6 +5,7 @@ import asyncio
 import json
 import logging
 import os
+import re
 import subprocess
 import sys
 import threading
@@ -23,6 +24,35 @@ from services.animation_styles import (
 )
 
 logger = logging.getLogger("omnivoice.animation")
+
+
+_PCT_RE = re.compile(r"(\d{1,3}(?:\.\d+)?)\s*%")
+_FRACTION_RE = re.compile(r"(?<!\d)(\d+)\s*/\s*(\d+)(?!\d)")
+
+
+def _parse_render_progress(line: str, current_percent: int) -> tuple[int, str | None]:
+    """Extract rendering progress (25..95%) and a short stage label from renderer output."""
+    cleaned = " ".join(line.split())
+    if not cleaned:
+        return current_percent, None
+    ratio: float | None = None
+    pct_match = _PCT_RE.search(cleaned)
+    if pct_match:
+        pct = float(pct_match.group(1))
+        if 0 <= pct <= 100:
+            ratio = pct / 100.0
+    else:
+        frac_match = _FRACTION_RE.search(cleaned)
+        if frac_match:
+            done, total = int(frac_match.group(1)), int(frac_match.group(2))
+            if 0 < total and 0 <= done <= total:
+                ratio = done / total
+    next_percent = current_percent
+    if ratio is not None:
+        mapped = 25 + int(round(ratio * 70))
+        next_percent = max(current_percent, min(95, mapped))
+    detail = cleaned[:120]
+    return next_percent, detail
 
 
 def _event(payload: dict[str, Any]) -> str:
@@ -78,7 +108,12 @@ async def generate_animation(
 
             if provider_id != animation_local_model.PROVIDER_ID:
                 raise RuntimeError("The local animation planner changed. Start the job again.")
-            yield _event({"type": "progress", "stage": "planning"})
+            yield _event({
+                "type": "progress",
+                "stage": "planning",
+                "percent": 10,
+                "detail": "Planning story beats",
+            })
             reply = await asyncio.to_thread(
                 animation_local_model.generate_completion,
                 system=(
@@ -98,7 +133,14 @@ async def generate_animation(
 
         if storyboard:
             yield _event({"type": "storyboard", "style_id": style_id, "storyboard": storyboard})
-        yield _event({"type": "progress", "stage": "rendering"})
+        render_percent = 25 if storyboard else 15
+        render_detail = "Starting local renderer"
+        yield _event({
+            "type": "progress",
+            "stage": "rendering",
+            "percent": render_percent,
+            "detail": render_detail,
+        })
 
         env, _browser = renderer_environment()
         env["ANIMESTUDIO_SKIP_CONTACT_SHEET"] = "1"
@@ -139,7 +181,13 @@ async def generate_animation(
             try:
                 line = await asyncio.wait_for(output_queue.get(), timeout=1)
             except asyncio.TimeoutError:
-                yield _event({"type": "progress", "stage": "rendering"})
+                render_percent = min(92, render_percent + 1)
+                yield _event({
+                    "type": "progress",
+                    "stage": "rendering",
+                    "percent": render_percent,
+                    "detail": render_detail,
+                })
                 if task_manager.is_cancelled(job_id):
                     return
                 continue
@@ -149,6 +197,17 @@ async def generate_animation(
             if line:
                 output_tail.append(line)
                 del output_tail[:-20]
+                next_pct, next_detail = _parse_render_progress(line, render_percent)
+                if next_pct != render_percent or (next_detail and next_detail != render_detail):
+                    render_percent = next_pct
+                    if next_detail:
+                        render_detail = next_detail
+                    yield _event({
+                        "type": "progress",
+                        "stage": "rendering",
+                        "percent": render_percent,
+                        "detail": render_detail,
+                    })
             if task_manager.is_cancelled(job_id):
                 yield _event({"type": "progress", "stage": "rendering"})
                 return
@@ -165,6 +224,12 @@ async def generate_animation(
         if target_duration is not None and target_duration > 0 and rendered_duration > 0:
             ffmpeg_bin = env.get("FFMPEG_PATH")
             if ffmpeg_bin and abs(rendered_duration - target_duration) > 0.05:
+                yield _event({
+                    "type": "progress",
+                    "stage": "finalizing",
+                    "percent": 96,
+                    "detail": "Matching narrator audio duration",
+                })
                 pts_scale = target_duration / rendered_duration
                 retimed_path = job_dir / "output.retimed.mp4"
                 retime_proc = await asyncio.to_thread(

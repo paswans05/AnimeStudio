@@ -59,6 +59,8 @@ export function AnimationPage() {
   const [storyboard, setStoryboard] = useState<StoryBeat[]>([]);
   const [busy, setBusy] = useState(false);
   const [planning, setPlanning] = useState(false);
+  const [progressPercent, setProgressPercent] = useState(0);
+  const [progressDetail, setProgressDetail] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const selectedStyle = useMemo(
     () => styles.find((style) => style.id === selectedStyleId) ?? null,
@@ -93,10 +95,18 @@ export function AnimationPage() {
     void streamAnimationJob(
       activeJobId,
       (event: TaskEvent) => {
-        if (event.type === 'progress') setPlanning(event.stage === 'planning');
-        if (event.type === 'storyboard' && Array.isArray(event.storyboard))
+        if (event.type === 'progress') {
+          setPlanning(event.stage === 'planning');
+          if (typeof event.percent === 'number') setProgressPercent(event.percent);
+          if (typeof event.detail === 'string' && event.detail.trim())
+            setProgressDetail(event.detail.trim());
+        }
+        if (event.type === 'storyboard' && Array.isArray(event.storyboard)) {
           setStoryboard(event.storyboard.filter(isStoryBeat));
+          setProgressPercent((prev) => Math.max(prev, 25));
+        }
         if (event.type === 'done') {
+          setProgressPercent(100);
           if (typeof event.video_url === 'string')
             setVideoUrl(animationVideoUrl(event.video_url));
           if (Array.isArray(event.storyboard))
@@ -128,6 +138,8 @@ export function AnimationPage() {
     setError(false);
     setBusy(true);
     setPlanning(false);
+    setProgressPercent(10);
+    setProgressDetail(null);
     try {
       setActiveJobId(await renderAnimationStylePreview(style.id));
     } catch {
@@ -145,6 +157,8 @@ export function AnimationPage() {
     setError(false);
     setBusy(true);
     setPlanning(true);
+    setProgressPercent(5);
+    setProgressDetail(null);
     try {
       setActiveJobId(
         await generateAnimation({
@@ -342,11 +356,29 @@ export function AnimationPage() {
                 </Button>
               )}
               {busy && (
-                <span className="text-sm text-muted-foreground" aria-live="polite">
-                  {planning
-                    ? t('animationGeneration.planning')
-                    : t('sfx.generating')}
-                </span>
+                <div className="mt-2 w-full space-y-1.5" aria-live="polite">
+                  <div className="flex items-center justify-between gap-2 text-xs text-muted-foreground">
+                    <span className="truncate">
+                      {progressDetail ||
+                        (planning
+                          ? t('animationGeneration.planning')
+                          : t('sfx.generating'))}
+                    </span>
+                    <span className="shrink-0 font-mono tabular-nums">{progressPercent}%</span>
+                  </div>
+                  <div
+                    role="progressbar"
+                    aria-valuenow={progressPercent}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+                  >
+                    <div
+                      className="h-full bg-primary transition-[width] duration-300"
+                      style={{ width: `${Math.max(0, Math.min(100, progressPercent))}%` }}
+                    />
+                  </div>
+                </div>
               )}
             </div>
           </div>

@@ -14,6 +14,7 @@ import {
   PlayIcon,
   ScissorsIcon,
   SlidersHorizontalIcon,
+  SquareIcon,
   TrashIcon,
   UserIcon,
   WindIcon,
@@ -78,6 +79,7 @@ export function StoryBlock({
   showSpeaker = true,
   start,
   duration,
+  visualProgress,
   active = false,
   changed = false,
   failed = false,
@@ -109,6 +111,8 @@ export function StoryBlock({
   start?: string;
   /** Narrator audio duration for this line in seconds. */
   duration?: number;
+  /** Active animation generation progress for this line. */
+  visualProgress?: { percent: number; detail: string | null };
   /** The line the render player is speaking now. */
   active?: boolean;
   /** The line sounds different from the last render (edited, re-cast or added since). */
@@ -431,8 +435,17 @@ export function StoryBlock({
       </div>
       {!heading && (
         <>
-          <div className="flex min-w-0 items-start gap-2 pt-px">
-            <span className="w-10 shrink-0" aria-hidden="true" />
+          <div className="flex min-w-0 items-center gap-2 pt-px">
+            <div className="flex w-10 shrink-0 justify-end" data-slot="line-visual-play">
+              <IconAction
+                label={t(previewing ? 'common.stop' : 'stories.preview')}
+                icon={previewing ? SquareIcon : PlayIcon}
+                variant="outline"
+                className="size-6 rounded-full"
+                disabled={!previewing && (disabled || !canPreview)}
+                onClick={previewing ? onStopPreview : onPreview}
+              />
+            </div>
             <span className="min-w-0">{visualChip}</span>
           </div>
           <div className="min-w-0 space-y-1.5">
@@ -455,6 +468,30 @@ export function StoryBlock({
                 })
               }
             />
+            {visualProgress && (
+              <div role="status" className="space-y-1 text-[11px] text-muted-foreground">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="truncate">{visualProgress.detail || t('common.loading')}</span>
+                  <span className="shrink-0 font-mono tabular-nums">
+                    {visualProgress.percent}%
+                  </span>
+                </div>
+                <div
+                  role="progressbar"
+                  aria-valuenow={visualProgress.percent}
+                  aria-valuemin={0}
+                  aria-valuemax={100}
+                  className="h-1 w-full overflow-hidden rounded-full bg-muted"
+                >
+                  <div
+                    className="h-full bg-primary transition-[width] duration-300"
+                    style={{
+                      width: `${Math.max(0, Math.min(100, visualProgress.percent))}%`,
+                    }}
+                  />
+                </div>
+              </div>
+            )}
             {line.visual?.videoUrl && (
               <video
                 data-slot="line-visual-video"

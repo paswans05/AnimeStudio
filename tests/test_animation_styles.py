@@ -85,3 +85,38 @@ def test_planner_reply_requires_template_fields_and_storyboard():
 def test_planner_rejects_malformed_reply():
     with pytest.raises(ValueError, match="invalid animation plan"):
         decode_planner_reply("not json", "anthropic")
+    with pytest.raises(ValueError, match="incomplete animation plan"):
+        decode_planner_reply('{"unrelated": true}', "anthropic")
+
+
+def test_planner_reply_normalizes_single_beat_and_extra_keys_from_local_model():
+    payload = {
+        "style_id": "anthropic",
+        "storyboard": [
+            {"title": "Only Beat", "visual": "A quiet room."},
+        ],
+    }
+
+    fields, storyboard = decode_planner_reply(
+        "Here is the plan:\n" + json.dumps(payload),
+        "anthropic",
+    )
+
+    assert fields == editable_defaults("anthropic")
+    assert len(storyboard) == 2
+    assert storyboard[0]["caption"] == "A quiet room."
+
+
+def test_planner_reply_accepts_top_level_template_fields_and_beat_aliases():
+    payload = {
+        "title": "Mountain Route",
+        "beats": [
+            {"title": "Start", "visual": "Trailhead at dawn.", "caption": "Begin."},
+            {"title": "Summit", "visual": "Ridge view.", "caption": "Arrive."},
+        ],
+    }
+
+    fields, storyboard = decode_planner_reply(json.dumps(payload), "anthropic")
+
+    assert fields["title"] == "Mountain Route"
+    assert len(storyboard) == 2

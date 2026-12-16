@@ -286,6 +286,45 @@ it('displays the animated video alongside the narrator line in StoryBlock', () =
   );
 });
 
+it('renders the Play button on the left of Visual and shows inline animation progress', () => {
+  const draft = makeDraft();
+  const onPreview = vi.fn();
+  const { container } = render(
+    <StoryBlock
+      count={draft.lines.length}
+      draft={draft}
+      profiles={profiles}
+      disabled={false}
+      canMerge={false}
+      canPreview={true}
+      previewing={false}
+      previewUrl={null}
+      visualProgress={{ percent: 55, detail: 'Rendering frame 50/100' }}
+      inputRef={() => {}}
+      onUpdate={vi.fn()}
+      onPreview={onPreview}
+      onStopPreview={vi.fn()}
+      onInsert={vi.fn()}
+      onInlineVoice={vi.fn()}
+      onMove={vi.fn()}
+      onRemove={vi.fn()}
+      onMerge={vi.fn()}
+      line={draft.lines[1]}
+      index={1}
+    />,
+  );
+
+  const playSlot = container.querySelector('[data-slot="line-visual-play"]') as HTMLElement;
+  expect(playSlot).not.toBeNull();
+  const playButton = within(playSlot).getByRole('button', { name: i18n.t('stories.preview') });
+  fireEvent.click(playButton);
+  expect(onPreview).toHaveBeenCalledTimes(1);
+
+  expect(screen.getByText('Rendering frame 50/100')).toBeInTheDocument();
+  expect(screen.getByText('55%')).toBeInTheDocument();
+  expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '55');
+});
+
 it('displays the visual track and video stage separately on StoryTimeline', () => {
   const draft = makeDraft();
   draft.lines[1] = {
